@@ -432,6 +432,15 @@ footer{padding-block:40px calc(30px + env(safe-area-inset-bottom,0px));border-to
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* certificates: сертификаты Anthropic, сразу под шапкой */
+.unesco{padding-block:clamp(56px,8vw,110px) 0}
+.unesco-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.unesco-card .cert-img img{aspect-ratio:1174/902}
+.unesco-title{font:700 clamp(34px,4.6vw,68px)/1.02 var(--f-display);letter-spacing:-.03em;margin:14px 0 18px;color:var(--paper)}
+.unesco-title em{color:var(--tungsten-2)}
+.unesco-facts{display:grid;gap:10px;margin:22px 0 28px;padding:18px 0;border-block:1px solid var(--line);color:var(--mute)}
+.unesco-facts b{color:var(--paper);font-weight:600}
+.unesco-link{color:var(--tungsten-2);border-bottom:1px solid currentColor}
+@media (max-width:900px){.unesco-card{grid-template-columns:1fr}}
 .certs{padding-block:clamp(56px,8vw,110px) clamp(40px,6vw,80px)}
 .certs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .cert{position:relative;display:grid;gap:12px;align-content:start;min-width:0}
@@ -494,6 +503,20 @@ html{overflow-x:clip}
         <a class="btn magnetic" href="#contact">Обсудить проект <span class="arr">→</span></a>
         <button class="btn btn-ghost magnetic" type="button" data-video="video/showreel-wide.mp4"><span class="pl-ico" aria-hidden="true"></span>Смотреть шоурил</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNESCO CERTIFICATE -->
+<section class="unesco" id="unesco">
+  <div class="wrap unesco-card">
+    <a class="cert-img" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener" aria-label="Проверить сертификат ЮНЕСКО"><img src="certs/unesco-ethics-ai.webp" alt="Сертификат UNESCO: Global MOOC on the Ethics of AI, Sergey Davydov" width="1174" height="902" loading="eager"></a>
+    <div>
+      <p class="eyebrow mono">UNESCO × LG AI Research · декабрь 2026</p>
+      <h2 class="unesco-title">Этика ИИ — сертификат <em>ЮНЕСКО</em></h2>
+      <p class="note">Глобальный курс ЮНЕСКО по этике искусственного интеллекта на основе Рекомендации ЮНЕСКО, принятой 193 странами. Приватность и защита данных, справедливость алгоритмов, соразмерность, человеческий контроль и ответственное внедрение ИИ в бизнес.</p>
+      <div class="unesco-facts mono"><span><b>Global MOOC on the Ethics of AI</b></span><span>10 модулей · итоговый экзамен сдан</span><span>Личность подтверждена Coursera · Sergey Davydov</span></div>
+      <a class="unesco-link mono" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener">Проверить сертификат ↗</a>
     </div>
   </div>
 </section>
