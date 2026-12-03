@@ -626,6 +626,28 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
   .proof{flex-direction:column;padding-top:18px}
   .proof .trust{gap:4px 18px}.proof .trust-lbl{flex:1 0 100%}
 }
+
+/* ===== MOBILE POLISH ===== */
+.card .m-top,.card .m-bot{display:none!important}
+@media (max-width:900px){
+  .nav{background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:8px!important}
+  .nav-links{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  .nav-links a{padding:8px 12px!important}
+  section[id],header[id]{scroll-margin-top:110px}
+  /* swipe rows instead of long stacks */
+  .feat-grid,.sv-grid,.certs-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-inline:calc(-1 * var(--gl));padding-inline:var(--gl);scroll-padding-inline:var(--gl);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .feat-grid::-webkit-scrollbar,.sv-grid::-webkit-scrollbar,.certs-grid::-webkit-scrollbar{display:none}
+  .feat-grid>.card{flex:0 0 86%;scroll-snap-align:start;aspect-ratio:4/5!important}
+  .feat-grid>.card .media video{object-fit:cover}
+  .sv-grid>.sv{flex:0 0 80%;scroll-snap-align:start}
+  .certs-grid>*{flex:0 0 62%;scroll-snap-align:start}
+  .swipe-hint{display:flex}
+  .nle{display:none!important}
+  .sv-head{margin-bottom:22px}
+}
+.swipe-hint{display:none;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--mute)}
+.swipe-hint::after{content:"→";animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0B0E'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -721,6 +743,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
       <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>Маска с коллагеном: от утра в ванной до победы на корте</h3></div>
     </article>
     </div>
+    <p class="swipe-hint">Листайте вбок</p>
   </div>
 </section>
 
@@ -1022,6 +1045,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
       <div class="sv-foot mono"><span>Срок от 4 недель</span><span>Смотреть работы →</span></div>
     </a>
   </div>
+    <p class="swipe-hint">Листайте вбок</p>
 </div></section>
 
 <!-- PORTFOLIO -->
@@ -1216,6 +1240,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
         <figcaption class="cert-cap"><span><b>AI Fluency: Framework &amp; Foundations</b><br><span class="cert-meta mono">Методология 4D</span></span><a class="mono" href="https://verify.skilljar.com/c/uxw4bt5p37j5" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
       </figure>
     </div>
+    <p class="swipe-hint">Листайте вбок</p>
     <div class="certs-foot mono"><span>Международные сертификаты · Sergey Davydov</span><span>Нажмите на сертификат, чтобы открыть его проверку</span></div>
   </div>
 </section>
