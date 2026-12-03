@@ -436,6 +436,7 @@ footer{padding-block:40px calc(30px + env(safe-area-inset-bottom,0px));border-to
 .unesco-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"img head" "img body";column-gap:clamp(24px,4vw,64px);align-items:center}
 .unesco-card>.cert-img{grid-area:img}.unesco-head{grid-area:head;align-self:end}.unesco-body{grid-area:body;align-self:start}
 .unesco-card .cert-img img{aspect-ratio:1174/902}
+.unesco-card .cert-img img.ox-img{aspect-ratio:1400/991}
 .unesco-title{font:700 clamp(34px,4.6vw,68px)/1.02 var(--f-display);letter-spacing:-.03em;margin:14px 0 18px;color:var(--paper)}
 .unesco-title em{color:var(--tungsten-2)}
 .unesco-facts{display:grid;gap:10px;margin:22px 0 28px;padding:18px 0;border-block:1px solid var(--line);color:var(--mute)}
@@ -505,6 +506,22 @@ html{overflow-x:clip}
         <a class="btn magnetic" href="#contact">Обсудить проект <span class="arr">→</span></a>
         <button class="btn btn-ghost magnetic" type="button" data-video="video/showreel-wide.mp4"><span class="pl-ico" aria-hidden="true"></span>Смотреть шоурил</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- OXFORD × UNESCO CERTIFICATE -->
+<section class="unesco" id="oxford">
+  <div class="wrap unesco-card">
+    <a class="cert-img" href="certs/oxford-unesco-ai-gov.webp" target="_blank" rel="noopener" aria-label="Открыть сертификат Оксфорд × ЮНЕСКО"><img class="ox-img" src="certs/oxford-unesco-ai-gov.webp" alt="Сертификат University of Oxford Saïd Business School и UNESCO: AI and Digital Transformation in Government, Sergey Davydov" width="1400" height="991" loading="eager"></a>
+    <div class="unesco-head">
+      <p class="eyebrow mono">University of Oxford × UNESCO · декабрь 2026</p>
+      <h2 class="unesco-title">Оксфорд × <em>ЮНЕСКО</em></h2>
+    </div>
+    <div class="unesco-body">
+      <p class="note">Курс Saïd Business School Оксфордского университета и ЮНЕСКО о цифровой трансформации и ИИ в государстве: данные как общественное достояние, права человека и этика, надёжное управление ИИ, инклюзивные услуги и лидерство в цифровых изменениях.</p>
+      <div class="unesco-facts mono"><span><b>AI and Digital Transformation in Government</b></span><span>6 модулей · итоговый тест 24/24 (100 %)</span><span>Подписи: Caroline Williams (Oxford Saïd) · Guilherme Canela (UNESCO)</span><span>CPD Certified</span></div>
+      <a class="unesco-link mono" href="certs/oxford-unesco-ai-gov.webp" target="_blank" rel="noopener">Открыть сертификат ↗</a>
     </div>
   </div>
 </section>
