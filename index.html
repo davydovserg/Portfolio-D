@@ -536,6 +536,16 @@ h1 em,h2 em,.h2 em,.contact-title em,.hero-title em{color:#A1A1A6!important;font
 .prompt{border-color:rgba(255,255,255,.18)!important}
 .cl-you .mono,.clip.on .mono{color:rgba(255,255,255,.7)!important}
 .svc::before{background:linear-gradient(90deg,rgba(10,10,10,.035),transparent 70%)!important}
+
+/* rhythm: one spacing for all sections */
+:root{--sec:clamp(72px,8vw,120px)}
+.reel,.manifesto,.pipe,.services,.pfs,.certs,.why,.process,.faq{padding-top:var(--sec)!important;padding-bottom:var(--sec)!important}
+.contact{padding-top:var(--sec)!important}
+.hero{padding-bottom:0}
+.pipe{min-height:0!important;display:block!important}
+.manifesto{padding-bottom:calc(var(--sec)*.5)!important}
+.manifesto + .pipe,.manifesto ~ #pipeline{padding-top:calc(var(--sec)*.5)!important}
+@media (max-width:900px){.pipe-frame{order:2!important;margin-top:28px}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0B0E'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
