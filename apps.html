@@ -316,7 +316,7 @@ a{color:inherit;text-decoration:none}
 .pf-phones{display:flex;gap:10px;flex:0 0 auto}
 .pf-phones img{width:clamp(70px,7.5vw,112px);aspect-ratio:1080/2340;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 0 0 4px #0A0A0C,0 20px 40px -20px rgba(0,0,0,.8)}
 .pf-phones img:nth-child(2){transform:translateY(-14px)}
-.pf-gh{justify-content:center;padding:clamp(24px,3vw,40px);border-radius:10px;background:var(--tungsten);color:var(--ink);transition:transform .5s var(--ease)}
+.pf-cta{background:var(--ink-2)!important;color:var(--paper)!important}.pf-gh{justify-content:center;padding:clamp(24px,3vw,40px);border-radius:10px;background:var(--tungsten);color:var(--ink);transition:transform .5s var(--ease)}
 .pf-gh strong{font:500 clamp(56px,6vw,96px)/.9 var(--f-display);letter-spacing:-.05em}
 .pf-gh span{font:500 17px/1.35 var(--f-body);max-width:24ch}
 .pf-gh i{font:300 40px/1 var(--f-display);font-style:normal;transition:transform .5s var(--ease)}
@@ -550,7 +550,7 @@ h1 em,h2 em,.h2 em,.contact-title em,.hero-title em{color:#A1A1A6!important;font
 /* ===== pages ===== */
 [data-pages]{display:none!important}
 body[data-page="home"] [data-pages~="home"],body[data-page="video"] [data-pages~="video"],body[data-page="sites"] [data-pages~="sites"],body[data-page="apps"] [data-pages~="apps"]{display:block!important}
-body[data-page="sites"] .pf.is-app,body[data-page="apps"] .pf:not(.is-app),body[data-page="apps"] #portfolio .clients,#portfolio .pf-head{display:none!important}
+body[data-page="sites"] .pf.is-app,body[data-page="apps"] .pf:not(.is-app):not(.pf-gh),body[data-page="apps"] .pf-cta,body[data-page="apps"] #portfolio .clients,#portfolio .pf-head{display:none!important}
 body[data-page="video"] .card.more{display:block}body[data-page="video"] .reel-more{display:none}
 body[data-page="video"] #reel{padding-top:0!important}body[data-page="sites"] #portfolio,body[data-page="apps"] #portfolio{padding-top:0!important}
 body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]) #reel .reel-head{display:none}
@@ -562,7 +562,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 .dir{position:relative;display:grid;gap:8px;padding:clamp(22px,2.4vw,34px);border-radius:18px;background:var(--ink-2);transition:background .3s,transform .5s var(--ease)}
 .dir:hover{background:var(--ink-3);transform:translateY(-3px)}
 .dir-n{font:500 clamp(40px,4vw,64px)/1 var(--f-display);letter-spacing:-.05em}
-.dir b{font:500 clamp(20px,1.7vw,26px)/1.15 var(--f-display);letter-spacing:-.03em;margin-top:18px}
+.dir{min-height:clamp(170px,16vw,240px);align-content:end}.dir b{font:500 clamp(28px,2.6vw,40px)/1.05 var(--f-display);letter-spacing:-.04em;padding-right:40px}
 .dir-t{color:var(--mute);font-size:15px}
 .dir i{position:absolute;right:clamp(22px,2.4vw,34px);top:clamp(22px,2.4vw,34px);font-style:normal;font-size:22px;transition:transform .4s var(--ease)}
 .dir:hover i{transform:translateX(4px)}
@@ -574,8 +574,8 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0B0E'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="KADR Studio — видео, сайты и приложения, которые продают">
-<meta property="og:description" content="Рекламные ролики, Reels и анимация на ИИ. Сайты и мобильные приложения под ключ.">
+<meta property="og:title" content="KADR Studio — искусственный интеллект, который работает на бизнес">
+<meta property="og:description" content="AI-сервисы и автоматизация, сайты, мобильные приложения и рекламные ролики на нейросетях — под ключ.">
 <meta name="theme-color" content="#FFFFFF">
 </head>
 <body data-page="apps">
@@ -600,7 +600,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     <p class="eyebrow mono">ИИ-продакшн · Sergey Davydov</p>
     <h1 class="hero-title" data-split>Искусственный интеллект, <em>который работает на бизнес.</em></h1>
     <div class="hero-row">
-      <p class="hero-sub" data-fade>AI-сервисы и автоматизация, сайты, приложения и ролики уровня большого продакшна — под ключ. Нам доверяли Банк «Точка», Hobby World, Greenway Global и ещё десять компаний.</p>
+      <p class="hero-sub" data-fade>AI-сервисы и автоматизация, сайты, приложения и ролики уровня большого продакшна — под ключ. Нам доверяли Банк «Точка», Hobby World, Greenway Global и другие компании.</p>
       <div class="hero-cta" data-fade>
         <a class="btn magnetic" href="#contact">Обсудить проект</a>
         <a class="btn btn-ghost magnetic" href="#featured">Смотреть работы</a>
@@ -661,9 +661,9 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </article>
     </div>
     <div class="dirs">
-      <a class="dir" href="video.html"><span class="dir-n">30+</span><b>ИИ-видео</b><span class="dir-t">Реклама, кино, персонажи, недвижимость</span><i>→</i></a>
-      <a class="dir" href="sites.html"><span class="dir-n">14</span><b>Сайты</b><span class="dir-t">Лендинги, корпоративные сайты, магазины</span><i>→</i></a>
-      <a class="dir" href="apps.html"><span class="dir-n">6</span><b>Приложения и AI-сервисы</b><span class="dir-t">Мобильные приложения и веб-сервисы на ИИ</span><i>→</i></a>
+      <a class="dir" href="video.html"><b>ИИ-видео</b><span class="dir-t">Реклама, кино, персонажи, недвижимость</span><i>→</i></a>
+      <a class="dir" href="sites.html"><b>Сайты</b><span class="dir-t">Лендинги, корпоративные сайты, магазины и платформы</span><i>→</i></a>
+      <a class="dir" href="apps.html"><b>Приложения и AI-сервисы</b><span class="dir-t">Мобильные приложения, видеоаналитика и сервисы на ИИ</span><i>→</i></a>
     </div>
   </div>
 </section>
@@ -671,7 +671,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 <!-- PAGE HEADS (inner pages) -->
 <section class="page-head" data-pages="video"><div class="wrap"><a class="back" href="index.html">← Главная</a><p class="eyebrow mono">Портфолио · ИИ-видео</p><h1 class="ph-title">ИИ-видео</h1><p class="ph-sub">Рекламные ролики, кино, персонажи и недвижимость — всё создано с искусственным интеллектом. Нажмите на ролик, чтобы посмотреть со звуком.</p></div></section>
 <section class="page-head" data-pages="sites"><div class="wrap"><a class="back" href="index.html">← Главная</a><p class="eyebrow mono">Портфолио · Сайты</p><h1 class="ph-title">Сайты</h1><p class="ph-sub">Живые проекты: откройте любой и посмотрите, как он работает.</p></div></section>
-<section class="page-head" data-pages="apps"><div class="wrap"><a class="back" href="index.html">← Главная</a><p class="eyebrow mono">Портфолио · Приложения</p><h1 class="ph-title">Приложения и AI-сервисы</h1><p class="ph-sub">Мобильные приложения и веб-сервисы на искусственном интеллекте.</p></div></section>
+<section class="page-head" data-pages="apps"><div class="wrap"><a class="back" href="index.html">← Главная</a><p class="eyebrow mono">Портфолио · Приложения</p><h1 class="ph-title">Приложения и AI-сервисы</h1><p class="ph-sub">Мобильные приложения, видеоаналитика и веб-сервисы на искусственном интеллекте. Откройте любой и попробуйте.</p></div></section>
 
 <!-- REEL -->
 <section class="reel" id="reel" data-pages="video">
@@ -875,7 +875,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
       <div class="cap"><span class="kind mono">Напишите нам</span><h3>Обсудить ролик</h3></div>
     </a>
   </div>
-  <div class="reel-more"><button class="btn btn-ghost magnetic" type="button" id="reelMore">Показать все работы <span class="mono">31</span></button></div>
+  <div class="reel-more"><button class="btn btn-ghost magnetic" type="button" id="reelMore">Показать все работы</button></div>
   </div>
 </section>
 
@@ -1003,6 +1003,10 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
         <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>AI-пульт собственника</span></div><img src="work/ai-pult.jpg" alt="AI-пульт собственника: деньги, риски и решения группы компаний на одном экране" loading="lazy"></div>
         <div class="pf-meta"><span class="mono">AI-сервис для собственника бизнеса</span><h3>AI-пульт собственника: 90 дней внедрения, ветки решений и прогноз против факта</h3><p>Деньги, риски и решения группы из 11 компаний на одном экране. Каждое решение запускает свою ветку событий, а через месяц пульт сверяет прогноз с фактом. Нажмите «Автопилот», и пульт сам проживёт 90 дней за две минуты.</p></div>
       </a>
+      <a class="pf is-app" href="https://davydovserg.github.io/Kamera-UD/" target="_blank" rel="noopener">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>KADR · Камеры ЖК</span></div><img src="work/kamera.jpg" alt="ИИ-видеоаналитика: камеры жилого комплекса сами сообщают о пожаре и нарушениях" loading="lazy"></div>
+        <div class="pf-meta"><span class="mono">AI-видеоаналитика</span><h3>Камеры ЖК, которые сами сообщают о пожаре, нарушениях и сбоях</h3></div>
+      </a>
       <a class="pf" href="vremyakrasoty/" target="_blank" rel="noopener">
         <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>Время красоты</span></div><img src="work/vremyakrasoty.jpg" alt="Время красоты: премиум-сайт салона красоты с примерочной лака и онлайн-записью" loading="lazy"></div>
         <div class="pf-meta"><span class="mono">Салон красоты</span><h3>Время красоты: премиум-сайт салона с примерочной цвета и онлайн-записью</h3></div>
@@ -1018,6 +1022,10 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
       <div class="pf pf-app is-app">
         <div class="pf-phones"><img src="work/remindme-4-phrase.jpg" alt="" loading="lazy"><img src="work/remindme-1-today.jpg" alt="" loading="lazy"><img src="work/remindme-7-answer.jpg" alt="" loading="lazy"></div>
         <div class="pf-meta"><span class="mono">Android · RuStore</span><h3>Remind me: голосовой календарь</h3><p>Нажали кнопку, сказали «завтра в 9 позвонить маме», и дело уже в календаре. Работает без интернета.</p></div>
+      </div>
+      <div class="pf pf-app is-app">
+        <div class="pf-phones"><img src="work/alyzaryad-1.jpg" alt="" loading="lazy"><img src="work/alyzaryad-2.jpg" alt="" loading="lazy"><img src="work/alyzaryad-3.jpg" alt="" loading="lazy"></div>
+        <div class="pf-meta"><span class="mono">Android</span><h3>Алый заряд: живая батарея</h3><p>Свои персонажи — Ворон, котёнок Мими, дракончик Эмбер — сидят у значка заряда, а при подключении зарядки на весь экран включается заставка.</p></div>
       </div>
       <a class="pf" href="artelia/" target="_blank" rel="noopener">
         <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>ЛаЙф</span></div><img src="work/artelia.jpg" alt="ЛаЙф: сайт студии красоты с видео-лилией и онлайн-записью" loading="lazy"></div>
@@ -1042,6 +1050,26 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
       <a class="pf" href="aura/" target="_blank" rel="noopener">
         <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>Аура движения</span></div><img src="work/aura.jpg" alt="Аура движения: сайт студии фитнеса и балета" loading="lazy"></div>
         <div class="pf-meta"><span class="mono">Фитнес-студия</span><h3>Аура движения: у балерины на главной проявляется аура, а квиз подбирает направление</h3></div>
+      </a>
+      <a class="pf" href="https://davydovserg.github.io/gluhovskay/" target="_blank" rel="noopener">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>Глуховская</span></div><img src="work/gluhovskaya.jpg" alt="Сайт мастера перманентного макияжа со слайдерами до и после" loading="lazy"></div>
+        <div class="pf-meta"><span class="mono">Перманентный макияж</span><h3>Глуховская: перманент, который никто не заметит, — слайдеры «до и после» и лупа на работах</h3></div>
+      </a>
+      <a class="pf" href="https://davydovserg.github.io/topline/" target="_blank" rel="noopener">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>TOPLINE</span></div><img src="work/topline.jpg" alt="Школа перманентного макияжа в формате модного журнала" loading="lazy"></div>
+        <div class="pf-meta"><span class="mono">Школа перманента</span><h3>TOPLINE: школа перманента, свёрстанная как обложка модного журнала</h3></div>
+      </a>
+      <a class="pf" href="https://davydovserg.github.io/zal-erevan/" target="_blank" rel="noopener">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>Shark Gym</span></div><img src="work/sharkgym.jpg" alt="Сайт тренажёрного зала Shark Gym в Ереване" loading="lazy"></div>
+        <div class="pf-meta"><span class="mono">Фитнес-клуб · Ереван</span><h3>Shark Gym: дерзкий сайт зала на армянском, русском и английском</h3></div>
+      </a>
+      <a class="pf" href="https://davydovserg.github.io/it-stock24/" target="_blank" rel="noopener">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>IT-Stock24</span></div><img src="work/itstock.jpg" alt="Интернет-магазин серверного оборудования с 3D-стойкой" loading="lazy"></div>
+        <div class="pf-meta"><span class="mono">Интернет-магазин</span><h3>IT-Stock24: дискаунтер серверного железа с живой 3D-стойкой на главной</h3></div>
+      </a>
+      <a class="pf" href="https://davydovserg.github.io/AI-video-ng/" target="_blank" rel="noopener">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>Видеооткрытка</span></div><img src="work/nycards.jpg" alt="Сервис новогодних ИИ-видеооткрыток" loading="lazy"></div>
+        <div class="pf-meta"><span class="mono">Сервис на ИИ</span><h3>Новогодние ИИ-видеооткрытки: заказ за минуту и реферальные коды для друзей</h3></div>
       </a>
       <a class="pf is-app" href="https://davydovserg.github.io/lawyer/" target="_blank" rel="noopener">
         <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>Фемида</span></div><img src="work/femida.jpg" alt="Фемида: платформа-каталог юристов" loading="lazy"></div>
@@ -1079,8 +1107,11 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
         <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span>Вероника Басырова</span></div><img src="work/veronika.jpg" alt="Сайт врача-эксперта с записью на консультацию" loading="lazy"></div>
         <div class="pf-meta"><span class="mono">Личный бренд</span><h3>Сайт врача-эксперта с записью на консультацию</h3></div>
       </a>
+      <a class="pf pf-gh pf-cta" href="#contact">
+        <strong>Ваш сайт</strong><span>Следующим может быть ваш проект. Расскажите о задаче</span><i>→</i>
+      </a>
       <a class="pf pf-gh" href="https://github.com/goshva?tab=repositories" target="_blank" rel="noopener">
-        <strong>140+</strong><span>проектов на GitHub: сайты, боты, ERP, PWA и игры</span><i>→</i>
+        <strong>GitHub</strong><span>Ещё больше проектов: сайты, боты, ERP, PWA и игры</span><i>→</i>
       </a>
     </div>
   </div>
@@ -1106,7 +1137,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
         <figcaption class="cert-cap"><span><span class="cert-meta mono">UNESCO × LG AI Research · 2026</span><br><b>Global MOOC on the Ethics of AI</b></span><a class="mono" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
       </figure>
     </div>
-    <p class="certs-sub mono">Anthropic Academy — создатели Claude · 6 курсов</p>
+    <p class="certs-sub mono">Anthropic Academy — создатели Claude</p>
     <div class="certs-grid">
       <figure class="cert" style="margin:0">
         <a class="cert-img" href="https://verify.skilljar.com/c/bobawrggxxeh" target="_blank" rel="noopener" aria-label="Проверить сертификат AI Fluency for Builders"><img src="certs/ai-fluency-builders.webp" alt="Сертификат Anthropic: AI Fluency for Builders, Sergey Davydov" width="1484" height="1124" loading="lazy"></a>
@@ -1133,7 +1164,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
         <figcaption class="cert-cap"><span><b>AI Fluency: Framework &amp; Foundations</b><br><span class="cert-meta mono">Методология 4D</span></span><a class="mono" href="https://verify.skilljar.com/c/uxw4bt5p37j5" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
       </figure>
     </div>
-    <div class="certs-foot mono"><span><b>8</b> международных сертификатов · Sergey Davydov</span><span>Нажмите на сертификат, чтобы открыть его проверку</span></div>
+    <div class="certs-foot mono"><span>Международные сертификаты · Sergey Davydov</span><span>Нажмите на сертификат, чтобы открыть его проверку</span></div>
   </div>
 </section>
 
@@ -1186,10 +1217,12 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
   <div class="faq-grid">
     <div><p class="eyebrow mono">Вопросы</p><h2 class="h2">Коротко<br>о главном</h2></div>
     <div>
-      <details><summary>Можно ли использовать ИИ-ролик в рекламе?</summary><p>Да. Работаем в сервисах с коммерческой лицензией и передаём вам права на итоговый ролик.</p></details>
-      <details><summary>Сколько стоит ролик?</summary><p>Зависит от длины, количества сцен и персонажей. Точную цену называем после брифа, бриф бесплатный.</p></details>
-      <details><summary>Нужны ли от нас фото товара или съёмка?</summary><p>Достаточно нескольких фотографий продукта и логотипа. Остальное сгенерируем.</p></details>
-      <details><summary>Можно заказать ролик, сайт и приложение вместе?</summary><p>Да, так выходит дешевле и быстрее: один стиль, одна команда, общий контент для всех экранов.</p></details>
+      <details><summary>С чего начинается внедрение ИИ в бизнес?</summary><p>С короткого разбора: смотрим, где у вас уходят время и деньги, и предлагаем решения с понятным эффектом. Разбор бесплатный.</p></details>
+      <details><summary>Что вы делаете на искусственном интеллекте?</summary><p>Ассистентов и чат-ботов для клиентов и сотрудников, автоматизацию заявок и документов, видеоаналитику с камер, сайты, мобильные приложения и рекламные ролики.</p></details>
+      <details><summary>Насколько это безопасно для наших данных?</summary><p>Работаем по принципам ответственного ИИ, которым обучены в University of Oxford и UNESCO: берём только те данные, что нужны для задачи, а доступы и права фиксируем в договоре.</p></details>
+      <details><summary>Сколько это стоит и как быстро?</summary><p>Зависит от задачи. После брифа называем точную цену и сроки, бриф бесплатный.</p></details>
+      <details><summary>Можно ли использовать ИИ-ролики и картинки в рекламе?</summary><p>Да. Работаем в сервисах с коммерческой лицензией и передаём вам права на итоговый результат.</p></details>
+      <details><summary>Можно заказать сервис, сайт и ролик вместе?</summary><p>Да, так выходит дешевле и быстрее: один стиль, одна команда, общий контент для всех экранов.</p></details>
     </div>
   </div>
 </section>
