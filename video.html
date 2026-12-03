@@ -648,6 +648,8 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 .swipe-hint{display:none;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--mute)}
 .swipe-hint::after{content:"→";animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(5px)}}
+
+@media (min-width:901px){.feat-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.feat-grid>.card{grid-column:span 2!important}.feat-grid>.card:nth-child(-n+2){grid-column:span 3!important}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0B0E'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -690,7 +692,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     <div class="film">
       <video class="hero-vid hv-wide" id="heroVid" poster="video/hero-reel.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
       <video class="hero-vid hv-tall" poster="video/hero-reel-tall.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      <div class="hv-bars" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+      <div class="hv-bars" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
       <div class="hv-cap"><div><span class="hv-now">Сейчас в кадре</span><span class="hv-t" id="hvCap">Project V — рекламный фильм</span></div><a class="film-play" href="#featured"><span class="pl-ico" aria-hidden="true"></span>Со звуком</a></div>
       <span id="heroTc" hidden></span>
     </div>
@@ -741,6 +743,10 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
         <div class="m-top mono"><span>16:9</span><span>00:00:10</span></div>
         <div class="m-bot mono"><span>Бьюти-реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>Маска с коллагеном: от утра в ванной до победы на корте</h3></div>
+    </article>
+<article class="card" tabindex="0" data-r="h" data-video="video/zen-park.mp4">
+      <div class="media"><video src="video/zen-park.mp4" poster="video/zen-park.jpg" muted loop playsinline preload="metadata"></video></div>
+      <div class="cap"><span class="kind mono">Девелопмент</span><h3>ZEN studio: парк, которого ещё нет, — от первого дерева до эко-пространства</h3></div>
     </article>
     </div>
     <p class="swipe-hint">Листайте вбок</p>
@@ -1512,9 +1518,9 @@ function setNle(p) {
 /* ---------- hero showreel: vertical cut on portrait phones ---------- */
 const heroVid = $('#heroVid');
 if (reduce) heroVid.removeAttribute('autoplay'), heroVid.pause();
-{ const cuts=[0,5.2,7.8,9.8,11.75,13.65,16.6], titles=['Project V — рекламный фильм','Bella — косметологический аппарат','Сбер — «Не забывай жить»','Маска с коллагеном — путь к кубку','«Краденый вол» — мультфильм-притча','Bella — вечер, который запомнят'];
+{ const cuts=[0,6.7,11.3,13.9,15.9,17.85,19.75,22.7], titles=['Project V — рекламный фильм','ZEN studio — парк, которого ещё нет','Bella — косметологический аппарат','Сбер — «Не забывай жить»','Маска с коллагеном — путь к кубку','«Краденый вол» — мультфильм-притча','Bella — вечер, который запомнят'];
   const bars=[...document.querySelectorAll('.hv-bars b')], cap=$('#hvCap'); let cur=-1;
-  const tick=()=>{ const v=[...document.querySelectorAll('.film .hero-vid')].find(x=>x.offsetParent); if(v&&cap){ const t=v.currentTime; let i=cuts.findIndex((c,k)=>t>=c&&t<cuts[k+1]); if(i<0)i=5;
+  const tick=()=>{ const v=[...document.querySelectorAll('.film .hero-vid')].find(x=>x.offsetParent); if(v&&cap){ const t=v.currentTime; let i=cuts.findIndex((c,k)=>t>=c&&t<cuts[k+1]); if(i<0)i=cuts.length-2;
     bars.forEach((b,k)=>b.style.transform=`scaleX(${k<i?1:k>i?0:(t-cuts[i])/(cuts[i+1]-cuts[i])})`);
     if(i!==cur){cur=i;cap.style.opacity=0;setTimeout(()=>{cap.textContent=titles[i];cap.style.opacity=1},200)} } requestAnimationFrame(tick) };
   if (document.body.dataset.page==='home') tick(); }
