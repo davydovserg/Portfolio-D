@@ -571,6 +571,27 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 .ph-title{font:500 clamp(48px,7vw,120px)/.95 var(--f-display);letter-spacing:-.055em;margin:0 0 22px}
 .ph-sub{color:var(--mute);max-width:560px;font-size:18px;margin:0}
 @media (max-width:800px){.feat-grid,.dirs{grid-template-columns:1fr}.page-head{padding-top:calc(150px + env(safe-area-inset-top,0px))}}
+
+/* services as cards */
+.services .h2{font-size:clamp(32px,3.6vw,56px)!important}
+.sv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;margin-bottom:clamp(28px,3.4vw,48px)}
+.sv-head .note{max-width:360px;margin:0;color:var(--mute)}
+.sv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.4vw,22px)}
+.sv{display:flex;flex-direction:column;color:inherit}
+.sv-img{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--ink-2)}
+.sv-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.sv:hover .sv-img img{transform:scale(1.04)}
+.sv-badge{position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:999px;background:#fff;color:#0A0A0A;font-size:11px}
+.sv h3{font:500 clamp(20px,1.6vw,24px)/1.15 var(--f-display);letter-spacing:-.025em;margin:18px 0 8px}
+.sv p{margin:0;color:var(--mute);font-size:15px;line-height:1.5;flex:1}
+.sv-foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--mute)}
+.sv-foot span:last-child{color:var(--paper);transition:transform .4s var(--ease)}
+.sv:hover .sv-foot span:last-child{transform:translateX(4px)}
+.feat-all{display:inline-block;margin-top:10px;color:var(--paper);border-bottom:1px solid currentColor}
+@media (max-width:1000px){.sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sv-grid{grid-template-columns:1fr}}
+/* header aligned with content column */
+.nav{padding-inline:max(clamp(16px,4vw,56px),calc((100% - 1320px) / 2))!important}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0B0E'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -629,9 +650,9 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
   <div class="wrap reel-head">
     <div>
       <p class="eyebrow mono">Избранные работы</p>
-      <h2 class="h2">Реклама уровня <em>большого продакшна</em></h2>
+      <h2 class="h2">ИИ-видео <em>уровня большого продакшна</em></h2>
     </div>
-    <p class="note">Четыре ролика для брендов — полностью созданы с искусственным интеллектом. Нажмите, чтобы посмотреть со звуком.</p>
+    <p class="note">Ролики для брендов, полностью созданные с искусственным интеллектом. Нажмите, чтобы посмотреть со звуком. <a class="feat-all" href="video.html">Все ИИ-видео →</a></p>
   </div>
   <div class="wrap">
     <div class="feat-grid">
@@ -659,11 +680,6 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
         <div class="m-bot mono"><span>Бьюти-реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>Маска с коллагеном: от утра в ванной до победы на корте</h3></div>
     </article>
-    </div>
-    <div class="dirs">
-      <a class="dir" href="video.html"><b>ИИ-видео</b><span class="dir-t">Реклама, кино, персонажи, недвижимость</span><i>→</i></a>
-      <a class="dir" href="sites.html"><b>Сайты</b><span class="dir-t">Лендинги, корпоративные сайты, магазины и платформы</span><i>→</i></a>
-      <a class="dir" href="apps.html"><b>Приложения и AI-сервисы</b><span class="dir-t">Мобильные приложения, видеоаналитика и сервисы на ИИ</span><i>→</i></a>
     </div>
   </div>
 </section>
@@ -943,32 +959,28 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 <!-- SERVICES -->
 <section class="services light panel" id="services" data-pages="home"><div class="wrap">
   <p class="eyebrow mono">Услуги</p>
-  <h2 class="h2" data-reveal>Четыре направления.<br><em>Одна команда.</em></h2>
-  <div class="svc-list">
-    <article class="svc main" data-reveal>
-      <div><h3>AI-сервисы и автоматизация</h3><span class="badge mono">Основное направление</span></div>
-      <div><p>Внедряем искусственный интеллект в работу компании: ассистенты, которые отвечают клиентам 24/7, AI-пульт собственника, видеоаналитика с камер, автоматизация заявок и документов. Подключаем к вашим системам и обучаем команду.</p>
-        <ul class="tags"><li>AI-ассистенты</li><li>Telegram-боты</li><li>Видеоаналитика</li><li>Автоматизация</li><li>Интеграция с CRM</li><li>Обучение команды</li></ul></div>
-      <div class="term mono">Срок<b>от 2 недель</b></div>
-    </article>
-    <article class="svc" data-reveal>
-      <div><h3>Моушн-дизайн на нейросетях</h3></div>
-      <div><p>Анимированные ролики для рекламы, соцсетей, презентаций и сайтов. Генерируем сцены, персонажей, голос и музыку, монтируем и красим как в кино.</p>
-        <ul class="tags"><li>Рекламные ролики</li><li>Reels и Shorts</li><li>Анимация логотипа</li><li>3D-продукт</li><li>ИИ-аватары</li><li>Клипы</li></ul></div>
-      <div class="term mono">Срок<b>от 3 дней</b></div>
-    </article>
-    <article class="svc" data-reveal>
-      <div><h3>Сайты</h3></div>
-      <div><p>Лендинги, корпоративные сайты, интернет-магазины и веб-сервисы с живой анимацией, как на этой странице. Адаптив, SEO-база, заявки в Telegram или CRM.</p>
-        <ul class="tags"><li>Лендинг</li><li>Корпоративный сайт</li><li>Интернет-магазин</li><li>Веб-приложение</li></ul></div>
-      <div class="term mono">Срок<b>от 7 дней</b></div>
-    </article>
-    <article class="svc" data-reveal>
-      <div><h3>Мобильные приложения</h3></div>
-      <div><p>iOS и Android от прототипа до публикации в App Store и Google Play. Каталоги, запись, доставка, личные кабинеты, оплата и push-уведомления.</p>
-        <ul class="tags"><li>iOS</li><li>Android</li><li>UX/UI-дизайн</li><li>Публикация в сторах</li></ul></div>
-      <div class="term mono">Срок<b>от 4 недель</b></div>
-    </article>
+  <div class="sv-head"><h2 class="h2" data-reveal>Четыре направления. <em>Одна команда.</em></h2><p class="note">Каждое направление — это готовые работы, которые можно открыть и посмотреть.</p></div>
+  <div class="sv-grid">
+    <a class="sv" href="apps.html" data-reveal>
+      <div class="sv-img"><img src="work/ai-pult.jpg" alt="" loading="lazy"><span class="sv-badge mono">Основное</span></div>
+      <h3>AI-сервисы и автоматизация</h3><p>Ассистенты и боты для клиентов, видеоаналитика с камер, автоматизация заявок и документов.</p>
+      <div class="sv-foot mono"><span>Срок от 2 недель</span><span>Смотреть работы →</span></div>
+    </a>
+    <a class="sv" href="video.html" data-reveal>
+      <div class="sv-img"><img src="video/project-v-story.jpg" alt="" loading="lazy"></div>
+      <h3>ИИ-видео и моушн</h3><p>Рекламные ролики, Reels, персонажи и кино на нейросетях — без съёмок и аренды.</p>
+      <div class="sv-foot mono"><span>Срок от 3 дней</span><span>Смотреть работы →</span></div>
+    </a>
+    <a class="sv" href="sites.html" data-reveal>
+      <div class="sv-img"><img src="work/vremyakrasoty.jpg" alt="" loading="lazy"></div>
+      <h3>Сайты</h3><p>Лендинги, корпоративные сайты и магазины с живой анимацией, SEO и заявками в CRM.</p>
+      <div class="sv-foot mono"><span>Срок от 7 дней</span><span>Смотреть работы →</span></div>
+    </a>
+    <a class="sv" href="apps.html" data-reveal>
+      <div class="sv-img"><img src="work/svc-apps.jpg" alt="" loading="lazy"></div>
+      <h3>Мобильные приложения</h3><p>iOS и Android: от прототипа до публикации в App Store, Google Play и RuStore.</p>
+      <div class="sv-foot mono"><span>Срок от 4 недель</span><span>Смотреть работы →</span></div>
+    </a>
   </div>
 </div></section>
 
