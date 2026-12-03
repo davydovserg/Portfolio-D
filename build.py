@@ -15,6 +15,9 @@ PAGES = {
 for page, title in PAGES.items():
     s = src.replace('<body data-page="home">', f'<body data-page="{page}">', 1)
     s = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', s, count=1)
+    s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', s, count=1)
+    s = s.replace('<meta property="og:url" content="https://davydovserg.github.io/Portfolio-D/">',
+                  f'<meta property="og:url" content="https://davydovserg.github.io/Portfolio-D/{page}.html">')
     # ссылки на разделы главной ведут на главную
     for anchor in ('services', 'certs', 'top'):
         s = s.replace(f'href="#{anchor}"', f'href="index.html#{anchor}"')
