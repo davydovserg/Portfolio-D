@@ -629,6 +629,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 
 /* ===== MOBILE POLISH ===== */
 .card .m-top,.card .m-bot{display:none!important}
+.card .cap .kind{color:rgba(255,255,255,.78)!important;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 @media (max-width:900px){
   .nav{background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:8px!important}
   .nav-links{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
@@ -644,6 +645,17 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
   .swipe-hint{display:flex}
   .nle{display:none!important}
   .sv-head{margin-bottom:22px}
+  .sv-foot{flex-wrap:wrap;gap:6px 14px;font-size:12px}.sv-foot span{white-space:nowrap}
+  .cert-meta{font-size:12px!important;line-height:1.4}
+  .card .kind{font-size:11.5px!important}
+  /* sites page: work first, client list after, compact */
+  #portfolio .wrap{display:flex;flex-direction:column}
+  #portfolio .clients{order:2;margin:64px 0 0}
+  #portfolio .cl-grid li{min-height:0;padding:14px 12px;gap:8px}
+  #portfolio .cl-grid b{font-size:15px}
+  #portfolio .cl-grid .mono{font-size:11px;line-height:1.3}
+  .pf-meta h3{overflow-wrap:anywhere}
+  .pipe-grid{width:auto!important;max-width:100%}
 }
 .swipe-hint{display:none;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--mute)}
 .swipe-hint::after{content:"→";animation:nudge 1.6s ease-in-out infinite}
