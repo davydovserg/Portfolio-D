@@ -1487,7 +1487,7 @@ function setNle(p) {
 /* ---------- hero showreel: vertical cut on portrait phones ---------- */
 const heroVid = $('#heroVid');
 if (reduce) heroVid.removeAttribute('autoplay'), heroVid.pause();
-{ const cuts=[0,2.8,5.4,7.4,9.35,11.25,14.05], titles=['Project V — рекламный фильм','Bella — косметологический аппарат','Сбер — «Не забывай жить»','Маска с коллагеном — путь к кубку','«Краденый вол» — мультфильм-притча','Bella — вечер, который запомнят'];
+{ const cuts=[0,5.2,7.8,9.8,11.75,13.65,16.6], titles=['Project V — рекламный фильм','Bella — косметологический аппарат','Сбер — «Не забывай жить»','Маска с коллагеном — путь к кубку','«Краденый вол» — мультфильм-притча','Bella — вечер, который запомнят'];
   const bars=[...document.querySelectorAll('.hv-bars b')], cap=$('#hvCap'); let cur=-1;
   const tick=()=>{ const v=[...document.querySelectorAll('.film .hero-vid')].find(x=>x.offsetParent); if(v&&cap){ const t=v.currentTime; let i=cuts.findIndex((c,k)=>t>=c&&t<cuts[k+1]); if(i<0)i=5;
     bars.forEach((b,k)=>b.style.transform=`scaleX(${k<i?1:k>i?0:(t-cuts[i])/(cuts[i+1]-cuts[i])})`);
@@ -1538,7 +1538,7 @@ const heroChars = splitChars($('.hero-title'));
 gsap.set(heroChars, { yPercent: 115, rotate: 6 });
 gsap.set('[data-fade]', { y: 30, opacity: 0 });
 gsap.timeline({ delay: .1 })
-  .fromTo('.hero-vid', { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 2.4, ease: 'power2.out' }, 0)
+  .fromTo('.hero-vid', { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power1.out' }, 0)
   .from('.vf', { opacity: 0, duration: 1, ease: 'power2.out' }, .6)
   .to(heroChars, { yPercent: 0, rotate: 0, duration: 1.3, ease: E, stagger: .035 }, .5)
   .to('[data-fade]', { y: 0, opacity: 1, duration: 1.1, ease: E, stagger: .12 }, 1.1);
@@ -1547,7 +1547,7 @@ gsap.timeline({ delay: .1 })
 gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
   .to('.hero-top', { y: -80, opacity: 0, ease: 'none' }, 0)
   .to('.vf', { opacity: 0, ease: 'none' }, 0)
-  .to('.hero-vid', { scale: 1.06, ease: 'none' }, 0);
+  ;
 
 /* marquee with scroll velocity */
 const mq = gsap.to('#mq', { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
