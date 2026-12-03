@@ -1518,7 +1518,7 @@ function setNle(p) {
 /* ---------- hero showreel: vertical cut on portrait phones ---------- */
 const heroVid = $('#heroVid');
 if (reduce) heroVid.removeAttribute('autoplay'), heroVid.pause();
-{ const cuts=[0,6.7,11.3,13.9,15.9,17.85,19.75,22.7], titles=['Project V — рекламный фильм','ZEN studio — парк, которого ещё нет','Bella — косметологический аппарат','Сбер — «Не забывай жить»','Маска с коллагеном — путь к кубку','«Краденый вол» — мультфильм-притча','Bella — вечер, который запомнят'];
+{ const cuts=[0,7.0,14.7,17.3,19.3,21.25,23.15,26.0], titles=['Project V — рекламный фильм','ZEN studio — парк, которого ещё нет','Bella — косметологический аппарат','Сбер — «Не забывай жить»','Маска с коллагеном — путь к кубку','«Краденый вол» — мультфильм-притча','Bella — вечер, который запомнят'];
   const bars=[...document.querySelectorAll('.hv-bars b')], cap=$('#hvCap'); let cur=-1;
   const tick=()=>{ const v=[...document.querySelectorAll('.film .hero-vid')].find(x=>x.offsetParent); if(v&&cap){ const t=v.currentTime; let i=cuts.findIndex((c,k)=>t>=c&&t<cuts[k+1]); if(i<0)i=cuts.length-2;
     bars.forEach((b,k)=>b.style.transform=`scaleX(${k<i?1:k>i?0:(t-cuts[i])/(cuts[i+1]-cuts[i])})`);
