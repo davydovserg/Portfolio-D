@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}
 .vf-cross::before{left:50%;top:0;bottom:0;width:1px}
 .vf-cross::after{top:50%;left:0;right:0;height:1px}
 .hero-inner{position:relative;z-index:3;width:100%;padding-bottom:clamp(70px,11vh,130px)}
-.hero-title{font:800 clamp(42px,10.8vw,190px)/.9 var(--f-display);letter-spacing:-.05em;margin:0 0 34px;text-wrap:balance}
+.hero-title{font:800 clamp(42px,9.6vw,168px)/.9 var(--f-display);letter-spacing:-.05em;margin:0 0 34px;text-wrap:balance}
 .hero-title em{font-style:normal;color:var(--tungsten);white-space:nowrap}
 .hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px}
 .hero-sub{max-width:520px;margin:0;color:rgba(241,235,227,.82);font-size:clamp(16px,1.35vw,19px)}
@@ -477,6 +477,15 @@ html{overflow-x:clip}
 .tm-un{font:800 clamp(16px,1.35vw,20px) var(--f-body);letter-spacing:.06em;text-transform:lowercase}
 .tm-an{font:500 clamp(16px,1.35vw,20px) var(--f-body);letter-spacing:-.01em}
 @media (max-width:520px){.trust{gap:12px 22px}.trust-lbl{flex:1 0 100%}.tm-ox{letter-spacing:.1em}}
+.certs-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
+.cert-big .cert-img img.ox-img{aspect-ratio:1400/991}.cert-big .cert-img img.un-img{aspect-ratio:1400/991;object-fit:cover;background:#fff}
+.cert-big .cert-cap b{font:700 clamp(17px,1.6vw,22px)/1.25 var(--f-display);letter-spacing:-.02em}
+.certs-sub{color:var(--mute);margin:clamp(40px,5vw,64px) 0 16px;padding-top:20px;border-top:1px solid var(--line)}
+.certs-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.certs-grid .cert-cap{flex-direction:column;gap:6px}.certs-grid .cert-cap b{font-size:13px}.certs-grid .cert-meta{font-size:10px}
+@media (max-width:1000px){.certs-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:640px){.certs-top{grid-template-columns:1fr}.certs-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.manifesto p.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;margin:0 0 24px;color:var(--tungsten-2)}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0B0E'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -493,7 +502,7 @@ html{overflow-x:clip}
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="KADR Studio, наверх"><span class="logo-rec"></span>KADR<sup>studio</sup></a>
   <nav class="nav-links" aria-label="Разделы">
-    <span class="nav-ind" aria-hidden="true"></span><a href="#reel">Работы</a><a href="#certs">Сертификаты</a><a href="#services">Услуги</a><a href="#portfolio">Сайты и приложения</a><a href="#process">Процесс</a><a href="#faq">Вопросы</a>
+    <span class="nav-ind" aria-hidden="true"></span><a href="#reel">Работы</a><a href="#services">Услуги</a><a href="#portfolio">Сайты и приложения</a><a href="#certs">Сертификаты</a><a href="#process">Процесс</a><a href="#faq">Вопросы</a>
   </nav>
   <div class="tc mono" title="Таймкод страницы"><span>TC</span><b id="tc">00:00:00:00</b></div>
   <a class="btn btn-sm magnetic" href="#contact">Обсудить проект</a>
@@ -528,77 +537,7 @@ html{overflow-x:clip}
   </div>
 </section>
 
-<!-- OXFORD × UNESCO CERTIFICATE -->
-<section class="unesco" id="oxford">
-  <div class="wrap unesco-card">
-    <a class="cert-img" href="https://certify.sbs.ox.ac.uk/fa36433b-56c6-42d8-9124-8e36df2c297d" target="_blank" rel="noopener" aria-label="Проверить сертификат Оксфорд × ЮНЕСКО"><img class="ox-img" src="certs/oxford-unesco-ai-gov.webp" alt="Сертификат University of Oxford Saïd Business School и UNESCO: AI and Digital Transformation in Government, Sergey Davydov" width="1400" height="991" loading="eager"></a>
-    <div class="unesco-head">
-      <p class="eyebrow mono">University of Oxford × UNESCO · декабрь 2026</p>
-      <h2 class="unesco-title">Оксфорд × <em>ЮНЕСКО</em></h2>
-    </div>
-    <div class="unesco-body">
-      <p class="note">Курс Saïd Business School Оксфордского университета и ЮНЕСКО о цифровой трансформации и ИИ в государстве: данные как общественное достояние, права человека и этика, надёжное управление ИИ, инклюзивные услуги и лидерство в цифровых изменениях.</p>
-      <div class="unesco-facts mono"><span><b>AI and Digital Transformation in Government</b></span><span>6 модулей · итоговый тест 24/24 (100 %)</span><span>Подписи: Caroline Williams (Oxford Saïd) · Guilherme Canela (UNESCO)</span><span>CPD Certified</span></div>
-      <a class="unesco-link mono" href="https://certify.sbs.ox.ac.uk/fa36433b-56c6-42d8-9124-8e36df2c297d" target="_blank" rel="noopener">Проверить сертификат ↗</a>
-    </div>
-  </div>
-</section>
 
-<!-- UNESCO CERTIFICATE -->
-<section class="unesco" id="unesco">
-  <div class="wrap unesco-card">
-    <a class="cert-img" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener" aria-label="Проверить сертификат ЮНЕСКО"><img src="certs/unesco-ethics-ai.webp" alt="Сертификат UNESCO: Global MOOC on the Ethics of AI, Sergey Davydov" width="1174" height="902" loading="eager"></a>
-    <div class="unesco-head">
-      <p class="eyebrow mono">UNESCO × LG AI Research · декабрь 2026</p>
-      <h2 class="unesco-title">Этика ИИ — сертификат <em>ЮНЕСКО</em></h2>
-    </div>
-    <div class="unesco-body">
-      <p class="note">Глобальный курс ЮНЕСКО по этике искусственного интеллекта на основе Рекомендации ЮНЕСКО, принятой 193 странами. Приватность и защита данных, справедливость алгоритмов, соразмерность, человеческий контроль и ответственное внедрение ИИ в бизнес.</p>
-      <div class="unesco-facts mono"><span><b>Global MOOC on the Ethics of AI</b></span><span>10 модулей · итоговый экзамен сдан</span><span>Личность подтверждена Coursera · Sergey Davydov</span></div>
-      <a class="unesco-link mono" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener">Проверить сертификат ↗</a>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFICATES -->
-<section class="certs" id="certs">
-  <div class="wrap reel-head">
-    <div>
-      <p class="eyebrow mono">Anthropic Academy · ноябрь 2026</p>
-      <h2 class="h2">Сертифицирован <em>Anthropic</em></h2>
-    </div>
-    <p class="note">Шесть официальных курсов от создателей Claude: разработка, API, агенты, создание продуктов и работа с ИИ в бизнесе. Каждый сертификат выдан на моё имя и проверяется на сайте учебной платформы Anthropic.</p>
-  </div>
-  <div class="wrap">
-    <div class="certs-grid">
-      <figure class="cert cert-main" style="margin:0">
-        <a class="cert-img" href="https://verify.skilljar.com/c/bobawrggxxeh" target="_blank" rel="noopener" aria-label="Проверить сертификат AI Fluency for Builders"><img src="certs/ai-fluency-builders.webp" alt="Сертификат Anthropic: AI Fluency for Builders, Sergey Davydov" width="1484" height="1124" loading="eager"></a>
-        <figcaption class="cert-cap"><span><b>AI Fluency for Builders</b><br><span class="cert-meta mono">ИИ в разработке продуктов · совместно с CodePath</span></span><a class="mono" href="https://verify.skilljar.com/c/bobawrggxxeh" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
-      </figure>
-      <figure class="cert cert-main" style="margin:0">
-        <a class="cert-img" href="https://verify.skilljar.com/c/y9d2yxdh82zf" target="_blank" rel="noopener" aria-label="Проверить сертификат AI Fluency for Small Businesses"><img src="certs/ai-fluency-small-business.webp" alt="Сертификат Anthropic: AI Fluency for Small Businesses, Sergey Davydov" width="1484" height="1124" loading="eager"></a>
-        <figcaption class="cert-cap"><span><b>AI Fluency for Small Businesses</b><br><span class="cert-meta mono">ИИ в малом бизнесе · совместно с PayPal</span></span><a class="mono" href="https://verify.skilljar.com/c/y9d2yxdh82zf" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
-      </figure>
-      <figure class="cert" style="margin:0">
-        <a class="cert-img" href="https://verify.skilljar.com/c/jd4yyfrtudxu" target="_blank" rel="noopener" aria-label="Проверить сертификат Claude Code 101"><img src="certs/claude-code-101.webp" alt="Сертификат Anthropic: Claude Code 101, Sergey Davydov" width="1484" height="1124" loading="eager"></a>
-        <figcaption class="cert-cap"><span><b>Claude Code 101</b><br><span class="cert-meta mono">Разработка с Claude Code</span></span><a class="mono" href="https://verify.skilljar.com/c/jd4yyfrtudxu" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
-      </figure>
-      <figure class="cert" style="margin:0">
-        <a class="cert-img" href="https://verify.skilljar.com/c/dqz5p6x7axvz" target="_blank" rel="noopener" aria-label="Проверить сертификат Claude Platform 101"><img src="certs/claude-platform-101.webp" alt="Сертификат Anthropic: Claude Platform 101, Sergey Davydov" width="1484" height="1124" loading="eager"></a>
-        <figcaption class="cert-cap"><span><b>Claude Platform 101</b><br><span class="cert-meta mono">Продукты на Claude API</span></span><a class="mono" href="https://verify.skilljar.com/c/dqz5p6x7axvz" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
-      </figure>
-      <figure class="cert" style="margin:0">
-        <a class="cert-img" href="https://verify.skilljar.com/c/rdqvkc8jfd32" target="_blank" rel="noopener" aria-label="Проверить сертификат Introduction to Claude Cowork"><img src="certs/claude-cowork-intro.webp" alt="Сертификат Anthropic: Introduction to Claude Cowork, Sergey Davydov" width="1484" height="1124" loading="lazy"></a>
-        <figcaption class="cert-cap"><span><b>Introduction to Claude Cowork</b><br><span class="cert-meta mono">Агент для рабочих задач</span></span><a class="mono" href="https://verify.skilljar.com/c/rdqvkc8jfd32" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
-      </figure>
-      <figure class="cert" style="margin:0">
-        <a class="cert-img" href="https://verify.skilljar.com/c/uxw4bt5p37j5" target="_blank" rel="noopener" aria-label="Проверить сертификат AI Fluency: Framework &amp; Foundations"><img src="certs/ai-fluency-foundations.webp" alt="Сертификат Anthropic: AI Fluency: Framework &amp; Foundations, Sergey Davydov" width="1484" height="1124" loading="lazy"></a>
-        <figcaption class="cert-cap"><span><b>AI Fluency: Framework &amp; Foundations</b><br><span class="cert-meta mono">Методология 4D</span></span><a class="mono" href="https://verify.skilljar.com/c/uxw4bt5p37j5" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
-      </figure>
-    </div>
-    <div class="certs-foot mono"><span><b>6</b> сертификатов · Sergey Davydov</span><span>Нажмите на сертификат, чтобы открыть его проверку</span></div>
-  </div>
-</section>
 
 <!-- REEL -->
 <section class="reel" id="reel">
@@ -611,11 +550,11 @@ html{overflow-x:clip}
   </div>
   <div class="wrap reel-body">
   <div class="reel-grid" id="track">
-    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/tennis.mp4">
-      <div class="media"><video src="video/tennis.mp4" poster="video/tennis.jpg" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>16:9</span><span>00:00:10</span></div>
-        <div class="m-bot mono"><span>Бьюти-реклама</span><span>AI</span></div></div>
-      <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>Маска с коллагеном: от утра в ванной до победы на корте</h3></div>
+    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/project-v-story.mp4">
+      <div class="media"><video src="video/project-v-story.mp4" poster="video/project-v-story.jpg" muted loop playsinline preload="none"></video>
+        <div class="m-top mono"><span>16:9</span><span>00:00:11</span></div>
+        <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
+      <div class="cap"><span class="kind mono">Реклама</span><h3>Рекламный ролик Project V: целая история за 11 секунд</h3></div>
     </article>
     <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/sber.mp4">
       <div class="media"><video src="video/sber.mp4" poster="video/sber.jpg" muted loop playsinline preload="none"></video>
@@ -677,11 +616,11 @@ html{overflow-x:clip}
         <div class="m-bot mono"><span>VFX</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">VFX</span><h3>Дух растения: VFX-сцена в стиле блокбастера</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="h" data-video="video/project-v-story.mp4">
-      <div class="media"><video src="video/project-v-story.mp4" poster="video/project-v-story.jpg" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>16:9</span><span>00:00:11</span></div>
-        <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
-      <div class="cap"><span class="kind mono">Реклама</span><h3>Рекламный ролик Project V: целая история за 11 секунд</h3></div>
+    <article class="card" tabindex="0" data-r="h" data-video="video/tennis.mp4">
+      <div class="media"><video src="video/tennis.mp4" poster="video/tennis.jpg" muted loop playsinline preload="none"></video>
+        <div class="m-top mono"><span>16:9</span><span>00:00:10</span></div>
+        <div class="m-bot mono"><span>Бьюти-реклама</span><span>AI</span></div></div>
+      <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>Маска с коллагеном: от утра в ванной до победы на корте</h3></div>
     </article>
     <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/santehtop.mp4">
       <div class="media"><video src="video/santehtop.mp4" poster="video/santehtop.jpg" muted loop playsinline preload="none"></video>
@@ -809,23 +748,23 @@ html{overflow-x:clip}
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="mq-track" id="mq">
-    <span>Моушн на ИИ</span><span>Рекламные ролики</span><span>Reels и Shorts</span><span>3D-анимация</span><span>Сайты</span><span>iOS и Android</span>
-    <span>Моушн на ИИ</span><span>Рекламные ролики</span><span>Reels и Shorts</span><span>3D-анимация</span><span>Сайты</span><span>iOS и Android</span>
+    <span>AI-сервисы</span><span>Автоматизация</span><span>AI-ассистенты</span><span>Видеоаналитика</span><span>Сайты</span><span>iOS и Android</span><span>Ролики на ИИ</span>
+    <span>AI-сервисы</span><span>Автоматизация</span><span>AI-ассистенты</span><span>Видеоаналитика</span><span>Сайты</span><span>iOS и Android</span><span>Ролики на ИИ</span>
   </div>
 </div>
 
 <!-- MANIFESTO -->
 <section class="manifesto wrap">
   <p class="eyebrow mono">Что мы делаем</p>
-  <p data-words>Мы делаем кадры, которые <span class="hl">невозможно снять.</span> Камера пролетает сквозь витрину, продукт собирается из света, персонаж говорит на пяти языках. Нейросеть генерирует, режиссёр отвечает за смысл, ритм и вкус.</p>
-  <div class="sign mono"><span>Режиссура</span><span>Генерация</span><span>Монтаж</span><span>Цвет</span><span>Звук</span></div>
+  <p data-words>Мы внедряем ИИ так, чтобы он <span class="hl">работал на ваш бизнес.</span> Ассистент отвечает клиентам ночью, камера сама замечает нарушение, ролик снимается без съёмочной группы. Нейросеть берёт рутину, мы отвечаем за смысл, качество и вкус.</p>
+  <div class="sign mono"><span>Стратегия</span><span>AI-сервисы</span><span>Сайты</span><span>Приложения</span><span>Видео</span></div>
 </section>
 
 <!-- PIPELINE -->
 <section class="pipe" id="pipeline">
   <div class="wrap pipe-grid">
     <div>
-      <p class="eyebrow mono">Пайплайн</p>
+      <p class="eyebrow mono">Пайплайн · видео</p>
       <h2 class="h2">Как рождается <em>кадр</em></h2>
       <ol class="pipe-steps">
         <li class="on"><span class="mono">01</span><div><b>Промпт</b><p>Переводим задачу на язык нейросети: свет, оптика, движение камеры.</p></div></li>
@@ -870,10 +809,16 @@ html{overflow-x:clip}
 <!-- SERVICES -->
 <section class="services light panel" id="services"><div class="wrap">
   <p class="eyebrow mono">Услуги</p>
-  <h2 class="h2" data-reveal>Три направления.<br><em>Одна команда.</em></h2>
+  <h2 class="h2" data-reveal>Четыре направления.<br><em>Одна команда.</em></h2>
   <div class="svc-list">
     <article class="svc main" data-reveal>
-      <div><h3>Моушн-дизайн на нейросетях</h3><span class="badge mono">Основное направление</span></div>
+      <div><h3>AI-сервисы и автоматизация</h3><span class="badge mono">Основное направление</span></div>
+      <div><p>Внедряем искусственный интеллект в работу компании: ассистенты, которые отвечают клиентам 24/7, AI-пульт собственника, видеоаналитика с камер, автоматизация заявок и документов. Подключаем к вашим системам и обучаем команду.</p>
+        <ul class="tags"><li>AI-ассистенты</li><li>Telegram-боты</li><li>Видеоаналитика</li><li>Автоматизация</li><li>Интеграция с CRM</li><li>Обучение команды</li></ul></div>
+      <div class="term mono">Срок<b>от 2 недель</b></div>
+    </article>
+    <article class="svc" data-reveal>
+      <div><h3>Моушн-дизайн на нейросетях</h3></div>
       <div><p>Анимированные ролики для рекламы, соцсетей, презентаций и сайтов. Генерируем сцены, персонажей, голос и музыку, монтируем и красим как в кино.</p>
         <ul class="tags"><li>Рекламные ролики</li><li>Reels и Shorts</li><li>Анимация логотипа</li><li>3D-продукт</li><li>ИИ-аватары</li><li>Клипы</li></ul></div>
       <div class="term mono">Срок<b>от 3 дней</b></div>
@@ -1007,15 +952,66 @@ html{overflow-x:clip}
   </div>
 </section>
 
+<!-- CERTIFICATES -->
+<section class="certs" id="certs">
+  <div class="wrap reel-head">
+    <div>
+      <p class="eyebrow mono">University of Oxford · UNESCO · Anthropic</p>
+      <h2 class="h2">Квалификация, <em>которую можно проверить</em></h2>
+    </div>
+    <p class="note">Международные сертификаты по искусственному интеллекту, его этике и внедрению — на имя Sergey Davydov. Каждый открывается на официальной странице проверки.</p>
+  </div>
+  <div class="wrap">
+    <div class="certs-top">
+      <figure class="cert cert-big" id="oxford" style="margin:0">
+        <a class="cert-img" href="https://certify.sbs.ox.ac.uk/fa36433b-56c6-42d8-9124-8e36df2c297d" target="_blank" rel="noopener" aria-label="Проверить сертификат University of Oxford × UNESCO"><img class="ox-img" src="certs/oxford-unesco-ai-gov.webp" alt="Сертификат University of Oxford Saïd Business School и UNESCO: AI and Digital Transformation in Government, Sergey Davydov" width="1400" height="991" loading="lazy"></a>
+        <figcaption class="cert-cap"><span><span class="cert-meta mono">University of Oxford × UNESCO · 2026</span><br><b>AI and Digital Transformation in Government</b></span><a class="mono" href="https://certify.sbs.ox.ac.uk/fa36433b-56c6-42d8-9124-8e36df2c297d" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
+      </figure>
+      <figure class="cert cert-big" id="unesco" style="margin:0">
+        <a class="cert-img" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener" aria-label="Проверить сертификат UNESCO Ethics of AI"><img class="un-img" src="certs/unesco-ethics-ai.webp" alt="Сертификат UNESCO: Global MOOC on the Ethics of AI, Sergey Davydov" width="1174" height="902" loading="lazy"></a>
+        <figcaption class="cert-cap"><span><span class="cert-meta mono">UNESCO × LG AI Research · 2026</span><br><b>Global MOOC on the Ethics of AI</b></span><a class="mono" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
+      </figure>
+    </div>
+    <p class="certs-sub mono">Anthropic Academy — создатели Claude · 6 курсов</p>
+    <div class="certs-grid">
+      <figure class="cert" style="margin:0">
+        <a class="cert-img" href="https://verify.skilljar.com/c/bobawrggxxeh" target="_blank" rel="noopener" aria-label="Проверить сертификат AI Fluency for Builders"><img src="certs/ai-fluency-builders.webp" alt="Сертификат Anthropic: AI Fluency for Builders, Sergey Davydov" width="1484" height="1124" loading="lazy"></a>
+        <figcaption class="cert-cap"><span><b>AI Fluency for Builders</b><br><span class="cert-meta mono">ИИ в разработке продуктов · совместно с CodePath</span></span><a class="mono" href="https://verify.skilljar.com/c/bobawrggxxeh" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
+      </figure>
+      <figure class="cert" style="margin:0">
+        <a class="cert-img" href="https://verify.skilljar.com/c/y9d2yxdh82zf" target="_blank" rel="noopener" aria-label="Проверить сертификат AI Fluency for Small Businesses"><img src="certs/ai-fluency-small-business.webp" alt="Сертификат Anthropic: AI Fluency for Small Businesses, Sergey Davydov" width="1484" height="1124" loading="lazy"></a>
+        <figcaption class="cert-cap"><span><b>AI Fluency for Small Businesses</b><br><span class="cert-meta mono">ИИ в малом бизнесе · совместно с PayPal</span></span><a class="mono" href="https://verify.skilljar.com/c/y9d2yxdh82zf" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
+      </figure>
+      <figure class="cert" style="margin:0">
+        <a class="cert-img" href="https://verify.skilljar.com/c/jd4yyfrtudxu" target="_blank" rel="noopener" aria-label="Проверить сертификат Claude Code 101"><img src="certs/claude-code-101.webp" alt="Сертификат Anthropic: Claude Code 101, Sergey Davydov" width="1484" height="1124" loading="lazy"></a>
+        <figcaption class="cert-cap"><span><b>Claude Code 101</b><br><span class="cert-meta mono">Разработка с Claude Code</span></span><a class="mono" href="https://verify.skilljar.com/c/jd4yyfrtudxu" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
+      </figure>
+      <figure class="cert" style="margin:0">
+        <a class="cert-img" href="https://verify.skilljar.com/c/dqz5p6x7axvz" target="_blank" rel="noopener" aria-label="Проверить сертификат Claude Platform 101"><img src="certs/claude-platform-101.webp" alt="Сертификат Anthropic: Claude Platform 101, Sergey Davydov" width="1484" height="1124" loading="lazy"></a>
+        <figcaption class="cert-cap"><span><b>Claude Platform 101</b><br><span class="cert-meta mono">Продукты на Claude API</span></span><a class="mono" href="https://verify.skilljar.com/c/dqz5p6x7axvz" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
+      </figure>
+      <figure class="cert" style="margin:0">
+        <a class="cert-img" href="https://verify.skilljar.com/c/rdqvkc8jfd32" target="_blank" rel="noopener" aria-label="Проверить сертификат Introduction to Claude Cowork"><img src="certs/claude-cowork-intro.webp" alt="Сертификат Anthropic: Introduction to Claude Cowork, Sergey Davydov" width="1484" height="1124" loading="lazy"></a>
+        <figcaption class="cert-cap"><span><b>Introduction to Claude Cowork</b><br><span class="cert-meta mono">Агент для рабочих задач</span></span><a class="mono" href="https://verify.skilljar.com/c/rdqvkc8jfd32" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
+      </figure>
+      <figure class="cert" style="margin:0">
+        <a class="cert-img" href="https://verify.skilljar.com/c/uxw4bt5p37j5" target="_blank" rel="noopener" aria-label="Проверить сертификат AI Fluency: Framework &amp; Foundations"><img src="certs/ai-fluency-foundations.webp" alt="Сертификат Anthropic: AI Fluency: Framework &amp; Foundations, Sergey Davydov" width="1484" height="1124" loading="lazy"></a>
+        <figcaption class="cert-cap"><span><b>AI Fluency: Framework &amp; Foundations</b><br><span class="cert-meta mono">Методология 4D</span></span><a class="mono" href="https://verify.skilljar.com/c/uxw4bt5p37j5" target="_blank" rel="noopener">Проверить ↗</a></figcaption>
+      </figure>
+    </div>
+    <div class="certs-foot mono"><span><b>8</b> международных сертификатов · Sergey Davydov</span><span>Нажмите на сертификат, чтобы открыть его проверку</span></div>
+  </div>
+</section>
+
 <!-- WHY -->
 <section class="why light panel" id="why"><div class="wrap">
   <p class="eyebrow mono">Почему ИИ</p>
-  <h2 class="h2" data-reveal>Бюджет уходит в идею,<br><em>а не в логистику</em></h2>
+  <h2 class="h2" data-reveal>Бюджет уходит в результат,<br><em>а не в рутину</em></h2>
   <div class="vs" data-reveal>
-    <div class="old"><h3 class="mono">Классический продакшн</h3>
-      <ul><li>Съёмочная группа, свет, оператор</li><li>Аренда локаций и реквизита</li><li>Недели подготовки к съёмочному дню</li><li>Пересъёмка означает новый бюджет</li><li>Невозможные кадры стоят как фильм</li></ul></div>
-    <div class="new"><h3 class="mono">Через ИИ в KADR</h3>
-      <ul><li>Команда из режиссёра и моушн-дизайнера</li><li>Любая локация, эпоха и погода</li><li>Первые варианты за несколько дней</li><li>Правки без выезда на площадку</li><li>Невозможные кадры — норма жанра</li></ul></div>
+    <div class="old"><h3 class="mono">Классический подход</h3>
+      <ul><li>Большой штат и долгие согласования</li><li>Съёмки, аренда, логистика</li><li>Месяцы до первого результата</li><li>Рутина делается вручную</li><li>Каждая правка — новый бюджет</li></ul></div>
+    <div class="new"><h3 class="mono">С ИИ в KADR</h3>
+      <ul><li>Сертифицированный эксперт и нейросети</li><li>Любая локация, эпоха и погода — без съёмок</li><li>Первые результаты за несколько дней</li><li>Рутину берёт ИИ, людям остаются решения</li><li>Правки быстро и без лишних затрат</li></ul></div>
   </div>
 </div></section>
 
@@ -1023,7 +1019,7 @@ html{overflow-x:clip}
 <section class="process panel" id="process">
   <div class="wrap">
     <p class="eyebrow mono">Процесс</p>
-    <h2 class="h2" data-reveal>Как мы делаем ролик</h2>
+    <h2 class="h2" data-reveal>Как мы работаем</h2>
     <div class="nle" id="nle">
       <div class="nle-head mono"><span>KADR_project_v1.prproj</span><b id="nleTc">00:00:00:00</b></div>
       <div class="lanes">
@@ -1031,10 +1027,10 @@ html{overflow-x:clip}
         <span class="lb mono">V1</span>
         <div class="clips" id="clips">
           <div class="clip" style="--f:1"><b>Бриф</b><span class="mono">День 1</span></div>
-          <div class="clip" style="--f:1.3"><b>Сценарий</b><span class="mono">1–2 дня</span></div>
-          <div class="clip" style="--f:1.9"><b>Генерация</b><span class="mono">2–5 дней</span></div>
-          <div class="clip" style="--f:1.5"><b>Монтаж</b><span class="mono">1–3 дня</span></div>
-          <div class="clip" style="--f:.9"><b>Сдача</b><span class="mono">Финал</span></div>
+          <div class="clip" style="--f:1.3"><b>Концепция</b><span class="mono">1–2 дня</span></div>
+          <div class="clip" style="--f:1.9"><b>Создание</b><span class="mono">2–5 дней</span></div>
+          <div class="clip" style="--f:1.5"><b>Доводка</b><span class="mono">1–3 дня</span></div>
+          <div class="clip" style="--f:.9"><b>Запуск</b><span class="mono">Финал</span></div>
         </div>
         <span class="lb mono">A1</span><div class="wave" id="wave"></div>
         <span class="lb mono">KF</span><div class="keys"><i style="left:3%"></i><i style="left:15%"></i><i style="left:34%"></i><i style="left:47%"></i><i style="left:61%"></i><i style="left:78%"></i><i style="left:96%"></i></div>
@@ -1042,11 +1038,11 @@ html{overflow-x:clip}
       </div>
     </div>
     <div class="steps5" id="steps5">
-      <div><span class="mono">01</span><h3>Бриф</h3><p>Созвон на 30 минут: цель, площадка, референсы. Фиксируем срок и стоимость.</p></div>
-      <div><span class="mono">02</span><h3>Сценарий</h3><p>Сценарий и раскадровка на согласование. Здесь дешевле всего что-то менять.</p></div>
-      <div><span class="mono">03</span><h3>Генерация</h3><p>Генерируем планы, голос и музыку. Показываем черновой монтаж.</p></div>
-      <div><span class="mono">04</span><h3>Монтаж</h3><p>Правки, цветокор, саунд-дизайн и титры.</p></div>
-      <div><span class="mono">05</span><h3>Сдача</h3><p>Файлы под все площадки: 9:16, 1:1 и 16:9.</p></div>
+      <div><span class="mono">01</span><h3>Бриф</h3><p>Созвон на 30 минут: цель, задачи, референсы. Фиксируем срок и стоимость.</p></div>
+      <div><span class="mono">02</span><h3>Концепция</h3><p>Сценарий, прототип или схема сервиса на согласование. Здесь дешевле всего что-то менять.</p></div>
+      <div><span class="mono">03</span><h3>Создание</h3><p>Генерируем, разрабатываем, настраиваем ИИ. Показываем черновой результат.</p></div>
+      <div><span class="mono">04</span><h3>Доводка</h3><p>Правки и тесты — до результата, за который не стыдно.</p></div>
+      <div><span class="mono">05</span><h3>Запуск</h3><p>Публикуем, подключаем к вашим системам, передаём всё под ключ.</p></div>
     </div>
   </div>
 </section>
@@ -1068,8 +1064,8 @@ html{overflow-x:clip}
 <section class="contact" id="contact">
   <div class="wrap">
     <p class="eyebrow mono">Контакты</p>
-    <h2 class="contact-title" data-split>Сгенерируем <em>ваш кадр?</em></h2>
-    <p class="contact-lead">Напишите, что вам нужно: ролик, сайт или приложение. Ответим с идеями и сметой.</p>
+    <h2 class="contact-title" data-split>Внедрим ИИ <em>в ваш бизнес?</em></h2>
+    <p class="contact-lead">Напишите, что вам нужно: AI-сервис, сайт, приложение или ролик. Ответим с идеями и сметой.</p>
     <!-- КОНТАКТЫ -->
     <div class="contacts">
       <a class="ct" href="https://t.me/DavydoV_Sss" target="_blank" rel="noopener"><span class="mono">Telegram</span><b>@DavydoV_Sss</b><i>→</i></a>
@@ -1235,7 +1231,7 @@ const pSteps = $$('.pipe-steps li');
 function setPipe(p) {
   if (pipe) {
     pipe.noise = p < .25 ? 1 : p < .5 ? 1 - .3 * map(p, .25, .5) : .7 * (1 - map(p, .5, .76));
-    pipe.pix = p < .25 ? 30 : p < .5 ? 30 - 16 * map(p, .25, .5) : 14 - 13 * map(p, .5, .72);
+    pipe.pix = p < .25 ? 6 : p < .5 ? 6 - 3 * map(p, .25, .5) : 3 - 2 * map(p, .5, .72);
     pipe.grade = map(p, .74, .98);
   }
   $('#promptText').textContent = PROMPT.slice(0, Math.round(PROMPT.length * map(p, .02, .22)));
