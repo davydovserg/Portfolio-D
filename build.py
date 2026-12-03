@@ -22,7 +22,7 @@ for page, title in PAGES.items():
     # активный пункт меню
     s = s.replace(f'data-nav="{page}"', f'data-nav="{page}" class="cur"')
     # шоурил главной на внутренних страницах не грузим
-    s = s.replace('src="video/showreel-wide.mp4" poster="video/showreel-wide.jpg" autoplay',
-                  'poster="video/showreel-wide.jpg"')
+    s = s.replace('src="video/hero-reel.mp4" poster="video/hero-reel.jpg" autoplay',
+                  'poster="video/hero-reel.jpg"')
     (root / f'{page}.html').write_text(s, encoding='utf-8')
     print('ok', page)

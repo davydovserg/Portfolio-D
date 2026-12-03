@@ -629,9 +629,9 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </div>
   </div>
   <div class="wrap">
-    <div class="film" data-video="video/showreel-wide.mp4">
-      <video class="hero-vid" id="heroVid" poster="video/showreel-wide.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
-      <button class="film-play" type="button" data-video="video/showreel-wide.mp4"><span class="pl-ico" aria-hidden="true"></span>Шоурил со звуком</button>
+    <div class="film">
+      <video class="hero-vid" id="heroVid" poster="video/hero-reel.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <a class="film-play" href="#featured"><span class="pl-ico" aria-hidden="true"></span>Смотреть со звуком</a>
       <span id="heroTc" hidden></span>
     </div>
     <div class="trust" data-fade>
@@ -1446,7 +1446,6 @@ function setNle(p) {
 
 /* ---------- hero showreel: vertical cut on portrait phones ---------- */
 const heroVid = $('#heroVid');
-if (document.body.dataset.page === 'home' && matchMedia('(max-aspect-ratio: 4/5)').matches) { heroVid.poster = 'video/showreel-tall.jpg'; heroVid.src = 'video/showreel-tall.mp4'; }
 if (reduce) heroVid.removeAttribute('autoplay'), heroVid.pause();
 heroVid.addEventListener('timeupdate', () => { const t = heroVid.currentTime; $('#heroTc').textContent = `00:${pad(Math.floor(t / 60))}:${pad(Math.floor(t % 60))}`; });
 
