@@ -592,6 +592,40 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 @media (max-width:560px){.sv-grid{grid-template-columns:1fr}}
 /* header aligned with content column */
 .nav{padding-inline:max(clamp(16px,4vw,56px),calc((100% - 1320px) / 2))!important}
+
+/* ===== HERO D ===== */
+.hero{padding-top:calc(112px + env(safe-area-inset-top,0px))!important}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.hero-k{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-size:13px;color:var(--mute)}
+.hero-k i{width:7px;height:7px;border-radius:50%;background:#30D158;box-shadow:0 0 0 4px rgba(48,209,88,.16);flex:none}
+.hero-title{font-size:clamp(42px,5.6vw,88px)!important;line-height:.96!important;margin:0!important;max-width:none!important}
+.hero-sub{font-size:17px!important;line-height:1.55;color:#48484D!important;max-width:440px;margin:0 0 26px!important}
+.hero-cta{gap:10px}
+.film{margin-top:clamp(32px,5vh,56px)!important;aspect-ratio:auto!important;height:clamp(360px,calc(100svh - 470px),680px);border-radius:22px!important;isolation:isolate}
+.film .hero-vid{object-position:50% 32%}
+.film .hv-tall{display:none}
+.film::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 38%),linear-gradient(180deg,rgba(0,0,0,.28),transparent 22%)}
+.hv-bars{position:absolute;z-index:2;left:20px;right:20px;top:18px;display:flex;gap:6px}
+.hv-bars span{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.hv-bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.hv-cap{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:#fff}
+.hv-now{display:block;font-size:12px;color:rgba(255,255,255,.72)}
+.hv-t{display:block;font:500 clamp(17px,1.5vw,22px)/1.2 var(--f-display);letter-spacing:-.02em;margin-top:4px;transition:opacity .35s}
+.hv-cap .film-play{position:static!important;flex:none;padding:11px 16px!important;font-size:13px!important}
+.proof{display:flex;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;padding:22px 0 0}
+.proof .trust{padding:0!important;margin:0!important;border:0!important}
+@media (max-width:900px){
+  .hero{padding-top:calc(136px + env(safe-area-inset-top,0px))!important}.hero-k{font-size:12px;margin-bottom:16px}
+  .hero-top{grid-template-columns:1fr}
+  .hero-title{font-size:clamp(38px,11vw,56px)!important}
+  .hero-sub{font-size:16px!important;margin-bottom:22px!important}
+  .hero-cta{display:flex;flex-wrap:nowrap}.hero-cta .btn{flex:1;justify-content:center;padding-inline:12px}
+  .film{height:auto;aspect-ratio:4/5!important;border-radius:18px!important;margin-top:28px!important}
+  .film .hv-wide{display:none}.film .hv-tall{display:block}
+  .hv-bars{left:14px;right:14px;top:14px}.hv-cap{left:16px;right:16px;bottom:16px}
+  .proof{flex-direction:column;padding-top:18px}
+  .proof .trust{gap:4px 18px}.proof .trust-lbl{flex:1 0 100%}
+}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0B0E'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -617,28 +651,34 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 <main>
 <!-- HERO -->
 <section class="hero" id="top" data-pages="home">
-  <div class="hero-inner wrap">
-    <p class="eyebrow mono">ИИ-продакшн · Sergey Davydov</p>
-    <h1 class="hero-title" data-split>Искусственный интеллект, <em>который работает на бизнес.</em></h1>
-    <div class="hero-row">
-      <p class="hero-sub" data-fade>AI-сервисы и автоматизация, сайты, приложения и ролики уровня большого продакшна — под ключ. Нам доверяли Банк «Точка», Hobby World, Greenway Global и другие компании.</p>
-      <div class="hero-cta" data-fade>
-        <a class="btn magnetic" href="#contact">Обсудить проект</a>
-        <a class="btn btn-ghost magnetic" href="#featured">Смотреть работы</a>
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="hero-inner">
+        <p class="hero-k"><i aria-hidden="true"></i>ИИ-продакшн · Sergey Davydov · берём проекты</p>
+        <h1 class="hero-title" data-split>Искусственный интеллект, <em>который работает на бизнес.</em></h1>
+      </div>
+      <div class="hero-side" data-fade>
+        <p class="hero-sub">AI-сервисы и автоматизация, сайты, приложения и ролики уровня большого продакшна — под ключ.</p>
+        <div class="hero-cta">
+          <a class="btn magnetic" href="#contact">Обсудить проект</a>
+          <a class="btn btn-ghost magnetic" href="#featured">Смотреть работы</a>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="wrap">
     <div class="film">
-      <video class="hero-vid" id="heroVid" src="video/hero-reel.mp4" poster="video/hero-reel.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-      <a class="film-play" href="#featured"><span class="pl-ico" aria-hidden="true"></span>Смотреть со звуком</a>
+      <video class="hero-vid hv-wide" id="heroVid" src="video/hero-reel.mp4" poster="video/hero-reel.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <video class="hero-vid hv-tall" src="video/hero-reel-tall.mp4" poster="video/hero-reel-tall.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="hv-bars" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+      <div class="hv-cap"><div><span class="hv-now">Сейчас в кадре</span><span class="hv-t" id="hvCap">Project V — рекламный фильм</span></div><a class="film-play" href="#featured"><span class="pl-ico" aria-hidden="true"></span>Со звуком</a></div>
       <span id="heroTc" hidden></span>
     </div>
-    <div class="trust" data-fade>
-      <span class="trust-lbl">Сертифицирован</span>
+    <div class="proof" data-fade>
+      <div class="trust"><span class="trust-lbl">Сертифицирован</span>
       <a class="tm" href="https://certify.sbs.ox.ac.uk/fa36433b-56c6-42d8-9124-8e36df2c297d" target="_blank" rel="noopener" aria-label="Проверить сертификат University of Oxford × UNESCO">University of Oxford<sup>↗</sup></a>
       <a class="tm" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener" aria-label="Проверить сертификат UNESCO">UNESCO<sup>↗</sup></a>
       <a class="tm" href="#certs" aria-label="Сертификаты Anthropic">Anthropic<sup>↓</sup></a>
+      </div>
+      <div class="trust"><span class="trust-lbl">Нам доверяли</span><span class="tm">Банк «Точка»</span><span class="tm">Hobby World</span><span class="tm">Greenway Global</span></div>
     </div>
   </div>
 </section>
@@ -1447,6 +1487,12 @@ function setNle(p) {
 /* ---------- hero showreel: vertical cut on portrait phones ---------- */
 const heroVid = $('#heroVid');
 if (reduce) heroVid.removeAttribute('autoplay'), heroVid.pause();
+{ const cuts=[0,2.8,5.4,7.4,9.35,11.25,14.05], titles=['Project V — рекламный фильм','Bella — косметологический аппарат','Сбер — «Не забывай жить»','Маска с коллагеном — путь к кубку','«Краденый вол» — мультфильм-притча','Bella — вечер, который запомнят'];
+  const bars=[...document.querySelectorAll('.hv-bars b')], cap=$('#hvCap'); let cur=-1;
+  const tick=()=>{ const v=[...document.querySelectorAll('.film .hero-vid')].find(x=>x.offsetParent); if(v&&cap){ const t=v.currentTime; let i=cuts.findIndex((c,k)=>t>=c&&t<cuts[k+1]); if(i<0)i=5;
+    bars.forEach((b,k)=>b.style.transform=`scaleX(${k<i?1:k>i?0:(t-cuts[i])/(cuts[i+1]-cuts[i])})`);
+    if(i!==cur){cur=i;cap.style.opacity=0;setTimeout(()=>{cap.textContent=titles[i];cap.style.opacity=1},200)} } requestAnimationFrame(tick) };
+  if (document.body.dataset.page==='home') tick(); }
 heroVid.addEventListener('timeupdate', () => { const t = heroVid.currentTime; $('#heroTc').textContent = `00:${pad(Math.floor(t / 60))}:${pad(Math.floor(t % 60))}`; });
 
 /* ---------- showreel videos: play only while on screen; click opens a large view ---------- */
@@ -1499,9 +1545,9 @@ gsap.timeline({ delay: .1 })
 
 /* hero scroll-out: the reel recedes as the page takes over */
 gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-  .to('.hero-inner', { y: -120, opacity: 0, ease: 'none' }, 0)
+  .to('.hero-top', { y: -80, opacity: 0, ease: 'none' }, 0)
   .to('.vf', { opacity: 0, ease: 'none' }, 0)
-  .to('.hero-vid', { scale: 1.08, opacity: .35, ease: 'none' }, 0);
+  .to('.hero-vid', { scale: 1.06, ease: 'none' }, 0);
 
 /* marquee with scroll velocity */
 const mq = gsap.to('#mq', { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });

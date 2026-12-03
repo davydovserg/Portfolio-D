@@ -24,5 +24,6 @@ for page, title in PAGES.items():
     # шоурил главной на внутренних страницах не грузим
     s = s.replace('src="video/hero-reel.mp4" poster="video/hero-reel.jpg" autoplay',
                   'poster="video/hero-reel.jpg"')
+    s = s.replace('src="video/hero-reel-tall.mp4" ', '')
     (root / f'{page}.html').write_text(s, encoding='utf-8')
     print('ok', page)
