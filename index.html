@@ -7,7 +7,7 @@
 <meta name="description" content="KADR — моушн-дизайн на нейросетях: рекламные ролики, Reels и анимация. А также сайты и мобильные приложения под ключ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@300;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@300;500;700;800&display=swap">
 <style>
 /* Layout: cinematic full-bleed bands on a 1320px wrap; camera HUD (viewfinder corners, timecode, keyframe ◆) is the recurring motif */
 :root{
@@ -466,38 +466,17 @@ footer{padding-block:40px calc(30px + env(safe-area-inset-bottom,0px));border-to
 html{overflow-x:clip}
 @media (max-width:520px){.hero-inner .eyebrow{font-size:11px;letter-spacing:.06em}}
 
-/* hero v2: Oxford */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;padding-top:calc(136px + env(safe-area-inset-top,0px));padding-bottom:clamp(56px,8vh,90px)}
-.hero-grid .hero-title{font-size:clamp(40px,5.4vw,96px);line-height:.93;margin-bottom:26px}
-.hero-grid .hero-sub{margin-bottom:30px}
-.hero-shade{background:linear-gradient(90deg,rgba(12,11,14,.92) 0%,rgba(12,11,14,.72) 50%,rgba(12,11,14,.45) 100%),linear-gradient(0deg,rgba(12,11,14,.9) 0%,transparent 45%)!important}
-.hero-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:36px;border-top:1px solid var(--line-2)}
-.hero-facts>div{padding:16px 28px 0 0;margin-right:28px;border-right:1px solid var(--line)}.hero-facts>div:last-child{border-right:0}
-.hero-facts b{display:block;font:700 clamp(26px,2.4vw,38px)/1 var(--f-display);letter-spacing:-.04em;color:var(--paper)}.hero-facts b i{font-style:normal;color:var(--tungsten)}
-.hero-facts span{display:block;margin-top:8px;color:var(--mute);font-size:10.5px}
-.hero-side{display:flex;flex-direction:column;gap:22px}
-.hero-ledger{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2);font-size:11px;letter-spacing:.05em}
-.hero-ledger li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.hero-ledger span{color:var(--tungsten-2);grid-row:span 2}.hero-ledger b{color:var(--paper);font-weight:500}
-.hero-ledger em{font-style:normal;color:var(--mute);text-transform:none;letter-spacing:.02em;grid-column:2}
-.hero-ledger a{grid-column:3;grid-row:1/span 2;align-self:center;color:var(--tungsten-2);white-space:nowrap}.hero-ledger a:hover{color:var(--paper)}
-.hero-fan{position:relative;height:min(42vh,400px);perspective:1400px}
-.hf-card{position:absolute;width:70%;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line-2);box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.2);transition:transform .6s var(--ease),filter .4s;will-change:transform}
-.hf-card img{display:block;width:100%;height:auto}
-.hf-1{left:0;top:14%;transform:rotate(-7deg) translateZ(0);filter:brightness(.78)}
-.hf-2{right:0;top:2%;transform:rotate(3deg) translateZ(40px);z-index:2}
-.hf-1:hover{filter:none;transform:rotate(-4deg) translateY(-10px);z-index:3}
-.hf-2:hover{transform:rotate(1deg) translateY(-10px) scale(1.02)}
-.hf-stamp{position:absolute;z-index:4;width:clamp(110px,10vw,150px);right:-2%;bottom:4%;animation:hfspin 22s linear infinite;fill:var(--tungsten-2);font:600 13px var(--f-mono);letter-spacing:2.2px}
-.hf-stamp-c{position:absolute;z-index:5;right:calc(-2% + clamp(110px,10vw,150px)/2 - 26px);bottom:calc(4% + clamp(110px,10vw,150px)/2 - 26px);width:52px;height:52px;border-radius:50%;background:var(--tungsten);color:var(--ink);display:grid;place-items:center;font:800 22px/1 var(--f-display);box-shadow:0 10px 30px rgba(255,138,61,.45)}
-@keyframes hfspin{to{transform:rotate(360deg)}}
-.hf-pin{position:absolute;z-index:4;left:4%;bottom:0;background:rgba(12,11,14,.75);backdrop-filter:blur(10px);border:1px solid var(--line-2);color:var(--paper);padding:12px 16px;border-radius:12px;font:600 14px/1.25 var(--f-display)}
-.hf-pin small{display:block;font:500 10.5px/1.6 var(--f-mono);letter-spacing:.06em;color:var(--mute)}
-.hf-pin:hover{border-color:var(--tungsten-2)}
-@media (prefers-reduced-motion:reduce){.hf-stamp{animation:none}}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr;padding-top:calc(130px + env(safe-area-inset-top,0px))}.hero-fan{height:clamp(260px,62vw,420px);margin-top:10px}.hero{align-items:flex-start}}
-.hero-grid>*,.hero-side>*{min-width:0}
-@media (max-width:520px){.hero-grid{padding-bottom:56px}.hero-facts{grid-template-columns:repeat(3,1fr)}.hero-facts>div{padding-right:10px;margin-right:10px}.hero-facts span{font-size:9.5px}.hero-ledger{font-size:10px}.hf-card{width:78%}.hero-grid .hero-title{font-size:clamp(30px,9.2vw,42px)}.hero-facts{gap:10px 22px}.hf-pin{font-size:12px;padding:9px 12px}.hf-stamp{width:96px}.hf-stamp-c{width:40px;height:40px;font-size:17px;right:calc(-2% + 28px);bottom:calc(4% + 28px)}}
+
+/* hero trust line */
+.trust{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px clamp(22px,3vw,48px);margin-top:clamp(34px,5vh,56px);padding-top:20px;border-top:1px solid var(--line)}
+.trust-lbl{color:var(--mute);font-size:10.5px;margin-right:clamp(0px,1vw,12px)}
+.tm{color:rgba(241,235,227,.78);transition:color .3s;white-space:nowrap;line-height:1}
+.tm:hover{color:var(--paper)}
+.tm sup{font:500 10px var(--f-mono);color:var(--tungsten-2);margin-left:4px;vertical-align:super;opacity:.8}
+.tm-ox{font:400 clamp(17px,1.45vw,22px) "Cormorant Garamond",Georgia,"Times New Roman",serif;letter-spacing:.14em;text-transform:uppercase}
+.tm-un{font:800 clamp(16px,1.35vw,20px) var(--f-body);letter-spacing:.06em;text-transform:lowercase}
+.tm-an{font:500 clamp(16px,1.35vw,20px) var(--f-body);letter-spacing:-.01em}
+@media (max-width:520px){.trust{gap:12px 22px}.trust-lbl{flex:1 0 100%}.tm-ox{letter-spacing:.1em}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0B0E'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -530,32 +509,21 @@ html{overflow-x:clip}
     <div class="vf-row vf-top"><span>Шоурил 2026</span><span id="heroTc">00:00:00</span></div>
     <div class="vf-row vf-bot"><span>Каждый кадр создан нейросетями</span></div>
   </div>
-  <div class="hero-inner wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow mono"><span>University of Oxford × UNESCO · Ethics of AI · Anthropic</span></p>
-      <h1 class="hero-title" data-split>ИИ-продакшн <br>со школой <em>Oxford.</em></h1>
-      <p class="hero-sub" data-fade>Рекламные ролики, сайты, AI-сервисы и приложения — от идеи до запуска, по стандартам ответственного ИИ. Нам доверяли Банк «Точка», Hobby World, Greenway Global и ещё десять компаний.</p>
+  <div class="hero-inner wrap">
+    <p class="eyebrow mono"><span>Видео · сайты · приложения · <span style="white-space:nowrap">AI&#8209;сервисы</span></span></p>
+    <h1 class="hero-title" data-split>Реклама <br>уровня <em>кино.</em></h1>
+    <div class="hero-row">
+      <p class="hero-sub" data-fade>Ролики, сайты и AI-сервисы на нейросетях — с качеством большого продакшна, от идеи до запуска. Нам доверяли Банк «Точка», Hobby World, Greenway Global и ещё десять компаний.</p>
       <div class="hero-cta" data-fade>
         <a class="btn magnetic" href="#contact">Обсудить проект <span class="arr">→</span></a>
         <button class="btn btn-ghost magnetic" type="button" data-video="video/showreel-wide.mp4"><span class="pl-ico" aria-hidden="true"></span>Смотреть шоурил</button>
       </div>
-      <div class="hero-facts" data-fade>
-        <div><b>8</b><span class="mono">международных сертификатов</span></div>
-        <div><b>30<i>+</i></b><span class="mono">роликов на ИИ</span></div>
-        <div><b>13</b><span class="mono">компаний доверяли</span></div>
-      </div>
     </div>
-    <div class="hero-side">
-    <div class="hero-fan" id="heroFan" data-fade>
-      <a class="hf-card hf-1" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener" aria-label="Проверить сертификат UNESCO Ethics of AI"><img src="certs/unesco-ethics-ai.webp" alt="Сертификат UNESCO: Ethics of AI, Sergey Davydov" width="1174" height="902"></a>
-      <a class="hf-card hf-2" href="https://certify.sbs.ox.ac.uk/fa36433b-56c6-42d8-9124-8e36df2c297d" target="_blank" rel="noopener" aria-label="Проверить сертификат University of Oxford × UNESCO"><img src="certs/oxford-unesco-ai-gov.webp" alt="Сертификат University of Oxford × UNESCO: AI and Digital Transformation in Government, Sergey Davydov" width="1400" height="991"></a>
-      
-    </div>
-    <ol class="hero-ledger mono" data-fade>
-      <li><span>01</span><b>University of Oxford × UNESCO</b><em>AI &amp; Digital Transformation in Government</em><a href="https://certify.sbs.ox.ac.uk/fa36433b-56c6-42d8-9124-8e36df2c297d" target="_blank" rel="noopener">Verify ↗</a></li>
-      <li><span>02</span><b>UNESCO</b><em>Global MOOC on the Ethics of AI</em><a href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener">Verify ↗</a></li>
-      <li><span>03</span><b>Anthropic</b><em>Claude · 6 курсов</em><a href="#certs">Смотреть ↓</a></li>
-    </ol>
+    <div class="trust" data-fade>
+      <span class="trust-lbl mono">Сертифицирован</span>
+      <a class="tm tm-ox" href="https://certify.sbs.ox.ac.uk/fa36433b-56c6-42d8-9124-8e36df2c297d" target="_blank" rel="noopener" aria-label="Проверить сертификат University of Oxford × UNESCO">University of Oxford<sup>↗</sup></a>
+      <a class="tm tm-un" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener" aria-label="Проверить сертификат UNESCO">UNESCO<sup>↗</sup></a>
+      <a class="tm tm-an" href="#certs" aria-label="Сертификаты Anthropic">Anthropic<sup>↓</sup></a>
     </div>
   </div>
 </section>
@@ -1467,11 +1435,6 @@ const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(B
 const spy=()=>{const y=innerHeight*.35;let hit=null;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)hit=links[i]});if(hit!==cur){cur=hit;if(!box.matches(':hover'))move(cur)}};
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>move(cur));spy();})();
 
-// hero fan tilt
-(() => { const f = document.getElementById('heroFan'); if (!f || matchMedia('(hover: none)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  f.addEventListener('pointermove', e => { const r = f.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; f.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`; });
-  f.addEventListener('pointerleave', () => { f.style.transform = ''; });
-  f.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1)'; f.style.transformStyle = 'preserve-3d'; })();
 </script>
 </body>
 </html>
