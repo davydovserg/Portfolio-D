@@ -656,6 +656,24 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
   #portfolio .cl-grid .mono{font-size:11px;line-height:1.3}
   .pf-meta h3{overflow-wrap:anywhere}
   .pipe-grid{width:auto!important;max-width:100%}
+  /* menu: always visible, all sections at once */
+  .nav.hide{transform:none!important}
+  .nav{row-gap:8px!important;padding-top:calc(10px + env(safe-area-inset-top,0px))!important}
+  .nav .btn-sm{height:38px;padding:0 16px;font-size:13.5px}
+  .nav-links{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding:0!important}
+  .nav-ind{display:none!important}
+  .nav-links a{justify-content:center;padding:9px 4px!important;border-radius:10px!important;background:#F2F2F0;color:#3A3A3C!important;font:500 13px/1 var(--f-body)!important;letter-spacing:0}
+  .nav-links a.cur{background:#0A0A0A;color:#fff!important}
+  section[id],header[id]{scroll-margin-top:150px}
+  .hero{padding-top:150px!important}
+  /* swipe rows: clear hint */
+  .swipe-hint{display:flex!important;justify-content:space-between;margin-top:16px!important;font-size:13px!important;color:#0A0A0A!important;font-weight:500}
+  .swipe-hint::after{display:none}
+  .sh-txt{display:inline-flex;align-items:center;gap:8px}
+  .sh-txt i{font-style:normal;display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+  .sh-dots{display:flex;gap:6px}
+  .sh-dots b{width:6px;height:6px;border-radius:99px;background:#D4D4D2;transition:width .3s,background .3s}
+  .sh-dots b.on{width:18px;background:#0A0A0A}
 }
 .swipe-hint{display:none;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--mute)}
 .swipe-hint::after{content:"→";animation:nudge 1.6s ease-in-out infinite}
@@ -1701,6 +1719,22 @@ const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(B
 const spy=()=>{const y=innerHeight*.35;let hit=null;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)hit=links[i]});if(hit!==cur){cur=hit;if(!box.matches(':hover'))move(cur)}};
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>move(cur));spy();})();
 
+</script>
+<script>
+(function(){
+  if(!matchMedia('(max-width:900px)').matches)return;
+  document.querySelectorAll('.swipe-hint').forEach(function(h){
+    var row=h.previousElementSibling; if(!row)return;
+    var items=[].filter.call(row.children,function(c){return c.offsetParent!==null||true});
+    h.innerHTML='<span class="sh-txt">Листайте вбок <i>→</i></span><span class="sh-dots">'+items.map(function(){return '<b></b>'}).join('')+'</span>';
+    var dots=h.querySelectorAll('.sh-dots b');
+    function upd(){var w=row.scrollWidth-row.clientWidth;var k=w>0?Math.round(row.scrollLeft/w*(dots.length-1)):0;dots.forEach(function(d,i){d.classList.toggle('on',i===k)})}
+    row.addEventListener('scroll',upd,{passive:true});upd();
+    var done=false;
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;o.disconnect();
+      setTimeout(function(){row.scrollTo({left:90,behavior:'smooth'});setTimeout(function(){row.scrollTo({left:0,behavior:'smooth'})},650)},400)}})},{threshold:.6}).observe(row);
+  });
+})();
 </script>
 </body>
 </html>
