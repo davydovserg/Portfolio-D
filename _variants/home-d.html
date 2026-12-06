@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вариант D — главная</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}a{color:inherit;text-decoration:none}
+:root{--ink:#0A0A0A;--mute:#6E6E73;--soft:#A1A1A6;--line:#E8E8E6;--pad:clamp(20px,4vw,56px)}
+body{font:400 16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:1320px;margin:0 auto}
+@media (max-width:1432px){.wrap{padding-inline:var(--pad)}}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px max(var(--pad),calc((100% - 1320px)/2));font-size:14px}
+.logo{font:600 18px "Inter Tight";letter-spacing:-.03em}
+nav .l{display:flex;gap:28px;color:var(--mute)}nav .l a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:99px;font:500 15px/1 Inter;white-space:nowrap;transition:transform .3s,background .3s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--ink);color:#fff}.b1:hover{background:#2a2a2a}
+.b2{border:1px solid #D9D9D6}.b2:hover{border-color:var(--ink)}
+nav .btn{height:40px;padding:0 18px;font-size:14px}
+
+.hero{padding-top:clamp(28px,6vh,72px)}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.k{font-size:13px;color:var(--mute);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.k i{width:7px;height:7px;border-radius:50%;background:#30D158;box-shadow:0 0 0 4px rgba(48,209,88,.15)}
+h1{font:500 clamp(42px,5.6vw,88px)/.96 "Inter Tight";letter-spacing:-.05em}
+h1 span{color:var(--soft)}
+.side p{color:#48484D;font-size:17px;line-height:1.55;max-width:440px;margin-bottom:26px}
+.side .btns{display:flex;gap:10px}
+
+.film{position:relative;margin-top:clamp(32px,5vh,56px);aspect-ratio:2.2/1;border-radius:22px;overflow:hidden;background:#111;isolation:isolate}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.film .tall{display:none}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 38%),linear-gradient(180deg,rgba(0,0,0,.28),transparent 22%);z-index:1;pointer-events:none}
+.bars{position:absolute;z-index:2;left:20px;right:20px;top:18px;display:flex;gap:6px}
+.bars span{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars b{display:block;height:100%;width:0;background:#fff}
+.cap{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:#fff}
+.cap .now{font-size:12px;color:rgba(255,255,255,.7)}
+.cap .t{display:block;font:500 clamp(17px,1.5vw,22px)/1.2 "Inter Tight";letter-spacing:-.02em;color:#fff;margin-top:4px;transition:opacity .35s}
+.play{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.92);color:#000;font:500 13px/1 Inter;backdrop-filter:blur(10px);flex:none}
+.play::before{content:"";border-left:8px solid #000;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+.proof{display:flex;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;padding:22px 0 40px;font-size:13px;color:#8A8A8F}
+.proof div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.proof b{font:500 14px "Inter Tight";color:var(--ink);letter-spacing:.005em}
+.proof a b{border-bottom:1px solid transparent}.proof a:hover b{border-color:currentColor}
+
+@media (max-width:900px){
+  nav .l{display:none}
+  .top{grid-template-columns:1fr}
+  h1{font-size:clamp(38px,11vw,56px)}
+  .side p{font-size:16px;margin-bottom:22px}
+  .side .btns .btn{flex:1;padding:0 12px}
+  .film{aspect-ratio:4/5;border-radius:18px;margin-top:28px}
+  .film .wide{display:none}.film .tall{display:block}
+  .bars{left:14px;right:14px;top:14px}
+  .cap{left:16px;right:16px;bottom:16px}
+  .play{height:36px;padding:0 13px;font-size:12px}
+  .proof{flex-direction:column;padding:18px 0 32px}
+}
+@media (min-width:901px){.film{aspect-ratio:auto;height:clamp(360px,calc(100svh - 470px),680px)}}
+@media (max-width:900px){.proof div>span{width:100%}.proof div{gap:4px 18px}}
+.note{background:#F5F5F4;padding:40px 0;color:var(--mute);font-size:14px;text-align:center}
+</style></head><body>
+
+<nav><a class="logo" href="#">KADR</a><div class="l"><a>ИИ-видео</a><a>Сайты</a><a>Приложения</a><a>Услуги</a><a>Сертификаты</a><a>Контакты</a></div><a class="btn b1" href="#">Обсудить проект</a></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <div><p class="k"><i></i>ИИ-продакшн · Sergey Davydov · берём проекты</p>
+      <h1>Искусственный интеллект, <span>который работает на бизнес.</span></h1></div>
+    <div class="side">
+      <p>AI-сервисы и автоматизация, сайты, приложения и ролики уровня большого продакшна — под ключ.</p>
+      <div class="btns"><a class="btn b1" href="#">Обсудить проект</a><a class="btn b2" href="#">Смотреть работы</a></div>
+    </div>
+  </div>
+
+  <div class="film">
+    <video class="wide" src="../video/hero-reel.mp4" poster="../video/hero-reel.jpg" autoplay muted loop playsinline></video>
+    <video class="tall" src="../video/hero-reel-tall.mp4" poster="../video/hero-reel-tall.jpg" autoplay muted loop playsinline></video>
+    <div class="bars"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+    <div class="cap"><div><span class="now">Сейчас в кадре</span><span class="t" id="cap">Project V — рекламный фильм</span></div><a class="play" href="#">Со звуком</a></div>
+  </div>
+
+  <div class="proof">
+    <div><span>Сертифицирован</span><a><b>University of Oxford</b></a><a><b>UNESCO</b></a><a><b>Anthropic</b></a></div>
+    <div><span>Нам доверяли</span><b>Банк «Точка»</b><b>Hobby World</b><b>Greenway Global</b></div>
+  </div>
+</div></header>
+<div class="note">↓ дальше — избранные работы, услуги и всё остальное, как сейчас</div>
+
+<script>
+const cuts=[0,2.8,5.4,7.4,9.35,11.25,14.05];
+const titles=['Project V — рекламный фильм','Bella — косметологический аппарат','Сбер — «Не забывай жить»','Маска с коллагеном — путь к кубку','«Краденый вол» — мультфильм-притча','Bella — вечер, который запомнят'];
+const bars=[...document.querySelectorAll('.bars b')],cap=document.getElementById('cap');let cur=-1;
+function vid(){return [...document.querySelectorAll('.film video')].find(v=>v.offsetParent)}
+(function tick(){const v=vid();if(v){const t=v.currentTime;let i=cuts.findIndex((c,k)=>t>=c&&t<cuts[k+1]);if(i<0)i=5;
+ bars.forEach((b,k)=>b.style.width=k<i?'100%':k>i?'0':((t-cuts[i])/(cuts[i+1]-cuts[i])*100)+'%');
+ if(i!==cur){cur=i;cap.style.opacity=0;setTimeout(()=>{cap.textContent=titles[i];cap.style.opacity=1},200)}}
+ requestAnimationFrame(tick)})();
+</script>
+</body></html>

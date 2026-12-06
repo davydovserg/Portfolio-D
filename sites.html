@@ -1639,7 +1639,7 @@ const grid = $('#track');
 const rise = els => gsap.fromTo(els, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: E, stagger: .07, overwrite: true });
 if (!reduce) {
   gsap.set('.reel-grid .card', { y: 48, opacity: 0 });
-  ScrollTrigger.batch('.reel-grid .card:not(.more)', { start: 'top 90%', once: true, onEnter: rise });
+  ScrollTrigger.batch(document.body.dataset.page==='video' ? '.reel-grid .card' : '.reel-grid .card:not(.more)', { start: 'top 90%', once: true, onEnter: rise });
 }
 $('#reelMore').addEventListener('click', () => {
   grid.classList.add('open');
