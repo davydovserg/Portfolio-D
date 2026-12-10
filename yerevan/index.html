@@ -1,191 +1,226 @@
 <!doctype html>
-<html lang="hy">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Davydov AI · Yerevan — AI-ստուդիա</title>
-<meta name="description" content="Տեսահոլովակներ և կայքեր ձեր բիզնեսի համար՝ արհեստական բանականությամբ. Երևան.">
+<meta name="description" content="Davydov AI в Ереване: ИИ-видео, презентации и аналитические обзоры, сайты и AI-сервисы на армянском, русском и английском.">
+<meta property="og:title" content="Davydov AI · Yerevan">
+<meta property="og:image" content="https://davydovserg.github.io/Portfolio-D/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&family=Noto+Sans+Armenian:wght@400;600;700&family=Noto+Serif+Armenian:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Noto+Sans+Armenian:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#0f0d0c;--ink:#f4ede6;--mute:#a89c92;--line:#2a2522;--apr:#f39a4a;--apr2:#ffcf9a;--card:#171412}
+:root{--ink:#0A0A0A;--mute:#6E6E73;--mute2:#A1A1A6;--line:#E5E5E7;--soft:#F5F5F7;
+--fd:"Inter Tight","Noto Sans Armenian","Inter",system-ui,sans-serif;--fb:"Inter","Noto Sans Armenian","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Manrope,"Noto Sans Armenian",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Unbounded,"Noto Serif Armenian",serif;font-weight:700;letter-spacing:-.01em;line-height:1.08}
+body{background:#fff;color:var(--ink);font:400 17px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1180px,92vw);margin:auto}
+img,video{display:block;max-width:100%}
+.wrap{width:min(1320px,92vw);margin:auto}
+.mono{font:500 12px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.h1{font:500 clamp(40px,6.4vw,96px)/.98 var(--fd);letter-spacing:-.04em;text-wrap:balance}
+.h2{font:500 clamp(30px,4.4vw,64px)/1.02 var(--fd);letter-spacing:-.035em;text-wrap:balance}
+.h2 em,.h1 em{font-style:normal;color:var(--mute2)}
+.lead{color:var(--mute);font-size:clamp(16px,1.25vw,19px);line-height:1.55;max-width:56ch}
+section{padding:clamp(56px,8vw,120px) 0}
 /* nav */
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;background:linear-gradient(#0f0d0ccc,#0f0d0c00)}
-.logo{font:700 18px Unbounded,sans-serif;letter-spacing:.04em}.logo b{color:var(--apr)}
-.langs{display:flex;gap:4px;border:1px solid var(--line);border-radius:99px;padding:3px;background:#0f0d0c99;backdrop-filter:blur(8px)}
-.langs button{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;font:600 13px Manrope,sans-serif;color:var(--mute)}
-.langs button.on{background:var(--apr);color:#1a0f06}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:600 17px/1 var(--fd);letter-spacing:-.02em}
+.logo span{color:var(--mute2);font-weight:500}
+.back{margin-left:auto;color:var(--mute);font-size:14px}
+.back:hover{color:var(--ink)}
+.langs{display:flex;gap:2px;background:var(--soft);border-radius:99px;padding:3px}
+.langs button{all:unset;cursor:pointer;padding:7px 12px;border-radius:99px;font:500 13px/1 var(--fb);color:var(--mute)}
+.langs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f0d0c33 0%,#0f0d0c00 40%,#0f0d0cee 85%,var(--bg))}
-.hero .wrap{position:relative;z-index:2;padding-bottom:9vh}
-.eyebrow{display:inline-block;font:600 13px Manrope,"Noto Sans Armenian";letter-spacing:.14em;text-transform:uppercase;color:var(--apr2);margin-bottom:22px}
-.hero h1{font-size:clamp(34px,5.6vw,76px);max-width:15ch}
-.hero h1 em{font-style:normal;color:var(--apr)}
-.hero p{margin-top:22px;max-width:52ch;color:#d8cdc3;font-size:clamp(16px,1.4vw,19px)}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:17px 28px;border-radius:99px;background:var(--apr);color:#1a0f06;font-weight:700;transition:transform .2s,background .2s}
-.cta:hover{transform:translateY(-2px);background:var(--apr2)}
-.cta.ghost{background:none;color:var(--ink);border:1px solid #ffffff40;margin-left:10px}
-section{padding:110px 0}
-.kick{font:600 13px Manrope,"Noto Sans Armenian";letter-spacing:.14em;text-transform:uppercase;color:var(--apr);margin-bottom:14px}
-h2{font-size:clamp(28px,3.6vw,48px);max-width:20ch}
-/* offer */
-.offer{background:var(--apr);color:#1a0f06;border-radius:28px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.offer h2{max-width:none}.offer p{font-size:18px}
-.offer .cta{background:#1a0f06;color:var(--apr2)}
-.big24{font:700 clamp(90px,13vw,180px)/.85 Unbounded,sans-serif;letter-spacing:-.04em}
-.big24 small{display:block;font-size:.16em;letter-spacing:.06em;margin-top:12px}
-/* services */
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;min-height:250px;display:flex;flex-direction:column}
-.svc .n{font:700 14px Unbounded;color:var(--apr)}
-.svc h3{font-size:20px;margin:auto 0 12px;padding-top:40px}
-.svc p{color:var(--mute);font-size:15px}
+.hero{padding-top:clamp(48px,7vw,104px);padding-bottom:clamp(32px,4vw,56px)}
+.hero-top{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,72px);align-items:end}
+.hero .mono{margin-bottom:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:99px;background:var(--ink);color:#fff;font:600 15px/1 var(--fb);transition:opacity .2s}
+.btn:hover{opacity:.82}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.film{margin-top:clamp(28px,4vw,56px);border-radius:20px;overflow:hidden;aspect-ratio:21/9;background:#111}
+.film video{width:100%;height:100%;object-fit:cover}
+/* case */
+.case-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.case-head .mono{margin-bottom:18px}
+.case-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.tile{position:relative;border-radius:14px;overflow:hidden;background:#0d1b33}
+.tile video,.tile img{width:100%;height:100%;object-fit:cover}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;font:500 14px/1.35 var(--fb);background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+.case-main{aspect-ratio:16/9}
+.case-side{display:grid;grid-template-rows:auto 1fr;gap:16px}
+.case-side .tile:first-child{aspect-ratio:16/9}
+.case-side .tile:last-child{min-height:0}
+.case-side .tile:last-child video{position:absolute;inset:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
+.facts div{padding:20px 20px 0 0}
+.facts b{display:block;font:500 15px/1.35 var(--fd);margin-bottom:6px}
+.facts span{color:var(--mute);font-size:14px;line-height:1.45}
+.facts a{text-decoration:underline;text-underline-offset:3px}
 /* works */
-.works{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:48px}
-.works figure{position:relative;border-radius:18px;overflow:hidden;background:var(--card)}
-.works figure.t{grid-row:span 2}.works figure.w{grid-column:span 2;grid-row:span 2}
-.works video{width:100%;height:100%;object-fit:cover;display:block}
-.more{display:inline-block;margin-top:26px;color:var(--apr2);border-bottom:1px solid}
-/* for whom */
-.who{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-.who span{padding:16px 24px;border:1px solid var(--line);border-radius:99px;font-size:18px;background:var(--card)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;counter-reset:s}
-.step{border-top:2px solid var(--apr);padding-top:22px}
-.step:before{counter-increment:s;content:"0" counter(s);font:700 44px Unbounded;color:#ffffff1c;display:block;margin-bottom:10px}
-.step h3{font-size:21px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(24px,3vw,40px);flex-wrap:wrap}
+.sec-head .mono{margin-bottom:18px}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.works .tile{aspect-ratio:4/5;background:var(--soft);cursor:pointer}
+.works .w{grid-column:span 2;aspect-ratio:auto}
+.all{color:var(--mute);font-size:15px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.all:hover{color:var(--ink)}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.svc div{padding:28px 24px 0 0}
+.svc .n{color:var(--mute2);font:500 13px/1 var(--fb)}
+.svc h3{font:500 21px/1.2 var(--fd);letter-spacing:-.02em;margin:14px 0 10px}
+.svc p{color:var(--mute);font-size:15px;line-height:1.5}
+.soft{background:var(--soft)}
 /* contact */
-.contact{text-align:center;padding:140px 0 120px}
-.contact h2{margin:auto;max-width:18ch}
-.contact p{color:var(--mute);margin-top:16px}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px;text-align:center}
-.r{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.r.in{opacity:1;transform:none}
-@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}.offer{grid-template-columns:1fr}.works{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.works figure.w{grid-column:span 2}.steps{grid-template-columns:1fr}.cta.ghost{margin:12px 0 0}}
-@media(max-width:560px){.grid4{grid-template-columns:1fr}.svc{min-height:0}section{padding:80px 0}}
-.tp{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:36px}
-.tp figure{border-radius:16px;overflow:hidden;background:var(--card);position:relative}
-.tp video,.tp img{width:100%;height:100%;object-fit:cover;display:block}
-.tp .side{display:grid;gap:16px}
-.tp-p{margin-top:16px;max-width:60ch;color:var(--mute)}
-.tp-p a{color:var(--apr2);text-decoration:underline}
-@media(max-width:760px){.tp{grid-template-columns:1fr}}
+.contact{text-align:center}
+.contact .lead{margin:18px auto 0}
+.contact .btns{justify-content:center}
+footer{padding:28px 0 40px;color:var(--mute2);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:4vw}
+.lb[hidden]{display:none}
+.lb video{max-width:100%;max-height:100%;border-radius:10px}
+.lb button{all:unset;position:absolute;top:18px;right:22px;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+@media (max-width:900px){
+ .hero-top,.case-head,.case-grid{grid-template-columns:1fr}
+ .case-side{grid-template-columns:1fr 1fr;grid-template-rows:none}
+ .case-side .tile{aspect-ratio:auto!important;height:auto}
+ .case-side .tile:last-child{aspect-ratio:9/16!important}
+ .case-side .tile:first-child img{position:absolute;inset:0}
+ .facts,.svc{grid-template-columns:1fr 1fr}
+ .works{grid-template-columns:1fr 1fr}
+ .film{aspect-ratio:4/5}
+ section{padding:40px 0}
+ .back{display:none}
+ .langs{margin-left:auto}
+}
 </style>
 </head>
 <body>
-<nav><a class="logo" href="../">DAVYDOV AI<b>·</b>YEREVAN</a>
-<div class="langs"><button data-l="hy" class="on">ՀԱՅ</button><button data-l="ru">РУ</button><button data-l="en">EN</button></div></nav>
+<header class="nav"><div class="wrap">
+<a class="logo" href="../">Davydov AI <span>· Yerevan</span></a>
+<a class="back" href="../" data-t="back"></a>
+<div class="langs"><button data-l="hy">ՀԱՅ</button><button data-l="ru">РУ</button><button data-l="en">EN</button></div>
+</div></header>
 
-<header class="hero">
-<video src="../video/hero-reel.mp4" poster="../video/hero-reel.jpg" autoplay muted loop playsinline></video>
-<div class="wrap">
-<span class="eyebrow" data-t="eye"></span>
-<h1 data-t="h1"></h1>
-<p data-t="sub"></p>
-<a class="cta wa" href="#" data-t="cta"></a><a class="cta ghost" href="#works" data-t="see"></a>
+<section class="hero"><div class="wrap">
+<div class="hero-top">
+ <div><p class="mono" data-t="eye"></p><h1 class="h1" data-t="h1"></h1></div>
+ <div><p class="lead" data-t="sub"></p>
+ <div class="btns"><a class="btn wa" href="#" data-t="cta"></a><a class="btn ghost" href="https://t.me/DavydoV_Sss" target="_blank" rel="noopener">Telegram</a></div></div>
 </div>
-</header>
-
-<section><div class="wrap offer r">
-<div><div class="kick" style="color:#1a0f06" data-t="offk"></div><h2 data-t="offh"></h2><p style="margin-top:16px" data-t="offp"></p><a class="cta wa" href="#" data-t="cta"></a></div>
-<div class="big24">24<small data-t="hours"></small></div>
-</div></section>
-
-<section><div class="wrap">
-<div class="kick r" data-t="svck"></div><h2 class="r" data-t="svch"></h2>
-<div class="grid4">
-<div class="svc r"><span class="n">01</span><h3 data-t="s1"></h3><p data-t="s1p"></p></div>
-<div class="svc r"><span class="n">02</span><h3 data-t="s2"></h3><p data-t="s2p"></p></div>
-<div class="svc r"><span class="n">03</span><h3 data-t="s3"></h3><p data-t="s3p"></p></div>
-<div class="svc r"><span class="n">04</span><h3 data-t="s4"></h3><p data-t="s4p"></p></div>
-</div></div></section>
-
-<section id="works"><div class="wrap">
-<div class="kick r" data-t="wk"></div><h2 class="r" data-t="wh"></h2>
-<div class="works">
-<figure class="w"><video data-src="../video/project-v-ad.mp4" poster="../video/project-v-ad.jpg" muted loop playsinline></video></figure>
-<figure class="t"><video data-src="../video/sushimall-wok.mp4" poster="../video/sushimall-wok.jpg" muted loop playsinline></video></figure>
-<figure class="t"><video data-src="../video/nail-salon.mp4" poster="../video/nail-salon.jpg" muted loop playsinline></video></figure>
-<figure><video data-src="../video/chocolate.mp4" poster="../video/chocolate.jpg" muted loop playsinline></video></figure>
-<figure><video data-src="../video/villa-dubai.mp4" poster="../video/villa-dubai.jpg" muted loop playsinline></video></figure>
-<figure class="w"><video data-src="../video/manor.mp4" poster="../video/manor.jpg" muted loop playsinline></video></figure>
-<figure><video data-src="../video/bella-peel.mp4" poster="../video/bella-peel.jpg" muted loop playsinline></video></figure>
-<figure><video data-src="../video/santehtop.mp4" poster="../video/santehtop.jpg" muted loop playsinline></video></figure>
-<figure><video data-src="../video/octagon.mp4" poster="../video/octagon.jpg" muted loop playsinline></video></figure>
-<figure><video data-src="../video/clg.mp4" poster="../video/clg.jpg" muted loop playsinline></video></figure>
-</div>
-<a class="more" href="../" data-t="all"></a>
+<div class="film"><video class="hv-wide" src="../video/hero-reel.mp4" poster="../video/hero-reel.jpg" autoplay muted loop playsinline></video></div>
 </div></section>
 
 <section id="torgpred"><div class="wrap">
-<div class="kick r" data-t="tpk"></div><h2 class="r" data-t="tph"></h2><p class="tp-p r" data-t="tpp"></p>
-<div class="tp r">
-<figure><video src="../video/torgpred-it-landscape.mp4" poster="../video/torgpred-it-landscape.jpg" controls playsinline preload="metadata"></video></figure>
-<div class="side"><figure><img src="../work/torgpred-radar.jpg" alt="" loading="lazy"></figure></div>
-</div></div></section>
+<div class="case-head">
+ <div><p class="mono" data-t="tpk"></p><h2 class="h2" data-t="tph"></h2></div>
+ <p class="lead" data-t="tpp"></p>
+</div>
+<div class="case-grid">
+ <figure class="tile case-main" data-video="../video/torgpred-it-landscape.mp4"><video src="../video/torgpred-it-landscape.mp4" poster="../video/torgpred-it-landscape.jpg" muted loop playsinline preload="metadata"></video><figcaption data-t="tpc1"></figcaption></figure>
+ <div class="case-side">
+  <figure class="tile"><img src="../work/torgpred-radar.jpg" alt="" loading="lazy"><figcaption data-t="tpc2"></figcaption></figure>
+  <figure class="tile" data-video="../video/torgpred-inflation.mp4"><video src="../video/torgpred-inflation.mp4" poster="../video/torgpred-inflation.jpg" muted loop playsinline preload="metadata"></video><figcaption data-t="tpc3"></figcaption></figure>
+ </div>
+</div>
+<div class="facts">
+ <div><b data-t="f1"></b><span data-t="f1p"></span></div>
+ <div><b data-t="f2"></b><span data-t="f2p"></span></div>
+ <div><b data-t="f3"></b><span data-t="f3p"></span></div>
+ <div><b data-t="f4"></b><span data-t="f4p"></span></div>
+</div>
+</div></section>
 
-<section><div class="wrap">
-<div class="kick r" data-t="whok"></div><h2 class="r" data-t="whoh"></h2>
-<div class="who r"><span data-t="w1"></span><span data-t="w2"></span><span data-t="w3"></span><span data-t="w4"></span><span data-t="w5"></span></div>
+<section class="soft" id="works"><div class="wrap">
+<div class="sec-head"><div><p class="mono" data-t="wk"></p><h2 class="h2" data-t="wh"></h2></div><a class="all" href="../video.html" data-t="all"></a></div>
+<div class="works">
+<figure class="tile w" data-video="../video/project-v-story.mp4"><video data-src="../video/project-v-story.mp4" poster="../video/project-v-story.jpg" muted loop playsinline></video></figure>
+<figure class="tile w" data-video="../video/sber.mp4"><video data-src="../video/sber.mp4" poster="../video/sber.jpg" muted loop playsinline></video></figure>
+<figure class="tile" data-video="../video/sushimall-wok.mp4"><video data-src="../video/sushimall-wok.mp4" poster="../video/sushimall-wok.jpg" muted loop playsinline></video></figure>
+<figure class="tile" data-video="../video/bella-peel.mp4"><video data-src="../video/bella-peel.mp4" poster="../video/bella-peel.jpg" muted loop playsinline></video></figure>
+<figure class="tile" data-video="../video/villa-dubai.mp4"><video data-src="../video/villa-dubai.mp4" poster="../video/villa-dubai.jpg" muted loop playsinline></video></figure>
+<figure class="tile" data-video="../video/zen-park.mp4"><video data-src="../video/zen-park.mp4" poster="../video/zen-park.jpg" muted loop playsinline></video></figure>
+</div>
 </div></section>
 
 <section><div class="wrap">
-<div class="kick r" data-t="stk"></div><h2 class="r" data-t="sth"></h2>
-<div class="steps">
-<div class="step r"><h3 data-t="st1"></h3></div>
-<div class="step r"><h3 data-t="st2"></h3></div>
-<div class="step r"><h3 data-t="st3"></h3></div>
+<div class="sec-head"><div><p class="mono" data-t="svck"></p><h2 class="h2" data-t="svch"></h2></div></div>
+<div class="svc">
+<div><span class="n">01</span><h3 data-t="s1"></h3><p data-t="s1p"></p></div>
+<div><span class="n">02</span><h3 data-t="s2"></h3><p data-t="s2p"></p></div>
+<div><span class="n">03</span><h3 data-t="s3"></h3><p data-t="s3p"></p></div>
+<div><span class="n">04</span><h3 data-t="s4"></h3><p data-t="s4p"></p></div>
 </div></div></section>
 
-<section class="contact"><div class="wrap r">
-<h2 data-t="ch"></h2><p data-t="cp"></p>
-<a class="cta wa" href="#">WhatsApp</a><a class="cta ghost" href="https://t.me/DavydoV_Sss" target="_blank">Telegram</a>
+<section class="soft"><div class="wrap">
+<div class="sec-head"><div><p class="mono" data-t="stk"></p><h2 class="h2" data-t="sth"></h2></div></div>
+<div class="svc">
+<div><span class="n">01</span><h3 data-t="st1"></h3><p data-t="st1p"></p></div>
+<div><span class="n">02</span><h3 data-t="st2"></h3><p data-t="st2p"></p></div>
+<div><span class="n">03</span><h3 data-t="st3"></h3><p data-t="st3p"></p></div>
+<div><span class="n">04</span><h3 data-t="st4"></h3><p data-t="st4p"></p></div>
+</div></div></section>
+
+<section class="contact"><div class="wrap">
+<h2 class="h2" data-t="ch"></h2><p class="lead" data-t="cp"></p>
+<div class="btns"><a class="btn wa" href="#">WhatsApp</a><a class="btn ghost" href="https://t.me/DavydoV_Sss" target="_blank" rel="noopener">Telegram</a></div>
 </div></section>
-<footer>Davydov AI · Yerevan · <span data-t="foot"></span></footer>
+
+<footer><div class="wrap"><span>Davydov AI · <span data-t="foot"></span></span><a href="../" data-t="back"></a></div></footer>
+
+<div class="lb" hidden><button aria-label="Close">×</button><video controls playsinline></video></div>
 
 <script>
 const T={
-hy:{tpk:"Դեպք",tph:"Ռուսաստանի առևտրային ներկայացուցչություն Հայաստանում",tpp:"«ՏՏ լանդշաֆտ Հայաստանում»՝ 16 սլայդանոց ներկայացում, ձայնով տեսահոլովակ և շուկայի կանխատեսման գծապատկերներ։ Հրապարակվել է <a href=\"https://t.me/rustradearmenia\" target=\"_blank\">ներկայացուցչության ալիքում</a>՝ «Ձևավորումը և տեսահոլովակը պատրաստել է Davydov AI»։",eye:"Davydov AI · Երևան · AI-ստուդիա",h1:"Տեսահոլովակներ և կայքեր ձեր բիզնեսի համար՝ <em>արհեստական բանականությամբ</em>",sub:"Ռեստորանների, հյուրանոցների, կլինիկաների և կառուցապատողների համար։ Արագ, գեղեցիկ և ձեր լեզվով՝ հայերեն, ռուսերեն, անգլերեն։",cta:"Ստանալ անվճար դեմո →",see:"Աշխատանքներ",
-offk:"Առանց ռիսկի",offh:"Ուղարկեք 5 լուսանկար՝ 24 ժամում կստանաք տեսահոլովակ անվճար",offp:"Դուր եկավ՝ կշարունակենք։ Չդուր եկավ՝ տեսահոլովակը միևնույնն է ձերն է։",hours:"ԺԱՄՈՒՄ",
-svck:"Ծառայություններ",svch:"Այն ամենը, ինչ պետք է, որ ձեզ նկատեն",s1:"Տեսահոլովակներ Instagram-ի և TikTok-ի համար",s1p:"Ձեր լուսանկարներից՝ կենդանի գովազդ։ Առանց նկարահանման։",s2:"Կայք 3 օրում",s2p:"Երեք լեզվով, հեռախոսի համար, հայտերը՝ WhatsApp-ով։",s3:"Կոնտենտ ամեն ամիս",s3p:"Ամսական 8–12 տեսահոլովակ․ ձեր էջը միշտ կենդանի է։",s4:"Ներկայացումներ կառուցապատողների համար",s4p:"Բնակելի համալիրը՝ դեռ մինչև կառուցվելը։",
-wk:"Աշխատանքներ",wh:"Այս ամենը ստեղծված է AI-ով",all:"Բոլոր աշխատանքները →",
-whok:"Ում համար",whoh:"Աշխատում ենք նրանց հետ, ում պետք են հաճախորդներ հենց հիմա",w1:"Ռեստորաններ և սրճարաններ",w2:"Հյուրանոցներ և տուրեր",w3:"Ատամնաբուժություն և կլինիկաներ",w4:"Կառուցապատողներ",w5:"Գեղեցկության սրահներ",
-stk:"Ինչպես ենք աշխատում",sth:"Երեք քայլ",st1:"Գրում եք WhatsApp-ով",st2:"24 ժամում՝ անվճար դեմո",st3:"Դուր եկավ՝ սկսում ենք",
-ch:"Ես Սերգեյն եմ։ Գրեք, կպատասխանեմ նույն օրը։",cp:"Հայերեն, ռուսերեն, անգլերեն",foot:"Երևան",wa:"Բարև Ձեզ, ուզում եմ անվճար դեմո տեսահոլովակ"},
-ru:{tpk:"Кейс",tph:"Торговое представительство России в Армении",tpp:"«ИТ-ландшафт Армении»: презентация на 16 слайдов, ролик с голосом и диаграммы прогноза рынка. Вышло в <a href=\"https://t.me/rustradearmenia\" target=\"_blank\">канале торгпредства</a> с подписью «Оформление и ролик подготовлены Davydov AI».",eye:"Davydov AI · Ереван · AI-студия",h1:"Ролики и сайты для вашего бизнеса — <em>с помощью ИИ</em>",sub:"Для ресторанов, отелей, клиник и застройщиков. Быстро, красиво и на вашем языке: армянский, русский, английский.",cta:"Получить бесплатное демо →",see:"Работы",
-offk:"Без риска",offh:"Пришлите 5 фото — через 24 часа получите ролик бесплатно",offp:"Понравится — продолжим. Нет — ролик всё равно ваш.",hours:"ЧАСА",
-svck:"Услуги",svch:"Всё, чтобы вас заметили",s1:"Ролики для Instagram и TikTok",s1p:"Из ваших фото — живая реклама. Без съёмок.",s2:"Сайт за 3 дня",s2p:"На трёх языках, под телефон, заявки — в WhatsApp.",s3:"Контент каждый месяц",s3p:"8–12 роликов в месяц — ваша страница всегда живая.",s4:"Презентации для застройщиков",s4p:"Жилой комплекс — ещё до того, как он построен.",
-wk:"Работы",wh:"Всё это сделано с помощью ИИ",all:"Все работы →",
-whok:"Для кого",whoh:"Работаем с теми, кому клиенты нужны уже сейчас",w1:"Рестораны и кафе",w2:"Отели и туры",w3:"Стоматологии и клиники",w4:"Застройщики",w5:"Салоны красоты",
-stk:"Как работаем",sth:"Три шага",st1:"Пишете в WhatsApp",st2:"Через 24 часа — бесплатное демо",st3:"Понравилось — начинаем",
-ch:"Я Сергей. Напишите — отвечу в тот же день.",cp:"Армянский, русский, английский",foot:"Ереван",wa:"Здравствуйте, хочу бесплатный демо-ролик"},
-en:{tpk:"Case",tph:"Trade Representation of Russia in Armenia",tpp:"“IT Landscape of Armenia”: a 16-slide deck, a narrated video and market forecast charts. Published in the <a href=\"https://t.me/rustradearmenia\" target=\"_blank\">trade mission’s channel</a> credited to Davydov AI.",eye:"Davydov AI · Yerevan · AI studio",h1:"Videos and websites for your business — <em>made with AI</em>",sub:"For restaurants, hotels, clinics and developers. Fast, beautiful and in your language: Armenian, Russian, English.",cta:"Get a free demo →",see:"Work",
-offk:"No risk",offh:"Send 5 photos — get a video in 24 hours, free",offp:"Like it — we continue. Don't — the video is yours anyway.",hours:"HOURS",
-svck:"Services",svch:"Everything you need to get noticed",s1:"Instagram & TikTok videos",s1p:"Your photos turned into living ads. No shoot needed.",s2:"Website in 3 days",s2p:"Three languages, mobile-first, leads straight to WhatsApp.",s3:"Monthly content",s3p:"8–12 videos a month — your page always feels alive.",s4:"Presentations for developers",s4p:"Show the residential complex before it's built.",
-wk:"Work",wh:"All of this was made with AI",all:"All work →",
-whok:"Who it's for",whoh:"We work with businesses that need customers now",w1:"Restaurants & cafés",w2:"Hotels & tours",w3:"Dental & clinics",w4:"Developers",w5:"Beauty salons",
-stk:"How it works",sth:"Three steps",st1:"Message on WhatsApp",st2:"Free demo in 24 hours",st3:"Like it — we start",
-ch:"I'm Sergey. Message me — I reply the same day.",cp:"Armenian, Russian, English",foot:"Yerevan",wa:"Hello, I'd like a free demo video"}};
+hy:{back:"Պորտֆոլիո",eye:"Davydov AI · Երևան",h1:"AI-պրոդակշն բիզնեսի համար <em>Հայաստանում</em>",sub:"Տեսահոլովակներ, ներկայացումներ և վերլուծական ակնարկներ, կայքեր և AI-ծառայություններ՝ հայերեն, ռուսերեն և անգլերեն։",cta:"Քննարկել նախագիծը",
+tpk:"Դեպք · Երևան",tph:"Ռուսաստանի Դաշնության առևտրային ներկայացուցչություն <em>Հայաստանի Հանրապետությունում</em>",tpp:"«ՏՏ լանդշաֆտ Հայաստանում» վերլուծական ակնարկ՝ ներկայացում, դիկտորային տեքստով տեսատարբերակ և հեռահաղորդակցության շուկայի կանխատեսման գծապատկերներ։ Նյութը հրապարակվել է առևտրային ներկայացուցչության պաշտոնական ալիքում։",
+tpc1:"«ՏՏ լանդշաֆտ Հայաստանում»՝ տեսատարբերակ դիկտորով",tpc2:"Հեռահաղորդակցության շուկա՝ 19 ցուցանիշ, 2022 → 2026",tpc3:"Գնաճը Հայաստանում",
+f1:"Ներկայացում",f1p:"16 սլայդ և PDF՝ նախարարությունում ցուցադրման համար",f2:"Տեսատարբերակ",f2p:"9:16 և 16:9 ձևաչափեր, դիկտորային տեքստով",f3:"Անալիտիկա",f3p:"Շուկայի կանխատեսում 2026՝ մեկ գծապատկերում",f4:"Հրապարակում",f4p:"<a href=\"https://t.me/rustradearmenia\" target=\"_blank\" rel=\"noopener\">Ներկայացուցչության ալիք ↗</a>",
+wk:"Աշխատանքներ",wh:"AI-տեսանյութ <em>մեծ պրոդակշնի մակարդակով</em>",all:"Բոլոր տեսանյութերը →",
+svck:"Ծառայություններ",svch:"Ինչ ենք անում",s1:"Գովազդային տեսահոլովակներ",s1p:"Բրենդային ֆիլմեր, սոցցանցերի համար տեսանյութ, ապրանքի ցուցադրություն։",s2:"Ներկայացումներ և ակնարկներ",s2p:"Վերլուծական նյութեր, գծապատկերներ, տեսատարբերակ դիկտորով։",s3:"Կայքեր և հավելվածներ",s3p:"Եռալեզու, բջջային սարքերի համար, հայտերի ընդունումով։",s4:"AI-ծառայություններ",s4p:"Ավտոմատացում, տեսավերլուծություն, ներքին գործիքներ։",
+stk:"Ինչպես ենք աշխատում",sth:"Աշխատանքի ընթացքը",st1:"Բրիֆ",st1p:"Քննարկում ենք նպատակը, լսարանը և ժամկետները։",st2:"Կոնցեպցիա",st2p:"Առաջարկում ենք գաղափարը, կառուցվածքը և բյուջեն։",st3:"Արտադրություն",st3p:"Համաձայնեցված փուլերով, միջանկյալ ցուցադրություններով։",st4:"Հանձնում",st4p:"Պատրաստի ֆայլեր բոլոր անհրաժեշտ ձևաչափերով։",
+ch:"Քննարկե՞նք ձեր նախագիծը",cp:"Սերգեյ Դավիդով՝ Davydov AI-ի հիմնադիր։ Հայերեն, ռուսերեն, անգլերեն։",foot:"Երևան",wa:"Բարև Ձեզ, ուզում եմ քննարկել նախագիծը"},
+ru:{back:"Портфолио",eye:"Davydov AI · Ереван",h1:"ИИ-продакшн для бизнеса <em>в Армении</em>",sub:"Видео, презентации и аналитические обзоры, сайты и AI-сервисы — на армянском, русском и английском.",cta:"Обсудить проект",
+tpk:"Кейс · Ереван",tph:"Торговое представительство Российской Федерации <em>в Республике Армения</em>",tpp:"Аналитический обзор «ИТ-ландшафт Армении»: презентация, видеоверсия с дикторским текстом и диаграммы прогноза телеком-рынка. Материал опубликован в официальном канале торгпредства.",
+tpc1:"«ИТ-ландшафт Армении» — видеоверсия с диктором",tpc2:"Телеком-рынок Армении: 19 показателей, 2022 → 2026",tpc3:"Инфляция в Армении",
+f1:"Презентация",f1p:"16 слайдов и PDF для показа в Министерстве",f2:"Видеоверсия",f2p:"Форматы 9:16 и 16:9, с дикторским текстом",f3:"Аналитика",f3p:"Прогноз рынка на 2026 год в одной диаграмме",f4:"Публикация",f4p:"<a href=\"https://t.me/rustradearmenia\" target=\"_blank\" rel=\"noopener\">Канал торгпредства ↗</a>",
+wk:"Работы",wh:"ИИ-видео <em>уровня большого продакшна</em>",all:"Все ИИ-видео →",
+svck:"Услуги",svch:"Что мы делаем",s1:"Рекламные ролики",s1p:"Имиджевые фильмы, видео для соцсетей, презентация продукта.",s2:"Презентации и обзоры",s2p:"Аналитические материалы, диаграммы, видеоверсии с диктором.",s3:"Сайты и приложения",s3p:"На трёх языках, под телефон, с приёмом заявок.",s4:"AI-сервисы",s4p:"Автоматизация, видеоаналитика, внутренние инструменты.",
+stk:"Как работаем",sth:"Порядок работы",st1:"Бриф",st1p:"Обсуждаем задачу, аудиторию и сроки.",st2:"Концепция",st2p:"Предлагаем идею, структуру и бюджет.",st3:"Производство",st3p:"По согласованным этапам, с промежуточными показами.",st4:"Сдача",st4p:"Готовые файлы во всех нужных форматах.",
+ch:"Обсудим ваш проект?",cp:"Сергей Давыдов, основатель Davydov AI. Армянский, русский, английский.",foot:"Ереван",wa:"Здравствуйте, хочу обсудить проект"},
+en:{back:"Portfolio",eye:"Davydov AI · Yerevan",h1:"AI production for business <em>in Armenia</em>",sub:"Video, presentations and analytical reviews, websites and AI services — in Armenian, Russian and English.",cta:"Discuss a project",
+tpk:"Case · Yerevan",tph:"Trade Representation of the Russian Federation <em>in the Republic of Armenia</em>",tpp:"Analytical review “IT Landscape of Armenia”: a presentation, a narrated video version and telecom market forecast charts. Published in the trade mission’s official channel.",
+tpc1:"“IT Landscape of Armenia” — narrated video",tpc2:"Armenian telecom market: 19 indicators, 2022 → 2026",tpc3:"Inflation in Armenia",
+f1:"Presentation",f1p:"16 slides and a PDF for the Ministry",f2:"Video version",f2p:"9:16 and 16:9, with voice-over",f3:"Analytics",f3p:"2026 market forecast in a single chart",f4:"Publication",f4p:"<a href=\"https://t.me/rustradearmenia\" target=\"_blank\" rel=\"noopener\">Trade mission channel ↗</a>",
+wk:"Work",wh:"AI video <em>at big-production level</em>",all:"All AI video →",
+svck:"Services",svch:"What we do",s1:"Commercials",s1p:"Brand films, social video, product presentations.",s2:"Presentations & reviews",s2p:"Analytical materials, charts, narrated video versions.",s3:"Websites & apps",s3p:"Three languages, mobile-first, with lead capture.",s4:"AI services",s4p:"Automation, video analytics, internal tools.",
+stk:"Process",sth:"How we work",st1:"Brief",st1p:"We discuss the goal, audience and timing.",st2:"Concept",st2p:"We propose the idea, structure and budget.",st3:"Production",st3p:"In agreed stages, with interim reviews.",st4:"Delivery",st4p:"Final files in every format you need.",
+ch:"Shall we discuss your project?",cp:"Sergey Davydov, founder of Davydov AI. Armenian, Russian, English.",foot:"Yerevan",wa:"Hello, I'd like to discuss a project"}};
 const PHONE="37496878890";
 function setL(l){const d=T[l];document.documentElement.lang=l;
 document.querySelectorAll("[data-t]").forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.innerHTML=v});
-document.querySelectorAll(".wa").forEach(a=>{a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(d.wa);a.target="_blank"});
+document.querySelectorAll(".wa").forEach(a=>{a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(d.wa);a.target="_blank";a.rel="noopener"});
 document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l==l));
-try{localStorage.kadrL=l}catch(e){}}
+try{localStorage.dvL=l}catch(e){}}
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>setL(b.dataset.l));
-setL((()=>{try{return localStorage.kadrL}catch(e){}})()||"hy");
-const io=new IntersectionObserver(es=>es.forEach(x=>{const t=x.target;
-if(t.tagName=="VIDEO"){if(x.isIntersecting){if(!t.src)t.src=t.dataset.src;t.play().catch(()=>{})}else t.pause()}
-else if(x.isIntersecting){t.classList.add("in");io.unobserve(t)}}),{threshold:.15});
-document.querySelectorAll(".r,.works video").forEach(e=>io.observe(e));
+setL((()=>{try{return localStorage.dvL}catch(e){}})()||"hy");
+// lazy videos + autoplay in view
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.dataset.src&&!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px"});
+document.querySelectorAll(".tile video").forEach(v=>io.observe(v));
+// lightbox with sound
+const lb=document.querySelector(".lb"),lbv=lb.querySelector("video");
+document.querySelectorAll("[data-video]").forEach(c=>c.addEventListener("click",()=>{lbv.src=c.dataset.video;lb.hidden=false;lbv.play().catch(()=>{})}));
+const close=()=>{lbv.pause();lbv.removeAttribute("src");lb.hidden=true};
+lb.querySelector("button").onclick=close;lb.addEventListener("click",e=>{if(e.target===lb)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)close()});
 </script>
 </body>
 </html>
