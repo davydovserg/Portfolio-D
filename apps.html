@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Приложения и AI-сервисы — Davydov AI</title>
+<title>Приложения и AI-сервисы — KADR</title>
 <meta name="description" content="Davydov AI — внедряем искусственный интеллект в бизнес под ключ: AI-сервисы и автоматизация, сайты и мобильные приложения, рекламные ролики на нейросетях.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -681,6 +681,24 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 
 @media (min-width:901px){.feat-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.feat-grid>.card{grid-column:span 2!important}.feat-grid>.card:nth-child(-n+2){grid-column:span 3!important}}
 @media (max-width:700px){main>section:not(.hero){padding-top:40px!important;padding-bottom:40px!important}}
+
+/* TORGPRED */
+.tp{padding:clamp(56px,8vw,120px) 0;background:#fff;color:#0A0A0A}
+.tp-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.tp-head p.tp-lead{color:#6E6E73;font-size:clamp(15px,1.2vw,18px);line-height:1.55;max-width:52ch}
+.tp-grid{display:grid;grid-template-columns:2fr 1fr;gap:clamp(12px,1.4vw,20px)}
+.tp-main{aspect-ratio:16/9}
+.tp-side{display:grid;grid-template-rows:auto 1fr;gap:clamp(12px,1.4vw,20px)}
+.tp-img{position:relative;border-radius:8px;overflow:hidden;background:#0d1b33;aspect-ratio:16/9;display:block}
+.tp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.tp-img figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;font:500 13px/1.3 var(--f-body);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.tp-vert{aspect-ratio:auto;min-height:220px}
+.tp-list{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:clamp(18px,2vw,28px);padding:0;list-style:none;color:#3A3A3C;font-size:15px}
+.tp-list li:before{content:"— ";color:#A1A1A6}
+.tp-list a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:820px){.tp-head,.tp-grid{grid-template-columns:1fr}.tp-side{grid-template-columns:1fr 1fr;grid-template-rows:none}.tp-vert{aspect-ratio:9/16;min-height:0}.tp-side .tp-img{aspect-ratio:auto;height:100%}.tp{padding:40px 0}}
+.nav-links a.nav-yer{font-weight:600}
+@media (max-width:720px){.nav-links a.nav-yer{grid-column:1/-1}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -699,7 +717,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 <meta property="og:image:alt" content="Davydov AI — искусственный интеллект, который работает на бизнес">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://davydovserg.github.io/Portfolio-D/og.jpg?v=3">
-<meta property="og:title" content="Приложения и AI-сервисы — Davydov AI">
+<meta property="og:title" content="Приложения и AI-сервисы — KADR">
 <meta property="og:description" content="AI-сервисы и автоматизация, сайты, мобильные приложения и рекламные ролики на нейросетях — под ключ.">
 <meta name="theme-color" content="#FFFFFF">
 </head>
@@ -710,9 +728,9 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 <div class="lightbox" id="lb" hidden role="dialog" aria-label="Просмотр ролика"><button class="lb-x" id="lbx" aria-label="Закрыть">×</button><video id="lbv" controls playsinline loop></video></div>
 
 <header class="nav" id="nav">
-  <a class="logo" href="index.html#top" aria-label="Davydov AI, на главную">Davydov AI</a>
+  <a class="logo" href="index.html#top" aria-label="Davydov AI, наверх">Davydov AI</a>
   <nav class="nav-links" aria-label="Разделы">
-    <span class="nav-ind" aria-hidden="true"></span><a href="video.html" data-nav="video">ИИ-видео</a><a href="sites.html" data-nav="sites">Сайты</a><a href="apps.html" data-nav="apps" class="cur">Приложения</a><a href="index.html#services">Услуги</a><a href="index.html#certs">Сертификаты</a><a href="#contact">Контакты</a>
+    <span class="nav-ind" aria-hidden="true"></span><a href="video.html" data-nav="video">ИИ-видео</a><a href="sites.html" data-nav="sites">Сайты</a><a href="apps.html" data-nav="apps" class="cur">Приложения</a><a href="index.html#services">Услуги</a><a href="index.html#certs">Сертификаты</a><a href="#contact">Контакты</a><a class="nav-yer" href="yerevan/">Ереван</a>
   </nav>
   <div class="tc mono" title="Таймкод страницы"><span>TC</span><b id="tc">00:00:00:00</b></div>
   <a class="btn btn-sm magnetic" href="#contact">Обсудить проект</a>
@@ -748,7 +766,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
       <a class="tm" href="https://www.coursera.org/account/accomplishments/verify/GYEEOIVFYV5G" target="_blank" rel="noopener" aria-label="Проверить сертификат UNESCO">UNESCO<sup>↗</sup></a>
       <a class="tm" href="index.html#certs" aria-label="Сертификаты Anthropic">Anthropic<sup>↓</sup></a>
       </div>
-      <div class="trust"><span class="trust-lbl">Нам доверяли</span><span class="tm">Bella Systech</span><span class="tm">FIG</span></div>
+      <div class="trust"><span class="trust-lbl">Нам доверяли</span><a class="tm" href="#torgpred">Торгпредство России в Армении</a><span class="tm">Bella Systech</span><span class="tm">FIG</span></div>
     </div>
   </div>
 </section>
@@ -805,6 +823,30 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 <section class="page-head" data-pages="apps"><div class="wrap"><a class="back" href="index.html">← Главная</a><p class="eyebrow mono">Портфолио · Приложения</p><h1 class="ph-title">Приложения и AI-сервисы</h1><p class="ph-sub">Мобильные приложения, видеоаналитика и веб-сервисы на искусственном интеллекте. Откройте любой и попробуйте.</p></div></section>
 
 <!-- REEL -->
+<!-- TORGPRED (home, video) -->
+<section class="tp" id="torgpred" data-pages="home video">
+  <div class="wrap">
+    <div class="tp-head">
+      <div><p class="eyebrow mono">Кейс · Ереван</p><h2 class="h2">Торговое представительство России <em>в Армении</em></h2></div>
+      <p class="tp-lead">Делаем для торгпредства обзоры рынка, ролики и диаграммы. «ИТ-ландшафт Армении» — презентация на 16 слайдов и ролик с голосом — вышел в Telegram-канале торгпредства с подписью «Оформление и ролик подготовлены Davydov AI».</p>
+    </div>
+    <div class="tp-grid">
+      <article class="card tp-main" tabindex="0" data-video="video/torgpred-it-landscape.mp4">
+        <div class="media"><video src="video/torgpred-it-landscape.mp4" poster="video/torgpred-it-landscape.jpg" muted loop playsinline preload="metadata"></video></div>
+        <div class="cap"><span class="kind mono">Обзор рынка · ролик с голосом</span><h3>«ИТ-ландшафт Армении»: экспортный потенциал и спрос на цифровизацию</h3></div>
+      </article>
+      <div class="tp-side">
+        <figure class="tp-img"><img src="work/torgpred-radar.jpg" alt="Диаграмма: телеком-рынок Армении, 19 показателей, 2022 → 2026" loading="lazy"><figcaption>Телеком-рынок Армении: 19 показателей, 2022 → 2026</figcaption></figure>
+        <article class="card tp-vert" tabindex="0" data-video="video/torgpred-inflation.mp4">
+          <div class="media"><video src="video/torgpred-inflation.mp4" poster="video/torgpred-inflation.jpg" muted loop playsinline preload="metadata"></video></div>
+          <div class="cap"><span class="kind mono">Ролик для канала</span><h3>Инфляция в Армении</h3></div>
+        </article>
+      </div>
+    </div>
+    <ul class="tp-list"><li>Презентация и PDF для Министерства</li><li>Ролики 9:16 и 16:9, с голосом</li><li>Диаграммы прогноза рынка</li><li><a href="https://t.me/rustradearmenia" target="_blank" rel="noopener">Канал торгпредства ↗</a></li></ul>
+  </div>
+</section>
+
 <section class="reel" id="reel" data-pages="video">
   <div class="wrap reel-head">
     <div>
@@ -1110,6 +1152,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     <div class="clients">
       <p class="eyebrow mono">Нам доверяли</p>
       <ul class="cl-grid">
+        <li><b>Торгпредство России в Армении</b><span class="mono">Обзоры рынка и ролики</span></li>
         <li><b>Банк «Точка»</b><span class="mono">Финтех</span></li>
         <li><b>Greenway Global</b><span class="mono">Международная сеть</span></li>
         <li><b>Hobby World</b><span class="mono">Ритейл и издательство</span></li>
@@ -1720,7 +1763,7 @@ addEventListener('load', () => ScrollTrigger.refresh());
 (()=>{const box=document.querySelector('.nav-links');if(!box)return;const ind=box.querySelector('.nav-ind'),links=[...box.querySelectorAll('a')];let cur=null;
 const move=a=>{if(!a){ind.style.opacity=0;links.forEach(l=>l.classList.remove('on'));return}ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+a.offsetLeft+'px)';ind.style.opacity=1;links.forEach(l=>l.classList.toggle('on',l===a))};
 links.forEach(a=>{a.addEventListener('mouseenter',()=>move(a));});box.addEventListener('mouseleave',()=>move(cur));
-const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const secs=links.map(a=>{const h=a.getAttribute('href');return h.startsWith('#')&&h.length>1?document.querySelector(h):null}).filter(Boolean);
 const spy=()=>{const y=innerHeight*.35;let hit=null;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)hit=links[i]});if(hit!==cur){cur=hit;if(!box.matches(':hover'))move(cur)}};
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>move(cur));spy();})();
 
