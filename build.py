@@ -7,9 +7,9 @@ root = pathlib.Path(__file__).parent
 src = (root / 'index.html').read_text(encoding='utf-8')
 
 PAGES = {
-    'video': 'ИИ-видео — KADR: рекламные ролики и кино на нейросетях',
-    'sites': 'Сайты — KADR: лендинги, корпоративные сайты и платформы',
-    'apps': 'Приложения и AI-сервисы — KADR',
+    'video': 'ИИ-видео — Davydov AI: рекламные ролики и кино на нейросетях',
+    'sites': 'Сайты — Davydov AI: лендинги, корпоративные сайты и платформы',
+    'apps': 'Приложения и AI-сервисы — Davydov AI',
 }
 
 for page, title in PAGES.items():
@@ -21,7 +21,7 @@ for page, title in PAGES.items():
     # ссылки на разделы главной ведут на главную
     for anchor in ('services', 'certs', 'top'):
         s = s.replace(f'href="#{anchor}"', f'href="index.html#{anchor}"')
-    s = s.replace('aria-label="KADR, наверх"', 'aria-label="KADR, на главную"')
+    s = s.replace('aria-label="Davydov AI, наверх"', 'aria-label="Davydov AI, на главную"')
     # активный пункт меню
     s = s.replace(f'data-nav="{page}"', f'data-nav="{page}" class="cur"')
     # шоурил главной на внутренних страницах не грузим
