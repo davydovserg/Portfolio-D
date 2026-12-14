@@ -1,11 +1,11 @@
 /* Постоянный кэш медиа портфолио: обложки, превью и просмотренные ролики открываются с устройства.
    HTML здесь не кэшируется, поэтому правки сайта видны сразу.
    Если ролик заменили под тем же именем, кэш сам сверится с сервером и обновится. */
-const CACHE = 'portfolio-d-media-1';
+const CACHE = 'portfolio-d-media-3';
 const MAX_ITEMS = 130;
 const CHECK_AFTER = 60 * 60 * 1000;
-const MEDIA = /\/Portfolio-D\/video\/(p\/)?[\w-]+\.(mp4|webp|jpg)$/;
-const LOCAL = /^\/video\/(p\/)?[\w-]+\.(mp4|webp|jpg)$/;
+const MEDIA = /\/Portfolio-D\/video\/(?:[pl]\/)?[\w-]+\.(mp4|webp|jpg)$/;
+const LOCAL = /^\/video\/(?:[pl]\/)?[\w-]+\.(mp4|webp|jpg)$/;
 const checked = new Map();
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -29,7 +29,7 @@ async function media(e, key) {
     e.waitUntil(refresh(cache, key, hit).catch(() => {}));
     return part(hit, range);
   }
-  const light = !/\/video\/[\w-]+\.mp4$/.test(key);
+  const light = !/\/video\/(l\/)?[\w-]+\.mp4$/.test(key);
   // большой ролик по кускам отдаём напрямую: пусть играет, не дожидаясь полной загрузки
   if (range && !light) return fetch(req);
   const res = await fetch(key, { signal: req.signal });

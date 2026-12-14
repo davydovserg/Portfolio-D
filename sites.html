@@ -158,13 +158,13 @@ a{color:inherit;text-decoration:none}
 .card:hover .play{transform:scale(1.15);background:var(--tungsten)}
 .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .media:has(video)::before{display:none}
-.lightbox{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(8,7,10,.94);padding:calc(56px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lightbox{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(8,7,10,.94);cursor:pointer;padding:calc(66px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lightbox[hidden]{display:none}
 .lightbox video{grid-area:1/1;max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 40px 120px rgba(0,0,0,.6);background:#0d0c10}
 #lbp{pointer-events:none;z-index:1}#lbp[hidden],.lb-w{display:none}
 .lb-w{grid-area:1/1;z-index:2;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;animation:lbspin .8s linear infinite;pointer-events:none}
 .lightbox.wait .lb-w{display:block}@keyframes lbspin{to{transform:rotate(1turn)}}
-.lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--paper);font:300 26px/1 var(--f-display);cursor:pointer}
+.lb-x{position:absolute;z-index:5;top:calc(8px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#fff;color:#0A0A0A;font:400 28px/1 var(--f-display);cursor:pointer;touch-action:manipulation;box-shadow:0 2px 16px rgba(0,0,0,.4)}
 .takes{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#000;opacity:0}
 .takes figure{margin:0;position:relative;overflow:hidden;border-radius:3px;box-shadow:inset 0 0 0 2px transparent;transition:opacity .45s var(--ease),box-shadow .45s var(--ease)}
 .takes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
@@ -787,31 +787,31 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
   </div>
   <div class="wrap">
     <div class="feat-grid">
-<article class="card" tabindex="0" data-r="h" data-video="video/project-v-story.mp4">
+<article class="card" tabindex="0" data-r="h" data-video="video/project-v-story.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/project-v-story.mp4" data-poster="video/p/project-v-story.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:11</span></div>
         <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама</span><h3>Рекламный ролик Project V: целая история за 42 секунды</h3></div>
     </article>
-<article class="card" tabindex="0" data-r="h" data-video="video/sber.mp4">
+<article class="card" tabindex="0" data-r="h" data-video="video/sber.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/sber.mp4" data-poster="video/p/sber.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:30</span></div>
         <div class="m-bot mono"><span>Концепт рекламы</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Концепт рекламы</span><h3>Сбер, «Не забывай жить»: история отца и дочери за 30 секунд</h3></div>
     </article>
-<article class="card" tabindex="0" data-r="h" data-video="video/bella-device.mp4">
+<article class="card" tabindex="0" data-r="h" data-video="video/bella-device.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/bella-device.mp4" data-poster="video/p/bella-device.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:10</span></div>
         <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама</span><h3>Bella: косметологический аппарат, который дарят в ресторане</h3></div>
     </article>
-<article class="card" tabindex="0" data-r="h" data-video="video/tennis.mp4">
+<article class="card" tabindex="0" data-r="h" data-video="video/tennis.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/tennis.mp4" data-poster="video/p/tennis.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:10</span></div>
         <div class="m-bot mono"><span>Бьюти-реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>Маска с коллагеном: от утра в ванной до победы на корте</h3></div>
     </article>
-<article class="card" tabindex="0" data-r="h" data-video="video/zen-park.mp4">
+<article class="card" tabindex="0" data-r="h" data-video="video/zen-park.mp4" data-w="1280" data-lite="video/l/zen-park.mp4">
       <div class="media"><video data-src="video/p/zen-park.mp4" data-poster="video/p/zen-park.webp" muted loop playsinline preload="none"></video></div>
       <div class="cap"><span class="kind mono">Девелопмент</span><h3>Парк, которого ещё нет: от первого дерева до эко-пространства</h3></div>
     </article>
@@ -834,13 +834,13 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
       <p class="tp-lead">Аналитический обзор «ИТ-ландшафт Армении»: презентация, видеоверсия с дикторским текстом и диаграммы прогноза телеком-рынка. Материал опубликован в официальном канале торгпредства.</p>
     </div>
     <div class="tp-grid">
-      <article class="card tp-main" tabindex="0" data-video="video/torgpred-it-landscape.mp4">
+      <article class="card tp-main" tabindex="0" data-video="video/torgpred-it-landscape.mp4" data-w="1920">
         <div class="media"><video data-src="video/p/torgpred-it-landscape.mp4" data-poster="video/p/torgpred-it-landscape.webp" muted loop playsinline preload="none"></video></div>
         <div class="cap"><span class="kind mono">Аналитический обзор · видеоверсия</span><h3>«ИТ-ландшафт Армении» — видеоверсия с диктором</h3></div>
       </article>
       <div class="tp-side">
         <figure class="tp-img"><img src="work/torgpred-radar.jpg" alt="Диаграмма: телеком-рынок Армении, 19 показателей, 2022 → 2026" loading="lazy"><figcaption>Телеком-рынок Армении: 19 показателей, 2022 → 2026</figcaption></figure>
-        <article class="card tp-vert" tabindex="0" data-video="video/torgpred-inflation.mp4">
+        <article class="card tp-vert" tabindex="0" data-video="video/torgpred-inflation.mp4" data-w="1080">
           <div class="media"><video data-src="video/p/torgpred-inflation.mp4" data-poster="video/p/torgpred-inflation.webp" muted loop playsinline preload="none"></video></div>
           <div class="cap"><span class="kind mono">Видео для канала</span><h3>Инфляция в Армении</h3></div>
         </article>
@@ -860,247 +860,247 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
   </div>
   <div class="wrap reel-body">
   <div class="reel-grid" id="track">
-    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/project-v-story.mp4">
+    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/project-v-story.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/project-v-story.mp4" data-poster="video/p/project-v-story.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:11</span></div>
         <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама</span><h3>Рекламный ролик Project V: целая история за 42 секунды</h3></div>
     </article>
-    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/pritcha-vol.mp4">
+    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/pritcha-vol.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/pritcha-vol.mp4" data-poster="video/p/pritcha-vol.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:01:27</span></div>
         <div class="m-bot mono"><span>Мультфильм</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Детский мультфильм</span><h3>Притча «Краденым сыт не будешь»: мультфильм с озвучкой</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/glitch-glam.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/glitch-glam.mp4" data-w="480">
       <div class="media"><video data-src="video/p/glitch-glam.mp4" data-poster="video/p/glitch-glam.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:19</span></div>
         <div class="m-bot mono"><span>Beauty</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Beauty</span><h3>Из домашней футболки на обложку журнала</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/giant-drift.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/giant-drift.mp4" data-w="480">
       <div class="media"><video data-src="video/p/giant-drift.mp4" data-poster="video/p/giant-drift.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:10</span></div>
         <div class="m-bot mono"><span>VFX</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">VFX</span><h3>Игрушечная машинка, настоящий дрифт</h3></div>
     </article>
-    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/bella-device.mp4">
+    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/bella-device.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/bella-device.mp4" data-poster="video/p/bella-device.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:10</span></div>
         <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама</span><h3>Bella: косметологический аппарат, который дарят в ресторане</h3></div>
     </article>
-    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/tennis.mp4">
+    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/tennis.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/tennis.mp4" data-poster="video/p/tennis.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:10</span></div>
         <div class="m-bot mono"><span>Бьюти-реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>Маска с коллагеном: от утра в ванной до победы на корте</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/escalator.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/escalator.mp4" data-w="480">
       <div class="media"><video data-src="video/p/escalator.mp4" data-poster="video/p/escalator.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:15</span></div>
         <div class="m-bot mono"><span>Fashion</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Fashion</span><h3>Эскалатор: модный показ, который не заканчивается</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/snow-queen.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/snow-queen.mp4" data-w="560">
       <div class="media"><video data-src="video/p/snow-queen.mp4" data-poster="video/p/snow-queen.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>3:4</span><span>00:00:25</span></div>
         <div class="m-bot mono"><span>Фэнтези</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Фэнтези</span><h3>Снежная королева: от трона до северного сияния</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/twelve-months.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/twelve-months.mp4" data-w="560">
       <div class="media"><video data-src="video/p/twelve-months.mp4" data-poster="video/p/twelve-months.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>3:4</span><span>00:00:25</span></div>
         <div class="m-bot mono"><span>Сказка</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Сказка</span><h3>Двенадцать месяцев: подснежники посреди зимы</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/halloween-face.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/halloween-face.mp4" data-w="480">
       <div class="media"><video data-src="video/p/halloween-face.mp4" data-poster="video/p/halloween-face.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:10</span></div>
         <div class="m-bot mono"><span>VFX</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">VFX</span><h3>Хэллоуин: задул свечу и показал настоящее лицо</h3></div>
     </article>
-    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/pumpkin-rider.mp4">
+    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/pumpkin-rider.mp4" data-w="854">
       <div class="media"><video data-src="video/p/pumpkin-rider.mp4" data-poster="video/p/pumpkin-rider.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:20</span></div>
         <div class="m-bot mono"><span>Мини-фильм</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Мини-фильм</span><h3>Всадник с тыквой: погоня, которая закончилась селфи</h3></div>
     </article>
-    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/spirit.mp4">
+    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/spirit.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/spirit.mp4" data-poster="video/p/spirit.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:13</span></div>
         <div class="m-bot mono"><span>VFX</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">VFX</span><h3>Дух растения: VFX-сцена в стиле блокбастера</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/yellow-dance.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/yellow-dance.mp4" data-w="1080" data-lite="video/l/yellow-dance.mp4">
       <div class="media"><video data-src="video/p/yellow-dance.mp4" data-poster="video/p/yellow-dance.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:26</span></div>
         <div class="m-bot mono"><span>Персонажи</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Персонажи</span><h3>Танец в жёлтом на заснеженной улице</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/heroine-parking.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/heroine-parking.mp4" data-w="1080" data-lite="video/l/heroine-parking.mp4">
       <div class="media"><video data-src="video/p/heroine-parking.mp4" data-poster="video/p/heroine-parking.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:13</span></div>
         <div class="m-bot mono"><span>Персонажи</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Персонажи</span><h3>Героиня в жёлтом: сцена на ночной парковке</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/box-room.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/box-room.mp4" data-w="480">
       <div class="media"><video data-src="video/p/box-room.mp4" data-poster="video/p/box-room.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:14</span></div>
         <div class="m-bot mono"><span>Fashion</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Fashion</span><h3>Комната в коробке: героиня заглядывает в собственный мир</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/night-city.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/night-city.mp4" data-w="480">
       <div class="media"><video data-src="video/p/night-city.mp4" data-poster="video/p/night-city.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:13</span></div>
         <div class="m-bot mono"><span>Персонажи</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Персонажи</span><h3>Ночной город: живые эмоции крупным планом без съёмки</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/night-road.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/night-road.mp4" data-w="480">
       <div class="media"><video data-src="video/p/night-road.mp4" data-poster="video/p/night-road.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:08</span></div>
         <div class="m-bot mono"><span>Персонажи</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Персонажи</span><h3>Девушка в жёлтом на ночной трассе</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/temple-bell.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/temple-bell.mp4" data-w="960" data-lite="video/l/temple-bell.mp4">
       <div class="media"><video data-src="video/p/temple-bell.mp4" data-poster="video/p/temple-bell.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>1:1</span><span>00:00:14</span></div>
         <div class="m-bot mono"><span>Персонажи</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Персонажи</span><h3>Колокол в японском храме: героиня и игра с камерой</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/office-dance.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/office-dance.mp4" data-w="720">
       <div class="media"><video data-src="video/p/office-dance.mp4" data-poster="video/p/office-dance.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:14</span></div>
         <div class="m-bot mono"><span>Motion Control</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Motion Control</span><h3>Танец у бизнес-центра: движение по референсу</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/festival.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/festival.mp4" data-w="720">
       <div class="media"><video data-src="video/p/festival.mp4" data-poster="video/p/festival.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:18</span></div>
         <div class="m-bot mono"><span>Клип</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Музыкальный клип</span><h3>Клип артиста: фестиваль, город, вулкан</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/wing.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/wing.mp4" data-w="720">
       <div class="media"><video data-src="video/p/wing.mp4" data-poster="video/p/wing.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:12</span></div>
         <div class="m-bot mono"><span>Трюк</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Трюк</span><h3>Сальто на крыле самолёта в полёте</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/chocolate.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/chocolate.mp4" data-w="720">
       <div class="media"><video data-src="video/p/chocolate.mp4" data-poster="video/p/chocolate.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:08</span></div>
         <div class="m-bot mono"><span>Анимация персонажей</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Анимация персонажей</span><h3>Сказка для шоколадного бренда в стиле анимационного кино</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/ny-daniyal.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/ny-daniyal.mp4" data-w="1080" data-lite="video/l/ny-daniyal.mp4">
       <div class="media"><video data-src="video/p/ny-daniyal.mp4" data-poster="video/p/ny-daniyal.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:57</span></div>
         <div class="m-bot mono"><span>Мультфильм</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Мультфильм</span><h3>Новогодний мультик, где главный герой — ваш ребёнок</h3></div>
     </article>
-    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/sber.mp4">
+    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/sber.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/sber.mp4" data-poster="video/p/sber.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:30</span></div>
         <div class="m-bot mono"><span>Концепт рекламы</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Концепт рекламы</span><h3>Сбер, «Не забывай жить»: история отца и дочери за 30 секунд</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/octagon.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/octagon.mp4" data-w="480">
       <div class="media"><video data-src="video/p/octagon.mp4" data-poster="video/p/octagon.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:13</span></div>
         <div class="m-bot mono"><span>Экшен</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Экшен-сцена</span><h3>Бой в октагоне: нокаут, которого не было</h3></div>
     </article>
-    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/zen-park.mp4">
+    <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/zen-park.mp4" data-w="1280" data-lite="video/l/zen-park.mp4">
       <div class="media"><video data-src="video/p/zen-park.mp4" data-poster="video/p/zen-park.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>4:3</span><span>00:00:35</span></div>
         <div class="m-bot mono"><span>Девелопмент</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Девелопмент</span><h3>Парк, которого ещё нет: от поляны до эко-пространства</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="h" data-video="video/bella-peel.mp4">
+    <article class="card" tabindex="0" data-r="h" data-video="video/bella-peel.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/bella-peel.mp4" data-poster="video/p/bella-peel.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:15</span></div>
         <div class="m-bot mono"><span>Моушн-дизайн</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Моушн-дизайн</span><h3>Bella Peel: молекулы, жидкость и свет для косметического бренда</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="h" data-video="video/nail-salon.mp4">
+    <article class="card" tabindex="0" data-r="h" data-video="video/nail-salon.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/nail-salon.mp4" data-poster="video/p/nail-salon.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:03</span></div>
         <div class="m-bot mono"><span>Бьюти-реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>Маникюрный салон: живой кадр для соцсетей</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/clg.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/clg.mp4" data-w="720">
       <div class="media"><video data-src="video/p/clg.mp4" data-poster="video/p/clg.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:14</span></div>
         <div class="m-bot mono"><span>Бьюти-реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>CLG: коллаген от молекулы до подиума</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/sushimall-wok.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/sushimall-wok.mp4" data-w="720">
       <div class="media"><video data-src="video/p/sushimall-wok.mp4" data-poster="video/p/sushimall-wok.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:14</span></div>
         <div class="m-bot mono"><span>Реклама еды</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама еды</span><h3>Sushi&amp;Mall: WOK собирается на огне — реклама для доставки</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/villa-dubai.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/villa-dubai.mp4" data-w="720">
       <div class="media"><video data-src="video/p/villa-dubai.mp4" data-poster="video/p/villa-dubai.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:06</span></div>
         <div class="m-bot mono"><span>Недвижимость</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Недвижимость</span><h3>Вилла в Дубае: от бассейна до гостиной с видом на Бурдж-Халифу</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/project-v-ad.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/project-v-ad.mp4" data-w="720">
       <div class="media"><video data-src="video/p/project-v-ad.mp4" data-poster="video/p/project-v-ad.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:10</span></div>
         <div class="m-bot mono"><span>Продуктовая реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Продуктовая реклама</span><h3>Путешествие внутрь организма для бренда витаминов</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="h" data-video="video/santehtop.mp4">
+    <article class="card" tabindex="0" data-r="h" data-video="video/santehtop.mp4" data-w="1600">
       <div class="media"><video data-src="video/p/santehtop.mp4" data-poster="video/p/santehtop.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:13</span></div>
         <div class="m-bot mono"><span>Реклама для магазина</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама для магазина</span><h3>Сантехтоп: настоящие ванны из каталога в ролике для главной</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="h" data-video="video/triumph.mp4">
+    <article class="card" tabindex="0" data-r="h" data-video="video/triumph.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/triumph.mp4" data-poster="video/p/triumph.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:17</span></div>
         <div class="m-bot mono"><span>Презентация девелопера</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Презентация девелопера</span><h3>ЖК «Триумф-Палас»: коммерческие лоты с картой и планировками</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/fantasy.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/fantasy.mp4" data-w="720">
       <div class="media"><video data-src="video/p/fantasy.mp4" data-poster="video/p/fantasy.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:11</span></div>
         <div class="m-bot mono"><span>Кино и клипы</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Кино и клипы</span><h3>Светящийся лес и цитадель над облаками</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/villa-arches.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/villa-arches.mp4" data-w="720">
       <div class="media"><video data-src="video/p/villa-arches.mp4" data-poster="video/p/villa-arches.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:06</span></div>
         <div class="m-bot mono"><span>Архитектура</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Архитектура</span><h3>Пролёт сквозь арки виллы на закате</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/dance.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/dance.mp4" data-w="720">
       <div class="media"><video data-src="video/p/dance.mp4" data-poster="video/p/dance.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:08</span></div>
         <div class="m-bot mono"><span>Motion Control</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Motion Control</span><h3>Анимация движения по референсу</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="v" data-video="video/fairy.mp4">
+    <article class="card" tabindex="0" data-r="v" data-video="video/fairy.mp4" data-w="720">
       <div class="media"><video data-src="video/p/fairy.mp4" data-poster="video/p/fairy.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>9:16</span><span>00:00:08</span></div>
         <div class="m-bot mono"><span>Персонажи</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Персонажи</span><h3>Персонаж из воды для детского бренда</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="h" data-video="video/daynight.mp4">
+    <article class="card" tabindex="0" data-r="h" data-video="video/daynight.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/daynight.mp4" data-poster="video/p/daynight.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:05</span></div>
         <div class="m-bot mono"><span>Недвижимость</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Недвижимость</span><h3>Жилой комплекс: день сменяется ночью за один план</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="h" data-video="video/timelapse.mp4">
+    <article class="card" tabindex="0" data-r="h" data-video="video/timelapse.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/timelapse.mp4" data-poster="video/p/timelapse.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:07</span></div>
         <div class="m-bot mono"><span>Девелопмент</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Девелопмент</span><h3>От пустого участка до готового квартала за 7 секунд</h3></div>
     </article>
-    <article class="card" tabindex="0" data-r="h" data-video="video/manor.mp4">
+    <article class="card" tabindex="0" data-r="h" data-video="video/manor.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/manor.mp4" data-poster="video/p/manor.webp" muted loop playsinline preload="none"></video>
         <div class="m-top mono"><span>16:9</span><span>00:00:14</span></div>
         <div class="m-bot mono"><span>Историческое кино</span><span>AI</span></div></div>
@@ -1682,9 +1682,9 @@ const roomy = !calm && matchMedia('(hover:hover) and (pointer:fine)').matches, g
 let ahead = null, spent = 0;
 async function prefetch() {
   if (!roomy || ahead || busy.size || !lb.hidden || spent > 60e6 || !navigator.serviceWorker?.controller) return;
-  const v = [...wanted].find(v => v.hasAttribute('src') && !got.has(v.closest('[data-video]').dataset.video));
+  const v = [...wanted].find(v => v.hasAttribute('src') && !got.has(full(v.closest('[data-video]'))));
   if (!v) return;
-  const url = v.closest('[data-video]').dataset.video, ctl = ahead = new AbortController();
+  const url = full(v.closest('[data-video]')), ctl = ahead = new AbortController();
   try { const r = await fetch(url, { signal: ctl.signal, priority: 'low' });
     if (+r.headers.get('Content-Length') > 15e6) ctl.abort(); else spent += (await r.blob()).size;
     got.add(url);
@@ -1721,18 +1721,21 @@ $$('.card video').forEach(v => {
 });
 /* просмотр: сразу играет уже загруженное начало (#lbp), полный ролик подхватывает с той же секунды */
 const lbp = $('#lbp');
-let ar = 0, open = 0;
+let ar = 0, open = 0, natW = 0;
+/* слабая сеть получает лёгкую версию, остальные — полное качество */
+const full = c => lanes === 1 && c.dataset.lite || c.dataset.video;
 function fitLb() {
   if (lb.hidden || !ar) return;
   const c = getComputedStyle(lb), W = lb.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), H = lb.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom);
-  const w = Math.min(W, H * ar, ar > 1 ? 1280 : 1100 * ar);
+  const w = Math.min(W, H * ar, natW || 1280);
   [lbv, lbp].forEach(v => { v.style.width = w + 'px'; v.style.height = w / ar + 'px'; });
 }
 addEventListener('resize', fitLb);
 function endPreview() { lbp.hidden = true; lb.classList.remove('wait'); lbp.pause(); lbp.removeAttribute('src'); lbp.load(); }
-function closeLb() { open++; lb.hidden = true; endPreview(); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); window.__lenis?.start(); pump(); }
+function closeLb() { if (lb.hidden) return; if (history.state?.lb) history.back(); hideLb(); }
+function hideLb() { open++; lb.hidden = true; endPreview(); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); window.__lenis?.start(); pump(); }
 $$('[data-video]').forEach(c => c.addEventListener('click', () => {
-  const id = ++open, cv = c.querySelector('video'), poster = cv?.dataset.poster || cv?.poster || '';
+  natW = +c.dataset.w || 0; const id = ++open, cv = c.querySelector('video'), poster = cv?.dataset.poster || cv?.poster || '';
   lb.hidden = false; halt();
   $$('.card video').forEach(v => { v.pause(); if (busy.has(v) && v !== cv) { drop(v); soon.add(v); } });
   ar = cv?.videoWidth ? cv.videoWidth / cv.videoHeight : 0;
@@ -1740,7 +1743,7 @@ $$('[data-video]').forEach(c => c.addEventListener('click', () => {
   if (ar) fitLb(); else if (poster) { const im = new Image(); im.onload = () => { if (id === open && !ar) { ar = im.naturalWidth / im.naturalHeight; fitLb(); } }; im.src = poster; }
   const ready = cv?.readyState > 2 && cv.hasAttribute('src');
   lbp.hidden = !ready;
-  const early = () => { if (id !== open || lbv.currentTime > 0) return; lb.classList.remove('wait'); lbp.hidden = false; lbp.src = cv.dataset.src; lbp.play().catch(() => {}); };
+  const early = () => { if (id !== open || lbv.currentTime > 0) return; lb.classList.remove('wait'); lbp.hidden = false; lbp.src = cv.dataset.src; lbp.muted = false; lbp.play().catch(() => { if (id !== open || lbp.hidden) return; lbp.muted = true; lbp.play().catch(() => {}); }); };
   if (ready) early(); else { lb.classList.add('wait'); cv?.addEventListener('canplaythrough', early, { once: true }); }
   lbp.onended = () => { if (id === open && !lbp.hidden) lb.classList.add('wait'); };
   lbv.onloadedmetadata = () => { if (id === open && lbv.videoWidth) { ar = lbv.videoWidth / lbv.videoHeight; fitLb(); } };
@@ -1752,12 +1755,19 @@ $$('[data-video]').forEach(c => c.addEventListener('click', () => {
     lbv.onseeked = () => { lbv.onseeked = null; if (id === open) endPreview(); };
     lbv.currentTime = t + .05;
   };
-  lbv.src = c.dataset.video; lbv.play().catch(() => {}); window.__lenis?.stop();
+  lbv.onerror = () => { if (id === open && !lb.hidden) endPreview(); };
+  lbv.src = full(c); lbv.play().catch(e => { if (e.name === 'NotAllowedError' && id === open) endPreview(); });
+  history.pushState({ lb: 1 }, ''); window.__lenis?.stop();
 }));
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => setTimeout(pump, 1500)).catch(() => {}));
 $$('.card[data-video]').forEach(c => c.addEventListener('keydown', e => { if (e.key === 'Enter') c.click(); }));
 $('#lbx').addEventListener('click', closeLb);
 lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+/* телефон: закрывают кнопка «Назад» и свайп вниз */
+addEventListener('popstate', () => { if (!lb.hidden) hideLb(); });
+let sw = null;
+lb.addEventListener('touchstart', e => { const t = e.touches[0]; sw = e.touches.length === 1 ? [t.clientX, t.clientY] : null; }, { passive: true });
+lb.addEventListener('touchend', e => { if (!sw) return; const t = e.changedTouches[0], dy = t.clientY - sw[1]; if (dy > 90 && Math.abs(t.clientX - sw[0]) < dy * .6) closeLb(); sw = null; }, { passive: true });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
 
 /* ---------- no GSAP / reduced motion: static but complete ---------- */
