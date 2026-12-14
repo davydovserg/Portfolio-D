@@ -160,7 +160,10 @@ a{color:inherit;text-decoration:none}
 .media:has(video)::before{display:none}
 .lightbox{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(8,7,10,.94);padding:calc(56px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lightbox[hidden]{display:none}
-.lightbox video{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.lightbox video{grid-area:1/1;max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 40px 120px rgba(0,0,0,.6);background:#0d0c10}
+#lbp{pointer-events:none;z-index:1}#lbp[hidden],.lb-w{display:none}
+.lb-w{grid-area:1/1;z-index:2;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;animation:lbspin .8s linear infinite;pointer-events:none}
+.lightbox.wait .lb-w{display:block}@keyframes lbspin{to{transform:rotate(1turn)}}
 .lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--paper);font:300 26px/1 var(--f-display);cursor:pointer}
 .takes{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#000;opacity:0}
 .takes figure{margin:0;position:relative;overflow:hidden;border-radius:3px;box-shadow:inset 0 0 0 2px transparent;transition:opacity .45s var(--ease),box-shadow .45s var(--ease)}
@@ -725,7 +728,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 <div class="cursor" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"><span>Смотреть</span></div>
 
-<div class="lightbox" id="lb" hidden role="dialog" aria-label="Просмотр ролика"><button class="lb-x" id="lbx" aria-label="Закрыть">×</button><video id="lbv" controls playsinline loop></video></div>
+<div class="lightbox" id="lb" hidden role="dialog" aria-label="Просмотр ролика"><button class="lb-x" id="lbx" aria-label="Закрыть">×</button><video id="lbv" controls playsinline loop></video><video id="lbp" muted playsinline aria-hidden="true"></video><i class="lb-w" id="lbw" aria-hidden="true"></i></div>
 
 <header class="nav" id="nav">
   <a class="logo" href="index.html#top" aria-label="Davydov AI, на главную">Davydov AI</a>
@@ -1674,13 +1677,29 @@ const net = navigator.connection || {}, calm = reduce || net.saveData || /2g/.te
 const wanted = new Set(), busy = new Set();
 const setPoster = v => { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; };
 function drop(v) { busy.delete(v); v.removeAttribute('src'); v.load(); }
+/* компьютер: когда превью на экране готовы, полные ролики докачиваются в кэш по одному */
+const roomy = !calm && matchMedia('(hover:hover) and (pointer:fine)').matches, got = new Set();
+let ahead = null, spent = 0;
+async function prefetch() {
+  if (!roomy || ahead || busy.size || !lb.hidden || spent > 60e6 || !navigator.serviceWorker?.controller) return;
+  const v = [...wanted].find(v => v.hasAttribute('src') && !got.has(v.closest('[data-video]').dataset.video));
+  if (!v) return;
+  const url = v.closest('[data-video]').dataset.video, ctl = ahead = new AbortController();
+  try { const r = await fetch(url, { signal: ctl.signal, priority: 'low' });
+    if (+r.headers.get('Content-Length') > 15e6) ctl.abort(); else spent += (await r.blob()).size;
+    got.add(url);
+  } catch (e) { if (!ctl.signal.aborted) got.add(url); }
+  if (ahead === ctl) { ahead = null; setTimeout(prefetch, 150); }
+}
+function halt() { ahead?.abort(); ahead = null; }
 function pump() {
   if (!lb.hidden || calm) return;
   for (const v of wanted) {
     if (v.hasAttribute('src')) { v.play().catch(() => {}); continue; }
     if (busy.size >= lanes) continue;
-    busy.add(v); v.preload = 'auto'; v.src = v.dataset.src; v.play().catch(() => {});
+    busy.add(v); v.preload = 'auto'; v.src = v.dataset.src; v.play().catch(() => {}); halt();
   }
+  prefetch();
 }
 const vnear = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setPoster(e.target); vnear.unobserve(e.target); } }), { rootMargin: '500px 0px' });
 const vio = new IntersectionObserver(es => {
@@ -1695,13 +1714,41 @@ $$('.card video').forEach(v => {
   ['canplaythrough', 'error'].forEach(t => v.addEventListener(t, () => { if (busy.delete(v)) pump(); }));
   vnear.observe(v); vio.observe(v);
 });
-function closeLb() { lb.hidden = true; lbv.pause(); lbv.removeAttribute('src'); lbv.load(); window.__lenis?.start(); pump(); }
+/* просмотр: сразу играет уже загруженное начало (#lbp), полный ролик подхватывает с той же секунды */
+const lbp = $('#lbp');
+let ar = 0, open = 0;
+function fitLb() {
+  if (lb.hidden || !ar) return;
+  const c = getComputedStyle(lb), W = lb.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), H = lb.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom);
+  const w = Math.min(W, H * ar, ar > 1 ? 1280 : 1100 * ar);
+  [lbv, lbp].forEach(v => { v.style.width = w + 'px'; v.style.height = w / ar + 'px'; });
+}
+addEventListener('resize', fitLb);
+function endPreview() { lbp.hidden = true; lb.classList.remove('wait'); lbp.pause(); lbp.removeAttribute('src'); lbp.load(); }
+function closeLb() { open++; lb.hidden = true; endPreview(); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); window.__lenis?.start(); pump(); }
 $$('[data-video]').forEach(c => c.addEventListener('click', () => {
-  lb.hidden = false;
+  const id = ++open, cv = c.querySelector('video'), poster = cv?.dataset.poster || cv?.poster || '';
+  lb.hidden = false; halt();
   $$('.card video').forEach(v => { v.pause(); if (busy.has(v)) drop(v); });
-  const cv = c.querySelector('video'); lbv.poster = cv?.dataset.poster || cv?.poster || '';
+  ar = cv?.videoWidth ? cv.videoWidth / cv.videoHeight : 0;
+  [lbv, lbp].forEach(v => { v.style.width = v.style.height = ''; v.poster = poster; });
+  if (ar) fitLb(); else if (poster) { const im = new Image(); im.onload = () => { if (id === open && !ar) { ar = im.naturalWidth / im.naturalHeight; fitLb(); } }; im.src = poster; }
+  const ready = cv?.readyState > 2 && cv.hasAttribute('src');
+  lbp.hidden = !ready;
+  if (ready) { lbp.src = cv.dataset.src; lbp.play().catch(() => {}); } else lb.classList.add('wait');
+  lbp.onended = () => { if (id === open && !lbp.hidden) lb.classList.add('wait'); };
+  lbv.onloadedmetadata = () => { if (id === open && lbv.videoWidth) { ar = lbv.videoWidth / lbv.videoHeight; fitLb(); } };
+  lbv.onplaying = () => {
+    if (id !== open) return;
+    lbv.onplaying = null;
+    const t = lbp.hidden ? 0 : lbp.currentTime;
+    if (t < .35) { endPreview(); return; }
+    lbv.onseeked = () => { lbv.onseeked = null; if (id === open) endPreview(); };
+    lbv.currentTime = t + .05;
+  };
   lbv.src = c.dataset.video; lbv.play().catch(() => {}); window.__lenis?.stop();
 }));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => setTimeout(pump, 1500)).catch(() => {}));
 $$('.card[data-video]').forEach(c => c.addEventListener('keydown', e => { if (e.key === 'Enter') c.click(); }));
 $('#lbx').addEventListener('click', closeLb);
 lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
