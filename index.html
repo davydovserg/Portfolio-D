@@ -1674,7 +1674,7 @@ heroVid.addEventListener('timeupdate', () => { const t = heroVid.currentTime; $(
 /* обложки: только рядом с экраном. превью: не больше двух загрузок сразу. открытый ролик получает весь канал */
 const lb = $('#lb'), lbv = $('#lbv');
 const net = navigator.connection || {}, calm = reduce || net.saveData || /2g/.test(net.effectiveType || ''), lanes = net.effectiveType === '3g' ? 1 : 2;
-const wanted = new Set(), busy = new Set();
+const wanted = new Set(), soon = new Set(), busy = new Set();
 const setPoster = v => { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; };
 function drop(v) { busy.delete(v); v.removeAttribute('src'); v.load(); }
 /* компьютер: когда превью на экране готовы, полные ролики докачиваются в кэш по одному */
@@ -1699,14 +1699,19 @@ function pump() {
     if (busy.size >= lanes) continue;
     busy.add(v); v.preload = 'auto'; v.src = v.dataset.src; v.play().catch(() => {}); halt();
   }
+  for (const v of soon) {
+    if (busy.size >= lanes) break;
+    soon.delete(v);
+    if (!v.hasAttribute('src')) { busy.add(v); v.preload = 'auto'; v.src = v.dataset.src; }
+  }
   prefetch();
 }
-const vnear = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setPoster(e.target); vnear.unobserve(e.target); } }), { rootMargin: '500px 0px' });
+const vnear = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setPoster(e.target); soon.add(e.target); vnear.unobserve(e.target); } }), { rootMargin: '900px 0px' });
 const vio = new IntersectionObserver(es => {
   es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting) wanted.add(v);
-    else { wanted.delete(v); v.pause(); if (busy.has(v)) drop(v); }
+    else { wanted.delete(v); v.pause(); }
   });
   pump();
 }, { threshold: .25 });
@@ -1729,13 +1734,14 @@ function closeLb() { open++; lb.hidden = true; endPreview(); lbv.pause(); lbv.re
 $$('[data-video]').forEach(c => c.addEventListener('click', () => {
   const id = ++open, cv = c.querySelector('video'), poster = cv?.dataset.poster || cv?.poster || '';
   lb.hidden = false; halt();
-  $$('.card video').forEach(v => { v.pause(); if (busy.has(v)) drop(v); });
+  $$('.card video').forEach(v => { v.pause(); if (busy.has(v) && v !== cv) { drop(v); soon.add(v); } });
   ar = cv?.videoWidth ? cv.videoWidth / cv.videoHeight : 0;
   [lbv, lbp].forEach(v => { v.style.width = v.style.height = ''; v.poster = poster; });
   if (ar) fitLb(); else if (poster) { const im = new Image(); im.onload = () => { if (id === open && !ar) { ar = im.naturalWidth / im.naturalHeight; fitLb(); } }; im.src = poster; }
   const ready = cv?.readyState > 2 && cv.hasAttribute('src');
   lbp.hidden = !ready;
-  if (ready) { lbp.src = cv.dataset.src; lbp.play().catch(() => {}); } else lb.classList.add('wait');
+  const early = () => { if (id !== open || lbv.currentTime > 0) return; lb.classList.remove('wait'); lbp.hidden = false; lbp.src = cv.dataset.src; lbp.play().catch(() => {}); };
+  if (ready) early(); else { lb.classList.add('wait'); cv?.addEventListener('canplaythrough', early, { once: true }); }
   lbp.onended = () => { if (id === open && !lbp.hidden) lb.classList.add('wait'); };
   lbv.onloadedmetadata = () => { if (id === open && lbv.videoWidth) { ar = lbv.videoWidth / lbv.videoHeight; fitLb(); } };
   lbv.onplaying = () => {
