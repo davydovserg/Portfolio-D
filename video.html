@@ -554,7 +554,7 @@ h1 em,h2 em,.h2 em,.contact-title em,.hero-title em{color:#A1A1A6!important;font
 
 /* ===== pages ===== */
 [data-pages]{display:none!important}
-body[data-page="home"] [data-pages~="home"],body[data-page="video"] [data-pages~="video"],body[data-page="sites"] [data-pages~="sites"],body[data-page="apps"] [data-pages~="apps"]{display:block!important}
+body[data-page="home"] [data-pages~="home"],body[data-page="video"] [data-pages~="video"],body[data-page="sites"] [data-pages~="sites"],body[data-page="apps"] [data-pages~="apps"],body[data-page="torgpred"] [data-pages~="torgpred"]{display:block!important}
 body[data-page="sites"] .pf.is-app,body[data-page="apps"] .pf:not(.is-app):not(.pf-gh),body[data-page="sites"] .pf-gh,body[data-page="apps"] #portfolio .clients,#portfolio .pf-head{display:none!important}
 body[data-page="video"] .card.more{display:block}body[data-page="video"] .reel-more{display:none}
 body[data-page="video"] #reel{padding-top:0!important}body[data-page="sites"] #portfolio,body[data-page="apps"] #portfolio{padding-top:0!important}
@@ -694,16 +694,20 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 .tp-grid{display:grid;grid-template-columns:2fr 1fr;gap:clamp(12px,1.4vw,20px)}
 .tp-main{aspect-ratio:16/9}
 .tp-side{display:grid;grid-template-rows:auto 1fr;gap:clamp(12px,1.4vw,20px)}
-.tp-img{position:relative;border-radius:8px;overflow:hidden;background:#0d1b33;aspect-ratio:16/9;display:block}
+.tp-img{margin:0;position:relative;border-radius:8px;overflow:hidden;background:#0d1b33;aspect-ratio:16/9;display:block}
 .tp-img img{width:100%;height:100%;object-fit:cover;display:block}
 .tp-img figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;font:500 13px/1.3 var(--f-body);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 .tp-vert{aspect-ratio:auto;min-height:220px}
 .tp-list{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:clamp(18px,2vw,28px);padding:0;list-style:none;color:#3A3A3C;font-size:15px}
 .tp-list li:before{content:"— ";color:#A1A1A6}
 .tp-list a{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:820px){.tp-head,.tp-grid{grid-template-columns:1fr}.tp-side{grid-template-columns:1fr 1fr;grid-template-rows:none}.tp-vert{aspect-ratio:9/16;min-height:0}.tp-side .tp-img{aspect-ratio:auto;height:100%}.tp{padding:40px 0}}
+@media (max-width:820px){.tp-head,.tp-grid{grid-template-columns:1fr}.tp-side{grid-template-columns:1fr;grid-template-rows:none}.tp-vert{aspect-ratio:4/5;min-height:0}.tp .cap .kind{display:none}.tp{padding:40px 0}}
 .nav-links a.nav-yer{font-weight:600}
-@media (max-width:720px){.nav-links a.nav-yer{grid-column:1/-1}}
+@media (max-width:720px){.nav-links a.nav-yer{grid-column:span 2}}
+@media (max-width:720px){body section.page-head[data-pages][data-pages]{padding-top:calc(196px + env(safe-area-inset-top,0px))!important}}
+body[data-page="torgpred"] .tp-head{display:none}
+body[data-page="torgpred"] .tp{padding-top:0}
+.ph-title.ph-long{font-size:clamp(28px,4.6vw,68px);line-height:1.06;max-width:22ch;text-wrap:balance}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -735,7 +739,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 <header class="nav" id="nav">
   <a class="logo" href="index.html#top" aria-label="Davydov AI, на главную">Davydov AI</a>
   <nav class="nav-links" aria-label="Разделы">
-    <span class="nav-ind" aria-hidden="true"></span><a href="video.html" data-nav="video" class="cur">ИИ-видео</a><a href="sites.html" data-nav="sites">Сайты</a><a href="apps.html" data-nav="apps">Приложения</a><a href="index.html#services">Услуги</a><a href="index.html#certs">Сертификаты</a><a href="#contact">Контакты</a><a class="nav-yer" href="yerevan/">Ереван</a>
+    <span class="nav-ind" aria-hidden="true"></span><a href="video.html" data-nav="video" class="cur">ИИ-видео</a><a href="torgpred.html" data-nav="torgpred">Торгпредство</a><a href="sites.html" data-nav="sites">Сайты</a><a href="apps.html" data-nav="apps">Приложения</a><a href="index.html#services">Услуги</a><a href="index.html#certs">Сертификаты</a><a href="#contact">Контакты</a><a class="nav-yer" href="yerevan/">Ереван</a>
   </nav>
   <div class="tc mono" title="Таймкод страницы"><span>TC</span><b id="tc">00:00:00:00</b></div>
   <a class="btn btn-sm magnetic" href="#contact">Обсудить проект</a>
@@ -791,7 +795,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     <div class="feat-grid">
 <article class="card" tabindex="0" data-r="h" data-video="video/project-v-story.mp4" data-w="1920">
       <div class="media"><video data-src="video/p/project-v-story.mp4" data-poster="video/p/project-v-story.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>16:9</span><span>00:00:11</span></div>
+        <div class="m-top mono"><span>16:9</span><span>00:00:42</span></div>
         <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама</span><h3>Рекламный ролик Project V: целая история за 42 секунды</h3></div>
     </article>
@@ -803,7 +807,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </article>
 <article class="card" tabindex="0" data-r="h" data-video="video/bella-device.mp4" data-w="1920">
       <div class="media"><video data-src="video/p/bella-device.mp4" data-poster="video/p/bella-device.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>16:9</span><span>00:00:10</span></div>
+        <div class="m-top mono"><span>16:9</span><span>00:00:13</span></div>
         <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама</span><h3>Bella: косметологический аппарат, который дарят в ресторане</h3></div>
     </article>
@@ -824,11 +828,35 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
 
 <!-- PAGE HEADS (inner pages) -->
 <section class="page-head" data-pages="video"><div class="wrap"><a class="back" href="index.html">← Главная</a><p class="eyebrow mono">Портфолио · ИИ-видео</p><h1 class="ph-title">ИИ-видео</h1><p class="ph-sub">Рекламные ролики, кино, персонажи и недвижимость — всё создано с искусственным интеллектом. Нажмите на ролик, чтобы посмотреть со звуком.</p></div></section>
+<section class="page-head" data-pages="torgpred"><div class="wrap"><a class="back" href="index.html">← Главная</a><p class="eyebrow mono">Портфолио · Торгпредство</p><h1 class="ph-title ph-long">Торговое представительство Российской Федерации в Республике Армения</h1><p class="ph-sub">Аналитический обзор «ИТ-ландшафт Армении»: презентация, видеоверсия с дикторским текстом и диаграммы прогноза телеком-рынка. Материал опубликован в официальном канале торгпредства.</p></div></section>
 <section class="page-head" data-pages="sites"><div class="wrap"><a class="back" href="index.html">← Главная</a><p class="eyebrow mono">Портфолио · Сайты</p><h1 class="ph-title">Сайты</h1><p class="ph-sub">Живые проекты: откройте любой и посмотрите, как он работает.</p></div></section>
 <section class="page-head" data-pages="apps"><div class="wrap"><a class="back" href="index.html">← Главная</a><p class="eyebrow mono">Портфолио · Приложения</p><h1 class="ph-title">Приложения и AI-сервисы</h1><p class="ph-sub">Мобильные приложения, видеоаналитика и веб-сервисы на искусственном интеллекте. Откройте любой и попробуйте.</p></div></section>
 
 <!-- REEL -->
 <!-- TORGPRED (home, video) -->
+<section class="tp" id="torgpred" data-pages="home torgpred">
+  <div class="wrap">
+    <div class="tp-head">
+      <div><p class="eyebrow mono">Кейс · Ереван</p><h2 class="h2">Торговое представительство Российской Федерации <em>в Республике Армения</em></h2></div>
+      <p class="tp-lead">Аналитический обзор «ИТ-ландшафт Армении»: презентация, видеоверсия с дикторским текстом и диаграммы прогноза телеком-рынка. Материал опубликован в официальном канале торгпредства.</p>
+    </div>
+    <div class="tp-grid">
+      <article class="card tp-main" tabindex="0" data-video="video/torgpred-it-landscape.mp4" data-w="1920">
+        <div class="media"><video data-src="video/p/torgpred-it-landscape.mp4" data-poster="video/p/torgpred-it-landscape.webp" muted loop playsinline preload="none"></video></div>
+        <div class="cap"><span class="kind mono">Аналитический обзор · видеоверсия</span><h3>«ИТ-ландшафт Армении» — видеоверсия с диктором</h3></div>
+      </article>
+      <div class="tp-side">
+        <figure class="tp-img"><img src="work/torgpred-radar.jpg" alt="Диаграмма: телеком-рынок Армении, 19 показателей, 2022 → 2026" loading="lazy"><figcaption>Телеком-рынок Армении: 19 показателей, 2022 → 2026</figcaption></figure>
+        <article class="card tp-vert" tabindex="0" data-video="video/torgpred-inflation.mp4" data-w="1080">
+          <div class="media"><video data-src="video/p/torgpred-inflation.mp4" data-poster="video/p/torgpred-inflation.webp" muted loop playsinline preload="none"></video></div>
+          <div class="cap"><span class="kind mono">Видео для канала</span><h3>Инфляция в Армении</h3></div>
+        </article>
+      </div>
+    </div>
+    <ul class="tp-list"><li>Презентация, 16 слайдов, и PDF для Министерства</li><li>Видеоверсия 9:16 и 16:9 с дикторским текстом</li><li>Прогноз телеком-рынка на 2026 год</li><li><a href="https://t.me/rustradearmenia" target="_blank" rel="noopener">Канал торгпредства ↗</a></li></ul>
+  </div>
+</section>
+
 <section class="reel" id="reel" data-pages="video">
   <div class="wrap reel-head">
     <div>
@@ -841,13 +869,13 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
   <div class="reel-grid" id="track">
     <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/project-v-story.mp4" data-w="1920">
       <div class="media"><video data-src="video/p/project-v-story.mp4" data-poster="video/p/project-v-story.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>16:9</span><span>00:00:11</span></div>
+        <div class="m-top mono"><span>16:9</span><span>00:00:42</span></div>
         <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама</span><h3>Рекламный ролик Project V: целая история за 42 секунды</h3></div>
     </article>
     <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/pritcha-vol.mp4" data-w="1280">
       <div class="media"><video data-src="video/p/pritcha-vol.mp4" data-poster="video/p/pritcha-vol.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>16:9</span><span>00:01:27</span></div>
+        <div class="m-top mono"><span>16:9</span><span>00:01:28</span></div>
         <div class="m-bot mono"><span>Мультфильм</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Детский мультфильм</span><h3>Притча «Краденым сыт не будешь»: мультфильм с озвучкой</h3></div>
     </article>
@@ -865,7 +893,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </article>
     <article class="card" data-size="xl" tabindex="0" data-r="h" data-video="video/bella-device.mp4" data-w="1920">
       <div class="media"><video data-src="video/p/bella-device.mp4" data-poster="video/p/bella-device.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>16:9</span><span>00:00:10</span></div>
+        <div class="m-top mono"><span>16:9</span><span>00:00:13</span></div>
         <div class="m-bot mono"><span>Реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Реклама</span><h3>Bella: косметологический аппарат, который дарят в ресторане</h3></div>
     </article>
@@ -913,7 +941,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </article>
     <article class="card" tabindex="0" data-r="v" data-video="video/yellow-dance.mp4" data-w="1080">
       <div class="media"><video data-src="video/p/yellow-dance.mp4" data-poster="video/p/yellow-dance.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>9:16</span><span>00:00:26</span></div>
+        <div class="m-top mono"><span>9:16</span><span>00:00:27</span></div>
         <div class="m-bot mono"><span>Персонажи</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Персонажи</span><h3>Танец в жёлтом на заснеженной улице</h3></div>
     </article>
@@ -961,19 +989,19 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </article>
     <article class="card" tabindex="0" data-r="v" data-video="video/wing.mp4" data-w="1080">
       <div class="media"><video data-src="video/p/wing.mp4" data-poster="video/p/wing.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>9:16</span><span>00:00:12</span></div>
+        <div class="m-top mono"><span>9:16</span><span>00:00:16</span></div>
         <div class="m-bot mono"><span>Трюк</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Трюк</span><h3>Сальто на крыле самолёта в полёте</h3></div>
     </article>
     <article class="card" tabindex="0" data-r="v" data-video="video/chocolate.mp4" data-w="1080">
       <div class="media"><video data-src="video/p/chocolate.mp4" data-poster="video/p/chocolate.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>9:16</span><span>00:00:08</span></div>
+        <div class="m-top mono"><span>9:16</span><span>00:00:22</span></div>
         <div class="m-bot mono"><span>Анимация персонажей</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Анимация персонажей</span><h3>Сказка для шоколадного бренда в стиле анимационного кино</h3></div>
     </article>
     <article class="card" tabindex="0" data-r="v" data-video="video/ny-daniyal.mp4" data-w="1080">
       <div class="media"><video data-src="video/p/ny-daniyal.mp4" data-poster="video/p/ny-daniyal.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>9:16</span><span>00:00:57</span></div>
+        <div class="m-top mono"><span>9:16</span><span>00:00:58</span></div>
         <div class="m-bot mono"><span>Мультфильм</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Мультфильм</span><h3>Новогодний мультик, где главный герой — ваш ребёнок</h3></div>
     </article>
@@ -985,7 +1013,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </article>
     <article class="card" tabindex="0" data-r="v" data-video="video/octagon.mp4" data-w="480">
       <div class="media"><video data-src="video/p/octagon.mp4" data-poster="video/p/octagon.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>9:16</span><span>00:00:13</span></div>
+        <div class="m-top mono"><span>9:16</span><span>00:00:14</span></div>
         <div class="m-bot mono"><span>Экшен</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Экшен-сцена</span><h3>Бой в октагоне: нокаут, которого не было</h3></div>
     </article>
@@ -1009,13 +1037,13 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </article>
     <article class="card" tabindex="0" data-r="h" data-video="video/bella-peel.mp4" data-w="1920">
       <div class="media"><video data-src="video/p/bella-peel.mp4" data-poster="video/p/bella-peel.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>16:9</span><span>00:00:15</span></div>
+        <div class="m-top mono"><span>16:9</span><span>00:01:33</span></div>
         <div class="m-bot mono"><span>Моушн-дизайн</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Моушн-дизайн</span><h3>Bella Peel: молекулы, жидкость и свет для косметического бренда</h3></div>
     </article>
     <article class="card" tabindex="0" data-r="v" data-video="video/clg.mp4" data-w="1080">
       <div class="media"><video data-src="video/p/clg.mp4" data-poster="video/p/clg.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>9:16</span><span>00:00:14</span></div>
+        <div class="m-top mono"><span>9:16</span><span>00:00:47</span></div>
         <div class="m-bot mono"><span>Бьюти-реклама</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Бьюти-реклама</span><h3>CLG: коллаген от молекулы до подиума</h3></div>
     </article>
@@ -1045,13 +1073,13 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </article>
     <article class="card" tabindex="0" data-r="h" data-video="video/triumph.mp4" data-w="1920">
       <div class="media"><video data-src="video/p/triumph.mp4" data-poster="video/p/triumph.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>16:9</span><span>00:00:17</span></div>
+        <div class="m-top mono"><span>16:9</span><span>00:00:45</span></div>
         <div class="m-bot mono"><span>Презентация девелопера</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Презентация девелопера</span><h3>ЖК «Триумф-Палас»: коммерческие лоты с картой и планировками</h3></div>
     </article>
     <article class="card" tabindex="0" data-r="v" data-video="video/fantasy.mp4" data-w="720">
       <div class="media"><video data-src="video/p/fantasy.mp4" data-poster="video/p/fantasy.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>9:16</span><span>00:00:11</span></div>
+        <div class="m-top mono"><span>9:16</span><span>00:00:15</span></div>
         <div class="m-bot mono"><span>Кино и клипы</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Кино и клипы</span><h3>Светящийся лес и цитадель над облаками</h3></div>
     </article>
@@ -1069,7 +1097,7 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </article>
     <article class="card" tabindex="0" data-r="v" data-video="video/fairy.mp4" data-w="624">
       <div class="media"><video data-src="video/p/fairy.mp4" data-poster="video/p/fairy.webp" muted loop playsinline preload="none"></video>
-        <div class="m-top mono"><span>9:16</span><span>00:00:08</span></div>
+        <div class="m-top mono"><span>9:16</span><span>00:00:30</span></div>
         <div class="m-bot mono"><span>Персонажи</span><span>AI</span></div></div>
       <div class="cap"><span class="kind mono">Персонажи</span><h3>Персонаж из воды для детского бренда</h3></div>
     </article>
@@ -1097,29 +1125,6 @@ body:not([data-page="home"]) #portfolio .pf-head .h2,body:not([data-page="home"]
     </a>
   </div>
   <div class="reel-more"><button class="btn btn-ghost magnetic" type="button" id="reelMore">Показать все работы</button></div>
-  </div>
-</section>
-
-<section class="tp" id="torgpred" data-pages="home video">
-  <div class="wrap">
-    <div class="tp-head">
-      <div><p class="eyebrow mono">Кейс · Ереван</p><h2 class="h2">Торговое представительство Российской Федерации <em>в Республике Армения</em></h2></div>
-      <p class="tp-lead">Аналитический обзор «ИТ-ландшафт Армении»: презентация, видеоверсия с дикторским текстом и диаграммы прогноза телеком-рынка. Материал опубликован в официальном канале торгпредства.</p>
-    </div>
-    <div class="tp-grid">
-      <article class="card tp-main" tabindex="0" data-video="video/torgpred-it-landscape.mp4" data-w="1920">
-        <div class="media"><video data-src="video/p/torgpred-it-landscape.mp4" data-poster="video/p/torgpred-it-landscape.webp" muted loop playsinline preload="none"></video></div>
-        <div class="cap"><span class="kind mono">Аналитический обзор · видеоверсия</span><h3>«ИТ-ландшафт Армении» — видеоверсия с диктором</h3></div>
-      </article>
-      <div class="tp-side">
-        <figure class="tp-img"><img src="work/torgpred-radar.jpg" alt="Диаграмма: телеком-рынок Армении, 19 показателей, 2022 → 2026" loading="lazy"><figcaption>Телеком-рынок Армении: 19 показателей, 2022 → 2026</figcaption></figure>
-        <article class="card tp-vert" tabindex="0" data-video="video/torgpred-inflation.mp4" data-w="1080">
-          <div class="media"><video data-src="video/p/torgpred-inflation.mp4" data-poster="video/p/torgpred-inflation.webp" muted loop playsinline preload="none"></video></div>
-          <div class="cap"><span class="kind mono">Видео для канала</span><h3>Инфляция в Армении</h3></div>
-        </article>
-      </div>
-    </div>
-    <ul class="tp-list"><li>Презентация, 16 слайдов, и PDF для Министерства</li><li>Видеоверсия 9:16 и 16:9 с дикторским текстом</li><li>Прогноз телеком-рынка на 2026 год</li><li><a href="https://t.me/rustradearmenia" target="_blank" rel="noopener">Канал торгпредства ↗</a></li></ul>
   </div>
 </section>
 
