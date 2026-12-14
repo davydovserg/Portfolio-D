@@ -28,5 +28,10 @@ for page, title in PAGES.items():
     s = s.replace('src="video/hero-reel.mp4" poster="video/hero-reel.jpg" autoplay',
                   'poster="video/hero-reel.jpg"')
     s = s.replace('src="video/hero-reel-tall.mp4" ', '')
+    # на странице роликов сначала сетка работ, потом кейс торгпредства
+    if page == 'video':
+        tp = re.search(r'<section class="tp" id="torgpred".*?</section>\s*', s, re.S).group(0)
+        s = s.replace(tp, '', 1)
+        s = re.sub(r'(<section class="reel" id="reel".*?</section>\s*)', lambda m: m.group(1) + tp, s, count=1, flags=re.S)
     (root / f'{page}.html').write_text(s, encoding='utf-8')
     print('ok', page)
