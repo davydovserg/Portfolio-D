@@ -1,7 +1,7 @@
 /* Постоянный кэш медиа портфолио: обложки, превью и просмотренные ролики открываются с устройства.
    HTML здесь не кэшируется, поэтому правки сайта видны сразу.
    Если ролик заменили под тем же именем, кэш сам сверится с сервером и обновится. */
-const CACHE = 'portfolio-d-media-4';
+const CACHE = 'portfolio-d-media-5';
 const MAX_ITEMS = 130;
 const CHECK_AFTER = 60 * 60 * 1000;
 const MEDIA = /\/Portfolio-D\/video\/(?:[pl]\/)?[\w-]+\.(mp4|webp|jpg)$/;
@@ -16,7 +16,7 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.search === '?probe') return;
   if (!MEDIA.test(u.pathname) && !LOCAL.test(u.pathname)) return;
   e.respondWith(media(e, u.origin + u.pathname));
 });
