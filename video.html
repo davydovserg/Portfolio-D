@@ -484,6 +484,12 @@ html{overflow-x:clip}
 @media (max-width:520px){.trust{gap:12px 22px}.trust-lbl{flex:1 0 100%}.tm-ox{letter-spacing:.1em}}
 .certs-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
 .cert-big .cert-img img.ox-img{aspect-ratio:1400/991}.cert-big .cert-img img.un-img{aspect-ratio:1400/991;object-fit:cover;background:#fff}
+.cert-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,64px);align-items:center}
+.cert-wide .cert-img img{display:block;width:100%;height:auto;aspect-ratio:1400/991}
+.cert-wide h3{font:500 clamp(24px,2.6vw,38px)/1.12 var(--f-display);letter-spacing:-.025em;margin:12px 0 16px;text-wrap:balance}
+.cert-wide p{color:var(--mute);max-width:52ch;margin:0 0 12px}
+.cert-wide-link{display:inline-block;padding:10px 0;border-bottom:1px solid currentColor}
+@media (max-width:760px){.cert-wide{grid-template-columns:1fr}}
 .cert-big .cert-cap b{font:500 clamp(17px,1.6vw,22px)/1.25 var(--f-display);letter-spacing:-.02em}
 .certs-sub{color:var(--mute);margin:clamp(40px,5vw,64px) 0 16px;padding-top:20px;border-top:1px solid var(--line)}
 .certs-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
@@ -1398,6 +1404,17 @@ body[data-page="torgpred"] .tp{padding-top:0}
       </figure>
     </div>
     <p class="swipe-hint">Листайте вбок</p>
+    <p class="certs-sub mono">Международные программы — климат, вода, управление рисками</p>
+    <article class="cert-wide" id="unesco-crida">
+      <a class="cert-img" href="https://openlearning.unesco.org/certificates/2aa86a1194354f45b4c352dd8d4cae66" target="_blank" rel="noopener" aria-label="Проверить сертификат UNESCO CRIDA"><img src="certs/unesco-crida.webp" alt="Сертификат UNESCO: Introduction à l'Analyse Décisionnelle basée sur le Risque Climatique (CRIDA), Sergey Davydov" width="1400" height="991" loading="lazy"></a>
+      <div class="cert-wide-txt">
+        <span class="cert-meta mono">UNESCO × AGWA × Deltares · 2026</span>
+        <h3>Как принимать решения, когда будущее неясно</h3>
+        <p>Курс ЮНЕСКО по анализу решений на основе климатического риска (CRIDA): найти уязвимые места системы, проверить их на прочность и составить план, который можно менять вместе с условиями.</p>
+        <p>Тот же подход полезен в проектах для государства и бизнеса: сначала риски и критерии, потом решение.</p>
+        <a class="mono cert-wide-link" href="https://openlearning.unesco.org/certificates/2aa86a1194354f45b4c352dd8d4cae66" target="_blank" rel="noopener">Проверить ↗</a>
+      </div>
+    </article>
     <div class="certs-foot mono"><span>Международные сертификаты · Sergey Davydov</span><span>Нажмите на сертификат, чтобы открыть его проверку</span></div>
   </div>
 </section>
