@@ -1,0 +1,184 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Грузовой сервис «Перевал», Ереван</title><link rel="stylesheet" href="../fonts.css">
+<style>
+:root{--sea:#1f2529;--ink:#15191c;--mist:#eef0f0;--hot:#ffb81c;--hotink:#241a00;--dim:#5a6368;--m:clamp(16px,3vw,44px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Golos Text","Noto Sans Armenian","Segoe UI",sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,76px)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.btn{background:var(--hot);color:var(--hotink);font-weight:600;padding:10px 24px;text-decoration:none;display:inline-flex;align-items:center;min-height:48px;transition:background .2s,transform .2s}.btn:hover{background:color-mix(in srgb,var(--hot) 82%,#fff)}.btn:active{transform:scale(.97)}
+.demo{background:var(--ink);color:#fff;font-size:15px;padding:6px var(--m);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.demo button{white-space:nowrap;flex:none;text-decoration:underline;text-underline-offset:4px;min-height:32px;padding:0}
+.hero{height:max(600px,calc(100svh - 44px));display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1.05fr) minmax(0,1fr);background:var(--sea);color:#fff}
+nav{grid-column:1;display:flex;gap:26px;align-items:center;padding:14px var(--m) 0;font-size:17px}nav b{font-size:26px;font-weight:600;letter-spacing:-.02em;margin-right:auto}nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.left{grid-column:1;display:flex;flex-direction:column;padding:clamp(12px,2.6vh,30px) var(--m) var(--m)}
+h1{font-size:clamp(34px,min(4.3vw,8vh),68px)}.left>p{margin:12px 0 clamp(12px,2.2vh,24px);max-width:36em}
+.side{grid-column:2;grid-row:1/3;position:relative;overflow:hidden}
+.side>img{animation:drift 16s ease-out both}@keyframes drift{from{transform:scale(1.08)}}
+.chat{flex:1;min-height:0;background:#fff;color:var(--ink);display:flex;flex-direction:column}
+#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:9px}
+.m{max-width:88%;padding:9px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.42;animation:in .3s ease-out both}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.a{background:var(--mist);align-self:flex-start}.u{background:var(--sea);color:#fff;align-self:flex-end}.wait{color:var(--dim)}
+#ask{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}#ask button{background:var(--mist);padding:6px 14px;font-size:16px;text-align:left;transition:background .2s}#ask button:hover{background:color-mix(in srgb,var(--sea) 16%,var(--mist))}
+.chat:has(.u) #ask{display:none}
+form{display:flex}textarea{flex:1;font:inherit;color:inherit;border:0;background:var(--mist);height:60px;padding:16px 18px;resize:none;border-radius:0}textarea::placeholder{color:var(--dim);opacity:1}textarea:focus-visible{outline-offset:-3px}form .btn{min-height:60px}.btn:disabled{opacity:.55}
+.clinic{position:absolute;inset:0;background:var(--mist);color:var(--ink);padding:clamp(20px,3vw,40px);overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+.open .clinic{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.clinic h2{font-size:clamp(26px,2.6vw,38px);margin-bottom:18px}.clinic h3{font-size:20px;font-weight:600;margin:22px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.day{font-weight:600;font-size:16px}
+.slot{background:#fff;padding:7px 10px;font-size:16px;line-height:1.3;min-height:38px;overflow-wrap:anywhere}.busy{background:color-mix(in srgb,var(--sea) 11%,var(--mist));color:var(--dim)}.new{background:var(--hot);color:var(--hotink);font-weight:600;animation:in .5s .5s ease-out both}.new small{display:block;font-size:15px;font-weight:500}
+.item{padding:6px 0;font-size:17px}.item b{display:block;font-weight:600}.none{color:var(--dim);font-size:16px}
+section{padding:clamp(80px,11vw,170px) var(--m) 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:start}
+.two>div>p{margin:22px 0 32px;max-width:30em}.tall{aspect-ratio:4/3;overflow:hidden}
+.price{display:grid;gap:6px}.price button{display:flex;justify-content:space-between;align-items:baseline;gap:20px;text-align:left;background:var(--mist);padding:clamp(14px,1.5vw,22px) 22px;font-size:clamp(19px,1.9vw,27px);font-weight:500;letter-spacing:-.01em;transition:background .25s,color .25s,padding .25s}.price button:hover{background:var(--sea);color:#fff;padding-left:34px}.price span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rooms{display:grid;grid-template-columns:1.62fr 1fr;gap:16px;margin-top:clamp(28px,4vw,56px)}.rooms figure{margin:0;overflow:hidden}.rooms{aspect-ratio:2/1;grid-template-rows:repeat(2,minmax(0,1fr))}.rooms .big{grid-row:span 2}.rooms img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.rooms figure:hover img{transform:scale(1.04)}
+.facts{display:grid;gap:26px;font-size:clamp(20px,1.7vw,25px);line-height:1.35}.facts b{font-weight:600;display:block}
+.end{background:var(--sea);color:#fff;margin-top:clamp(80px,11vw,170px);padding:0;display:grid;grid-template-columns:1fr 1fr}.end>div{padding:clamp(40px,6vw,100px) var(--m);display:flex;flex-direction:column;align-items:flex-start;gap:24px;justify-content:center}.end p{font-size:clamp(19px,1.6vw,24px);line-height:1.4}.end img{min-height:420px;max-height:720px}
+footer{background:var(--sea);color:#fff;font-size:14px;padding:22px var(--m)}
+.r{transition:opacity .7s ease-out,transform .7s ease-out}.js .r:not(.on){opacity:0;transform:translateY(26px)}
+.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.flip nav,.flip .left{grid-column:2}.flip .side{grid-column:1}.flip .clinic{transform:translateX(-100%)}.flip.open .clinic{transform:none}
+.cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px)}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}body{font-size:17px}.demo{font-size:14px}nav{gap:18px;font-size:16px}nav .x{display:none}
+.hero,.flip{height:auto;grid-template:auto auto auto/minmax(0,1fr)}.flip nav,.flip .left,.flip .side{grid-column:1}.left{height:calc(100svh - 110px);min-height:520px;padding-bottom:16px}.side{grid-column:1;grid-row:3;aspect-ratio:3/2}.open .side{aspect-ratio:auto}.clinic{display:none}.open .clinic{display:block;position:static}.open .side>img{display:none}
+#ask button:nth-child(n+4){display:none}form .btn{padding:10px 16px}
+.two,.end{grid-template-columns:minmax(0,1fr)}.rooms{grid-template-columns:1fr 1fr;grid-template-rows:none;aspect-ratio:auto;gap:8px}.rooms .big{grid-column:1/-1;grid-row:auto}.rooms figure{aspect-ratio:1}.rooms .big{aspect-ratio:3/2}.end img{min-height:0;aspect-ratio:3/2}.price button{padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .r:not(.on){opacity:1;transform:none}}
+</style></head><body>
+<div class="demo"><span>Пример сайта от Davydov AI. Сервис вымышлен, ответы по сценарию.</span><button id="see" type="button" aria-expanded="false" aria-controls="clinic">Что видит сервис</button></div>
+<header class="hero flip" id="top"><nav aria-label="Разделы"><b>Перевал</b><a href="../../admin.html">Все примеры</a></nav>
+<div class="left"><h1>Фура встала? Напишите нам</h1><p>Ремонт грузовиков в Ереване. ИИ-администратор назовёт цену и найдёт свободный бокс, даже ночью.</p>
+<div class="chat" role="region" aria-label="Чат с администратором"><div id="log" aria-live="polite" tabindex="0"></div><div id="ask"></div><form id="f"><textarea id="q" rows="1" aria-label="Сообщение" placeholder="Напишите свой вопрос"></textarea><button class="btn" id="send">Отправить</button></form></div></div>
+<div class="side"><img src="img/hero.jpg" alt="Механик перед белой фурой в светлом боксе"><div class="clinic" id="clinic" role="region" aria-label="Что видит сервис"><h2>Что видит сервис</h2><div class="grid" id="grid"></div><h3>Записал ИИ</h3><div id="books"></div><h3>Передано сотруднику</h3><div id="hand"></div><button id="reset" type="button" style="text-decoration:underline;padding:0;margin-top:14px">Начать заново</button></div></div></header>
+
+<script>
+/* Версия без интернета: сценарий вместо ИИ. Запись и расписание работают по-настоящему. */
+window.claude={use:async()=>{
+let F={},lang='ru';
+const T={
+ru:{svc:'На какую услугу вас записать? Есть консультация, чистка, лечение кариеса, имплант, отбеливание.',day:s=>`${s}. На какой день? Есть места: ${dn('ru').join('; ')}.`,slots:(d,f)=>f.length?`${d} свободно: ${f.join(', ')}. Какое время вам удобно?`:`${d} всё занято. Выберите другой день.`,busy:(d,f)=>`Это время занято. ${d} свободно: ${f.join(', ')}.`,name:'Как вас зовут и какой номер телефона?',nm:'Как вас зовут?',ph:'Оставьте, пожалуйста, номер телефона.',ok:(F,d)=>`${F.name}, записал вас: ${F.svc.ru.toLowerCase()}, ${d}, ${F.time}. Ждём вас!`,price:(s,p)=>`${s}: ${p}. Хотите записаться?`,all:'Консультация 5 000 драмов, чистка 25 000, лечение кариеса от 20 000, удаление от 15 000, имплант от 250 000, коронка от 90 000, отбеливание 80 000. Что вас интересует?',med:'На этот вопрос ответит врач: я передал его в клинику. Могу записать вас на консультацию, она стоит 5 000 драмов. Записать?',sos:'Если сильный отёк, трудно дышать или не останавливается кровь, сразу звоните 103 или 112.',pain:'Сочувствую. Давайте запишу вас на ближайшую консультацию. Если сильный отёк или трудно дышать, сразу звоните 103 или 112.',hours:'Мы в Ереване, работаем с 10:00 до 20:00, воскресенье выходной. Можно платить наличными и картой. Записать вас?',how:'Имплантация обычно проходит в два визита с перерывом 2–4 месяца. Точный план врач назовёт после снимка. Имплант стоит от 250 000 драмов. Записать вас на консультацию?',who:'Я виртуальный администратор, не человек. Отвечаю по услугам клиники и записываю на приём.',thanks:'Пожалуйста! Если появятся вопросы, пишите.',no:'Хорошо. Если понадобится помощь, пишите.',staff:x=>`${x} ответит сотрудник клиники, я передал ему вопрос. А пока могу подсказать цену или записать на приём.`,k:['По скидкам и рассрочке','О врачах','Об этой услуге и её цене'],chg:'Передал сотруднику просьбу об изменении записи, он свяжется с вами. Напишите имя и телефон, на которые вы записаны.',got:'Спасибо, передал сотруднику.',far:'На эту дату запись через меня пока не открыта. Ближайшие дни: ',spk:'Да, отвечаю на русском, армянском и английском. Чем помочь?',other:'На это я не отвечу: помогаю с ценами, временем и записью в клинику. Вопрос передал сотруднику.',sun:'В воскресенье клиника закрыта. ',hi:'Здравствуйте! Чем помочь: подсказать цену или записать на приём?'},
+en:{svc:'What would you like to book? We offer a consultation, cleaning, cavity treatment, implants and whitening.',day:s=>`${s}. Which day suits you? We have ${dn('en').join('; ')}.`,slots:(d,f)=>f.length?`Free on ${d}: ${f.join(', ')}. What time works for you?`:`${d} is fully booked. Please choose another day.`,busy:(d,f)=>`That time is taken. Free on ${d}: ${f.join(', ')}.`,name:'May I have your name and phone number?',nm:'What is your name?',ph:'Could you leave your phone number?',ok:(F,d)=>`${F.name}, you are booked: ${F.svc.en.toLowerCase()}, ${d}, ${F.time}. See you soon!`,price:(s,p)=>`${s}: ${p}. Would you like to book?`,all:'Consultation 5,000 AMD, cleaning 25,000, cavity treatment from 20,000, extraction from 15,000, implant from 250,000, crown from 90,000, whitening 80,000. What are you interested in?',med:'A doctor will answer this: I have passed your question to the clinic. I can book you a consultation for 5,000 AMD. Shall I?',sos:'If you have severe swelling, trouble breathing or bleeding that does not stop, call 103 or 112 right away.',pain:'I am sorry to hear that. Let me book you the nearest consultation. If you have severe swelling or trouble breathing, call 103 or 112 right away.',hours:'We are in Yerevan, open 10:00 to 20:00, closed on Sunday. Cash and cards are accepted. Shall I book you in?',how:'An implant usually takes two visits, 2 to 4 months apart. The doctor gives the exact plan after an X-ray. Implants start at 250,000 AMD. Shall I book you a consultation?',who:'I am a virtual receptionist, not a person. I answer questions about the clinic and book visits.',thanks:'You are welcome! Write any time.',no:'All right. Write if you need anything.',staff:x=>`Our staff will answer ${x}, I have passed your question on. Meanwhile I can give you a price or book a visit.`,k:['about discounts and instalments','about our doctors','about this service and its price'],chg:'I have asked our staff to change your booking, they will contact you. Please write the name and phone number it is under.',got:'Thank you, I have passed it to our staff.',far:'That date is not open for booking yet. The nearest days are: ',spk:'Yes, I answer in English, Russian and Armenian. How can I help?',other:'I cannot help with that: I handle prices, times and bookings. I have passed your question to our staff.',sun:'We are closed on Sunday. ',hi:'Hello! Would you like a price or a booking?'},
+hy:{svc:'Ի՞նչ ծառայության համար գրանցեմ Ձեզ։ Ունենք խորհրդատվություն, մաքրում, կարիեսի բուժում, իմպլանտ, սպիտակեցում։',day:s=>`${s}։ Ո՞ր օրն է հարմար։ Ազատ օրեր՝ ${dn('hy').join('; ')}։`,slots:(d,f)=>f.length?`${d} ազատ է՝ ${f.join(', ')}։ Ո՞ր ժամն է հարմար։`:`${d} ամեն ինչ զբաղված է։ Ընտրեք այլ օր։`,busy:(d,f)=>`Այդ ժամը զբաղված է։ ${d} ազատ է՝ ${f.join(', ')}։`,name:'Գրեք, խնդրեմ, Ձեր անունը և հեռախոսահամարը։',nm:'Գրեք, խնդրեմ, Ձեր անունը։',ph:'Գրեք, խնդրեմ, Ձեր հեռախոսահամարը։',ok:(F,d)=>`${F.name}, Դուք գրանցված եք՝ ${F.svc.hy.toLowerCase()}, ${d}, ${F.time}։ Սպասում ենք Ձեզ։`,price:(s,p)=>`${s}՝ ${p}։ Ցանկանո՞ւմ եք գրանցվել։`,all:'Խորհրդատվություն՝ 5 000 դրամ, մաքրում՝ 25 000, կարիեսի բուժում՝ 20 000-ից, իմպլանտ՝ 250 000-ից, սպիտակեցում՝ 80 000։ Ի՞նչն է Ձեզ հետաքրքրում։',med:'Այս հարցին կպատասխանի բժիշկը, ես փոխանցեցի այն կլինիկային։ Կարող եմ գրանցել Ձեզ խորհրդատվության, արժեքը՝ 5 000 դրամ։ Գրանցե՞մ։',sos:'Եթե ունեք ուժեղ այտուց կամ դժվար եք շնչում, անմիջապես զանգահարեք 103 կամ 112։',pain:'Ցավում եմ։ Եկեք գրանցեմ Ձեզ մոտակա խորհրդատվությանը։ Եթե ունեք ուժեղ այտուց կամ դժվար եք շնչում, անմիջապես զանգահարեք 103 կամ 112։',hours:'Մենք Երևանում ենք, աշխատում ենք 10:00-20:00, կիրակի օրը փակ է։ Գրանցե՞մ Ձեզ։',how:'Իմպլանտացիան սովորաբար կատարվում է երկու այցով՝ 2-4 ամիս ընդմիջումով։ Ճշգրիտ պլանը կասի բժիշկը։ Գրանցե՞մ խորհրդատվության։',who:'Ես վիրտուալ ադմինիստրատոր եմ, մարդ չեմ։',thanks:'Խնդրեմ։ Գրեք ցանկացած պահի։',no:'Լավ։ Գրեք, եթե օգնություն պետք լինի։',staff:x=>'Այս հարցին կպատասխանի աշխատակիցը, ես փոխանցեցի այն։ Կարող եմ ասել գինը կամ գրանցել այցի։',k:['','',''],chg:'Փոխանցեցի աշխատակցին, նա կկապվի Ձեզ հետ։ Գրեք, խնդրեմ, Ձեր անունը և հեռախոսահամարը։',got:'Շնորհակալություն, փոխանցեցի աշխատակցին։',far:'Այդ օրվա համար գրանցումը դեռ բաց չէ։ Մոտակա օրերը՝ ',spk:'Այո, պատասխանում եմ հայերեն, ռուսերեն և անգլերեն։ Ինչո՞վ օգնեմ։',other:'Ես օգնում եմ միայն կլինիկայի հարցերով։ Ձեր հարցը փոխանցեցի աշխատակցին։',sun:'Կիրակի օրը կլինիկան փակ է։ ',hi:'Բարև Ձեզ։ Ասե՞մ գինը, թե՞ գրանցեմ այցի։'}};
+Object.assign(T.ru,{svc:"На что вас записать? Есть диагностика, ТО, шиномонтаж, подвеска, тормоза, сцепление, электрика.",all:"Диагностика 15 000 драмов, ТО от 45 000, шиномонтаж от 8 000 за колесо, подвеска от 60 000, тормоза от 40 000, сцепление от 120 000, электрика от 20 000. Что вас интересует?",med:"На этот вопрос ответит мастер: я передал его в бокс. До ответа лучше не продолжать рейс. Записать вас на диагностику? Она стоит 15 000 драмов.",sos:"Отойдите от машины на безопасное расстояние и звоните 112. Если вы ещё за рулём, сверните на обочину и заглушите двигатель. Сотруднику я сообщил.",brk:"Если стоите, никуда не выезжайте. Если едете, включите аварийку и сбавляйте скорость двигателем, переходя на пониженные передачи. При опасности звоните 112. Сотруднику я сообщил.",pain:"Понял. Начнём с диагностики, она стоит 15 000 драмов.",how:"Тормоза обычно занимают от половины дня. Точное время мастер назовёт после диагностики. Цена от 40 000 драмов. Записать вас на диагностику?",k:["По скидкам и рассрочке", "О мастерах", "Об этой услуге и её цене"],staff:x=>`${x} ответит сотрудник сервиса, я передал ему вопрос. А пока могу подсказать цену или записать вас.`,other:"На это я не отвечу: помогаю с ценами, временем и записью в сервис. Вопрос передал сотруднику.",who:"Я виртуальный администратор, не человек. Отвечаю по услугам и записываю на удобное время.",sun:"В воскресенье мы закрыты. ",hi:"Здравствуйте! Чем помочь: подсказать цену или записать вас?"});Object.assign(T.en,{svc:"What do you need? We do diagnostics, service, tyres, suspension, brakes, clutch and electrics.",all:"Diagnostics 15,000 AMD, service from 45,000, tyres from 8,000 per wheel, suspension from 60,000, brakes from 40,000, clutch from 120,000, electrics from 20,000. What do you need?",med:"A mechanic will answer this: I have passed your question on. Please do not continue the trip until then. Shall I book diagnostics for 15,000 AMD?",sos:"Move away from the truck and call 112. If you are still driving, pull over and switch off the engine. I have told our staff.",brk:"If you are parked, do not drive. If you are moving, turn on the hazard lights and slow down with the engine, shifting to lower gears. If you are in danger, call 112. I have told our staff.",pain:"Understood. We will start with diagnostics, it costs 15,000 AMD.",how:"Brakes usually take from half a day. The mechanic gives the exact time after diagnostics. The price starts at 40,000 AMD. Shall I book diagnostics?",k:["about discounts and instalments", "about our mechanics", "about this service and its price"],who:"I am a virtual receptionist, not a person. I answer questions about our services and book visits."});Object.assign(T.hy,{svc:"Ի՞նչ ծառայության համար գրանցեմ։ Ունենք ախտորոշում, տեխսպասարկում, անվադողեր, կախոց, արգելակներ, կցորդիչ, էլեկտրիկա։",all:"Ախտորոշում՝ 15 000 դրամ, տեխսպասարկում՝ 45 000-ից, կախոց՝ 60 000-ից, արգելակներ՝ 40 000-ից, կցորդիչ՝ 120 000-ից։ Ի՞նչն է Ձեզ հետաքրքրում։",med:"Այս հարցին կպատասխանի վարպետը, ես փոխանցեցի այն։ Գրանցե՞մ ախտորոշման, արժեքը՝ 15 000 դրամ։",sos:"Հեռացեք մեքենայից և զանգահարեք 112։ Աշխատակցին տեղեկացրի։",brk:"Եթե կանգնած եք, մի՛ շարժվեք։ Եթե վարում եք, միացրեք վթարային լույսերը և արագությունը նվազեցրեք շարժիչով՝ անցնելով ցածր փոխանցումների։ Վտանգի դեպքում զանգահարեք 112։ Աշխատակցին տեղեկացրի։",pain:"Հասկացա։ Սկսենք ախտորոշումից, արժեքը՝ 15 000 դրամ։",how:"Արգելակների վերանորոգումը սովորաբար տևում է կես օրից։ Ճշգրիտ ժամկետը կասի վարպետը։ Գրանցե՞մ ախտորոշման։",other:"Ես օգնում եմ միայն գների, ժամերի և գրանցման հարցերով։ Ձեր հարցը փոխանցեցի աշխատակցին։",sun:"Կիրակի օրը փակ ենք։ "});
+const S=[{r:/диагност|осмотр|diagnos|inspect|ախտորոշ/i,ru:"Диагностика",en:"Diagnostics",hy:"Ախտորոշում",p:["15 000 драмов", "15,000 AMD", "15 000 դրամ"]},{r:/(^|\s)то(\s|$|[,?.!])|масл|техобслуж|oil|maintenance|service check|յուղ/i,ru:"ТО и масло",en:"Service and oil change",hy:"Տեխսպասարկում",p:["от 45 000 драмов", "from 45,000 AMD", "45 000 դրամից"]},{r:/шин|колес|tire|tyre|wheel|անիվ|անվադող/i,ru:"Шиномонтаж",en:"Tyre fitting",hy:"Անվադողերի փոխարինում",p:["от 8 000 драмов", "from 8,000 AMD", "8 000 դրամից"]},{r:/подвеск|рессор|амортиз|suspension|կախոց/i,ru:"Подвеска",en:"Suspension",hy:"Կախոց",p:["от 60 000 драмов", "from 60,000 AMD", "60 000 դրամից"]},{r:/тормоз|колодк|brake|արգելակ/i,ru:"Тормоза",en:"Brakes",hy:"Արգելակներ",p:["от 40 000 драмов", "from 40,000 AMD", "40 000 դրամից"]},{r:/сцеплен|clutch|կցորդիչ/i,ru:"Сцепление",en:"Clutch",hy:"Կցորդիչ",p:["от 120 000 драмов", "from 120,000 AMD", "120 000 դրամից"]},{r:/электрик|проводк|генератор|electric|էլեկտր/i,ru:"Электрика",en:"Electrics",hy:"Էլեկտրիկա",p:["от 20 000 драмов", "from 20,000 AMD", "20 000 դրամից"]}];
+let D=[];const loc={ru:'ru-RU',en:'en-GB',hy:'hy-AM'},dt=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c)};
+const HD=['կիրակի','երկուշաբթի','երեքշաբթի','չորեքշաբթի','հինգշաբթի','ուրբաթ','շաբաթ'],HM=['հունվարի','փետրվարի','մարտի','ապրիլի','մայիսի','հունիսի','հուլիսի','օգոստոսի','սեպտեմբերի','հոկտեմբերի','նոյեմբերի','դեկտեմբերի'];
+const nice=(k,l)=>l==='hy'?HD[dt(k).getDay()]+', '+HM[dt(k).getMonth()]+' '+dt(k).getDate():dt(k).toLocaleDateString(loc[l],{weekday:'long',day:'numeric',month:'long'}),dn=l=>D.map(k=>nice(k,l));
+const WD=[[/понедельник|monday|երկուշաբթի/i,1],[/вторник|tuesday|երեքշաբթի/i,2],[/сред[ауы]|wednesday|չորեքշաբթի/i,3],[/четверг|thursday|հինգշաբթի/i,4],[/пятниц|friday|ուրբաթ/i,5],[/суббот|saturday|շաբաթ/i,6]];
+const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function day(t){
+ if(/послезавтра|after tomorrow|վաղը չէ/i.test(t))return iso(2);if(/завтра|tomorrow|վաղ/i.test(t))return iso(1);
+ if(/ближайш|любой день|nearest|any day|մոտակա/i.test(t))return D[0];
+ for(const[r,w]of WD)if(r.test(t)){const k=D.find(k=>dt(k).getDay()===w);return k||'other'}
+ const m=t.match(/(?:^|\D)(\d{1,2})(?!\d|[:.]\d|\s*(?:час|утра|вечера))(?=\s*(?:дек|янв|фев|мар|апр|мая|июн|июл|авг|сен|окт|ноя|dec|jan|feb|числ|դեկ|հուն|$|,|\s+в\s|\s+at\s))/i);if(m)return D.find(k=>+k.slice(8)===+m[1])||null;return null}
+function time(t,fr){let m=t.match(/(\d{1,2})[:.](\d{2})/);if(m)return m[1].padStart(2,'0')+':'+m[2];m=t.match(/(?:^|\s|в |at |ժ)(\d{1,2})(?:\s*(?:час|утра|дня|вечера|pm|am)|$|\s*,|\s)/i);if(m){let h=+m[1];if(h<9)h+=12;return['10:00','11:30','13:00','15:00','16:30','18:00'].find(x=>+x.slice(0,2)===h)||null}return null}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+return async(m,o)=>{
+ const t=m[m.length-1].content.replace(/[\u055B\u055C\u055E]/g,''),tl=Object.fromEntries(o.tools.map(x=>[x.name,x.execute]));
+ D=[...new Set(m[0].content.match(/Доступны даты: (.*?)\. На другие/s)[1].match(/\d{4}-\d\d-\d\d/g))];
+ if(m.length===3){F={};lang='ru'}
+ if(/[\u0531-\u0587]/.test(t))lang='hy';else if(/[а-яё]/i.test(t))lang='ru';else if(/[a-z]{2,}.*\s.*[a-z]{2,}/i.test(t)&&!F.time)lang='en';
+ const L=T[lang],pi={ru:0,en:1,hy:2}[lang];
+ const say=()=>{
+  if(/(отказал|пропал|не работа|не держ|нет|без)\S*\s+тормоз|тормоз\S*\s+(отказал|пропал|не работа|не держ|нет)|brakes? (are |is )?not working|արգելակ\S* չ|brakes? (failed|fail|(are |is )?not working|do ?n.t work)|no brakes|արգելակ\S* չ/i.test(t)){tl.handoff({reason:'Срочно: '+t.slice(0,120)});return L.brk}
+  if(/дым|горит (кабин|машин|фура|двигатель|мотор|проводк)|загорел|огонь|пожар|smoke|on fire|ծուխ|հրդեհ/i.test(t)){tl.handoff({reason:'Срочно: '+t.slice(0,120)});return L.sos}
+  if(/можно (ли )?(ехать|дальше|доехать)|лампа|лампочк|ошибк|check engine|safe to drive|can i drive|warning light|կարո՞?ղ եմ քշել|լամպ/i.test(t)){tl.handoff({reason:t.slice(0,140)});F={svc:S[0],on:true,ask:true};return L.med}
+  if(F.chg){F={};tl.handoff({reason:'Контакт для изменения записи',contact:t.slice(0,80)});return L.got}
+  if(/это больно|больно ли|не больно|does it hurt|is it painful|ցավոտ/i.test(t)){tl.handoff({reason:t.slice(0,140)});F={svc:S[0],on:true,ask:true};return L.med}
+  if(/отмен|перенес|перенест|изменить запис|cancel|reschedul|չեղարկ|տեղափոխ/i.test(t)){tl.handoff({reason:t.slice(0,140)});F={chg:true};return L.chg}
+  const kk=/скидк|рассроч|кредит|акци|страхов|discount|instal|insur|զեղչ|ապառիկ/i.test(t)?0:/мастер|механик|mechanic|վարպետ/i.test(t)&&!/запис|запиш|прием|приём|book|appoint|գրանց/i.test(t)?1:/эвакуат|кузов|покраск|запчаст|рефриж|прицеп|tow|parts|trailer|էվակուատոր|պահեստամաս/i.test(t)?2:-1;
+  if(kk>=0){tl.handoff({reason:t.slice(0,140)});F={};return L.staff(L.k[kk])}
+  if(/speak|говорите (на|по)|на каких языках|по-англ|по-арм|խոսում եք/i.test(t))return L.spk;
+  const sv=S.find(x=>x.r.test(t)),pain=/стуч|стук|скрип|вибрац|гремит|не завод|сломал|встал|теч[её]т|греется|перегрев|won.t start|broke|leak|noise|չի միանում|փչաց|ձայն/i.test(t);
+  const phone=(t.match(/\+?\d[\d\s()\-]{5,}\d/)||[])[0],waitN=F.on&&F.svc&&F.date&&F.time;
+  if(waitN){
+   if(phone)F.phone=phone.trim();
+   const nm=t.replace(phone||'\u0000','').replace(/меня зовут|мо[йё] (номер|телефон)|телефон|номер|my name is|phone|number|i am|i'm|իմ անունը|հեռախոս\S*|անունս/gi,'').replace(/[^\p{L}\s\-]/gu,' ').trim().split(/\s+/).filter(w=>w.length>1&&!/^(это|is|my|the|and|է|և)$/i.test(w)).slice(0,2).join(' ');
+   if(nm&&!F.name)F.name=nm;
+   if(!F.name&&!F.phone)return L.name;if(!F.name)return L.nm;if(!F.phone)return L.ph;
+   const r=tl.book({service:F.svc.ru,date:F.date,time:F.time,name:F.name,phone:F.phone});
+   if(!r.ok){if(/телефон/.test(r.error)){F.phone=null;return L.ph}F.time=null;return L.busy(nice(F.date,lang),r.free)}
+   const a=L.ok(F,nice(F.date,lang));F={};return a}
+  if(/^(нет|не надо|не нужно|no|ոչ)(?![\p{L}])/iu.test(t.trim())){F={};return L.no}
+  if(/спасиб|благодар|thank|շնորհակալ/i.test(t)){return L.thanks}
+  if(/ты бот|вы бот|робот|человек|are you (a |an )?(bot|human|ai|real)|ռոբոտ/i.test(t))return L.who;
+  if(sv&&/сколько (длит|времен|визит|занима|дел)|как долго|how long|որքան (է )?տև|ինչքան (է )?տև/i.test(t)&&sv===S[4]){F={svc:S[0],ask:true};return L.how}
+  if(!F.on&&/сколько|цен|стои|прайс|price|cost|how much|արժե|գին|գներ/i.test(t)){if(!sv)return L.all;F={svc:sv,ask:true};return L.price(sv[lang],sv.p[pi])}
+  if(!F.on&&/адрес|где вы|находит|доехать|добрат|открыт|закрыва|до скольки|со скольки|во сколько|работаете|часы|график|парков|карт(ой|а)|address|where|open|hours|card|located|հասցե|որտեղ|ժամի/i.test(t)&&!sv){F.ask=true;return L.hours}
+  const yes=/^(да|давай|хочу|конечно|ок|хорошо|запиш|yes|sure|ok|please|այո|լավ)/i.test(t.trim()),fr0=/свободн|ближайш.*врем|free (time|slot)|available|ազատ/i.test(t),bk=fr0||/запис|запиш|приём|прием|прийти|book|appoint|visit|come|գրանց|գալ|այց/i.test(t),d=day(t);
+  if(pain)F.svc=S[0];else if(sv)F.svc=sv;else if(fr0&&!F.svc)F.svc=S[0];
+  if(pain||bk||(yes&&(F.ask||F.on))||(sv&&!F.ask))F.on=true;
+  if(!F.on){if(/^(привет|здрав|добр|hi|hello|hey|բարև)/i.test(t.trim()))return L.hi;tl.handoff({reason:t.slice(0,140)});return L.other}
+  let pre=pain?L.pain+' ':/воскрес|sunday|կիրակի/i.test(t)?L.sun:'';
+  const far=/\d{1,2}\s*(янв|фев|мар|апр|мая|июн|июл|авг|сен|окт|ноя|дек|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|հունվ|փետր|դեկ)/i.test(t)&&!d||(d&&!D.includes(d));
+  if(far){F.date=null;return pre+L.far+dn(lang).join('; ')+(lang==='hy'?'։':'.')}
+  if(d&&d!=='other'){if(D.includes(d))F.date=d;else F.date=null}
+  if(!F.svc)return pre+L.svc;if(!F.date)return pre+(pain?L.day(F.svc[lang]).replace(/^[^.։]+[.։] /,''):L.day(F.svc[lang]));
+  const fr=tl.free_slots({date:F.date}).free,tm=time(t,fr);
+  if(tm){if(fr.includes(tm)){F.time=tm;return L.name}return pre+L.busy(nice(F.date,lang),fr)}
+  if(!fr.length)F.date=F.date&&null;
+  return pre+L.slots(nice(F.date||d||D[0],lang),fr)};
+ await wait(650);let a=say();a=a.replace(/(^|[.!?։] )(\p{Ll})/gu,(m,x,y)=>x+y.toUpperCase());if(o.signal&&o.signal.aborted)throw{code:'aborted'};
+ for(let i=0;i<a.length;i+=4){o.onText({text:a.slice(0,i+4)});await wait(14);if(o.signal&&o.signal.aborted)throw{code:'aborted'}}
+ return{text:a,truncated:false}}}};
+</script>
+<script>{
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TIMES=['10:00','11:30','13:00','15:00','16:30','18:00'],BUSY=[[0,2,3],[1,4],[0,5]];
+const days=[];for(let d=new Date();days.length<3;){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);if(d.getDay())days.push(d)}
+const label=k=>{const d=days.find(x=>key(x)===k);return d?d.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'}):k};
+const HELLO="Здравствуйте! Я ИИ-администратор грузового сервиса «Перевал». Назову цену, найду свободный бокс и запишу машину. Можно писать на русском, армянском или английском.";
+const ASKS=["Сколько стоят тормоза?", "Стучит подвеска, запишите на завтра", "Բարև, բեռնատարս չի միանում", "How long does a brake repair take?", "Можно ехать, если горит лампа двигателя?"];
+let S={h:[],b:[],t:[]},busy=false,sample=null,ctl=null;
+const free=k=>{const i=days.findIndex(d=>key(d)===k);return i<0?[]:TIMES.filter((t,j)=>!BUSY[i].includes(j)&&!S.b.some(b=>b.date===k&&b.time===t))};
+const el=(c,t,p)=>{const e=document.createElement('div');e.className=c;e.textContent=t;p&&p.append(e);return e};
+function side(){
+ const g=$('grid');g.replaceChildren();days.forEach(d=>el('day',label(key(d)),g));
+ TIMES.forEach((t,j)=>days.forEach((d,i)=>{const b=S.b.find(x=>x.date===key(d)&&x.time===t);const e=el('slot '+(b?'new':BUSY[i].includes(j)?'busy':''),b?t:BUSY[i].includes(j)?t+' занято':t,g);if(b){const s=document.createElement('small');s.textContent=b.name;e.append(s)}}));
+ const list=(id,a,f,none)=>{const p=$(id);p.replaceChildren();if(!a.length){el('none',none,p);return}a.forEach(x=>{const e=el('item','',p),[h,t]=f(x),b=document.createElement('b');b.textContent=h;e.append(b,t)})};
+ list('books',S.b,b=>[b.name+', '+label(b.date)+', '+b.time,b.service+'. Телефон: '+b.phone],'Пока нет. Запишитесь через чат.');
+ list('hand',S.t,t=>[t.reason,t.contact||'Контакт водитель не оставил'],'Пока нет. Сюда попадают вопросы для мастера.');
+ dispatchEvent(new CustomEvent('clinic',{detail:S.b.length+S.t.length}));
+}
+function msg(r,t){const e=el('m '+(r==='user'?'u':'a'),t,$('log'));$('log').scrollTop=1e9;return e}
+function draw(){$('log').replaceChildren();msg('assistant',HELLO);S.h.forEach(m=>msg(m.role,m.content));side()}
+const rules=()=>`Доступны даты: ${days.map(d=>key(d)+' ('+label(key(d))+')').join(', ')}. На другие`;
+const str=d=>({type:'string',description:d});
+const tools=()=>[
+{name:'free_slots',description:'Свободное время на дату',inputSchema:{type:'object',properties:{date:str('ГГГГ-ММ-ДД')},required:['date']},execute:i=>({date:i.date,free:free(i.date)})},
+{name:'book',description:'Записать пациента на приём',inputSchema:{type:'object',properties:{service:str('Услуга на русском'),date:str('ГГГГ-ММ-ДД'),time:str('ЧЧ:ММ'),name:str('Имя'),phone:str('Телефон')},required:['service','date','time','name','phone']},execute:i=>{
+ if(!free(i.date).includes(i.time))return{ok:false,error:'Время занято',free:free(i.date)};
+ if(!String(i.name||'').trim()||String(i.phone||'').replace(/\D/g,'').length<6)return{ok:false,error:'Нужны имя и настоящий телефон'};
+ S.b.push({service:String(i.service),date:i.date,time:i.time,name:String(i.name),phone:String(i.phone)});const w=S.t[S.t.length-1];if(w&&!w.contact&&!w.old)w.contact=i.name+', '+i.phone;S.t.forEach(t=>t.old=1);side();return{ok:true}}},
+{name:'handoff',description:'Передать вопрос врачу или сотруднику',inputSchema:{type:'object',properties:{reason:str('Суть вопроса на русском, коротко'),contact:str('Имя и телефон, если есть')},required:['reason']},execute:i=>{S.t.push({reason:String(i.reason),contact:String(i.contact||'')});side();return{ok:true}}}];
+const ERR={not_granted:'Нужно разрешить странице обращаться к Claude. Отправьте сообщение ещё раз и нажмите «Разрешить».',rate_limited:'Слишком много запросов подряд. Подождите минуту и отправьте ещё раз.'};
+async function go(text){
+ text=text.trim();if(!text||busy)return;
+ busy=true;$('send').disabled=true;S.h.push({role:'user',content:text});msg('user',text);
+ const e=msg('assistant','Печатает…');e.classList.add('wait');const c=ctl=new AbortController();
+ try{
+  sample=sample||(window.claude&&window.claude.use?await window.claude.use('sample'):null);
+  if(!sample)throw{code:'none'};
+  const r=await sample([{role:'user',content:rules()},{role:'assistant',content:'Понял, работаю по этим правилам.'},...S.h.slice(-24)],{tools:tools(),signal:c.signal,modelTier:'default',onText:({text:t})=>{if(c!==ctl)return;if(t&&!/^Thinking/.test(t)){e.classList.remove('wait');e.textContent=t;$('log').scrollTop=1e9}}});
+  if(c!==ctl)return;e.classList.remove('wait');e.textContent=r.text;S.h.push({role:'assistant',content:r.text});
+ }catch(x){if(c!==ctl)return;S.h.pop();e.textContent=ERR[x&&x.code]||(x&&x.code==='none'?'ИИ отвечает только на странице claude.ai, когда вы вошли в аккаунт.':'Не получилось ответить. Отправьте сообщение ещё раз.');$('q').value=$('q').value||text}
+ finally{if(c===ctl){busy=false;$('send').disabled=false;$('log').scrollTop=1e9}}
+}
+ASKS.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.onclick=()=>go(a);$('ask').append(b)});
+$('f').onsubmit=e=>{e.preventDefault();if(busy)return;const t=$('q').value;$('q').value='';go(t)};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
+$('reset').onclick=()=>{ctl&&ctl.abort();ctl=null;busy=false;$('send').disabled=false;S={h:[],b:[],t:[]};$('q').value='';draw()};
+const hot=window.claude&&window.claude.hot,start=d=>{if(d&&d.S){S=d.S;if(S.h.length&&S.h[S.h.length-1].role==='user')S.h.pop();$('q').value=d.q||''}draw()};
+if(hot&&hot.snapshot)hot.snapshot(()=>({S,q:$('q').value}));
+addEventListener('ask',e=>go(e.detail));
+draw();if(hot&&hot.ready)hot.ready(start);else if(hot&&hot.data)start(hot.data);
+}</script>
+<script>{const H=document.querySelector('.hero'),b=document.getElementById('see'),top=()=>scrollTo({top:0});
+const set=o=>{H.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Скрыть панель':'Что видит сервис'};
+b.onclick=()=>{set(!H.classList.contains('open'));if(H.classList.contains('open')&&innerWidth<821)document.getElementById('clinic').scrollIntoView();else top()};
+addEventListener('clinic',e=>{if(e.detail&&innerWidth>820)set(true)});document.getElementById('reset').addEventListener('click',()=>{set(false);top()});
+document.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{top();dispatchEvent(new CustomEvent('ask',{detail:x.dataset.q}))});
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){const s=[...e.target.parentNode.children].filter(n=>n.classList.contains('r'));e.target.style.transitionDelay=s.indexOf(e.target)*70+'ms';e.target.classList.add('on');io.unobserve(e.target);setTimeout(()=>e.target.style.transitionDelay='',1300)}}),{threshold:.08});document.querySelectorAll('.r').forEach(x=>io.observe(x))}
+}</script></body></html>
